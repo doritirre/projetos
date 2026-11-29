@@ -1,0 +1,9 @@
+/* TEAM */
+Developer: Dorimar Cardoso Tirre
+Contact/Portfolio: https://www.linkedin.com/in/d-tirre/
+
+/* SITE */
+Project: Portal institucional da Associação Maranathá
+Role: Desenvolvimento front-end
+Technologies: HTML5 semântico, CSS3 e JavaScript
+Accessibility: WCAG 2.2, landmarks semânticos, navegação por teclado e atributos ARIA
