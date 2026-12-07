@@ -45,3 +45,15 @@ Estas diretrizes se aplicam a todas as tarefas neste workspace. Antes de alterar
 - Mantenha a persistência do tamanho da fonte em `localStorage` e preserve o comportamento existente ao ajustar os controles.
 - Em `script.js`, verifique se cada elemento existe no DOM (`if (elemento)`) antes de registrar event listeners, para que páginas internas sem determinado componente não produzam erros no console.
 - Atualize conteúdo do DOM de forma segura: prefira APIs de texto e não insira dados não confiáveis em `innerHTML`.
+
+## 5. Governança de Arquitetura e Design System
+
+- **Fonte obrigatória de interface:** consulte `DESIGN_SYSTEM.md` antes de criar ou alterar HTML ou CSS. Reutilize exclusivamente os tokens `:root`, os componentes, as classes e os padrões documentados em `DESIGN_SYSTEM.md` e `styles.css`.
+- **Sem duplicação visual:** não introduza cores hexadecimais soltas, estilos inline duplicados ou valores que substituam tokens já existentes. Use classes reutilizáveis e variáveis CSS antes de criar uma nova classe.
+- **Data-driven e estático:** reutilize `data/portal-data.js` e elementos `<template>` para listas, cards e referências repetidas. Preserve a renderização via clonagem de templates em `script.js`, compatível com GitHub Pages e servidores web estáticos sem Node.js.
+- **Ícones unificados:** mantenha o padrão atual de SVG inline acessível. Decorativos devem usar `aria-hidden="true"` e `focusable="false"`; ícones funcionais precisam de texto visível ou `aria-label`. Não crie outro sistema paralelo de ícones sem necessidade documentada.
+- **Acessibilidade de mídia:** logos informativos usam `alt` com o nome da organização; logos decorativos usam `alt=""`; imagens editoriais descrevem o conteúdo relevante em português. Preserve `:focus-visible`, navegação por teclado, landmarks e `prefers-reduced-motion`.
+- **Sincronização de navegação e rodapé:** ao alterar páginas internas, mantenha a estrutura compartilhada de cabeçalho, topbar, navegação ativa, controles de acessibilidade e rodapé. Ajuste apenas caminhos relativos e o estado `aria-current="page"` necessário.
+- **Dados institucionais consolidados:** mantenha Associação Maranathá, CNPJ `05.284.121/0001-26`, `contato@maranatha.com`, telefone `(21) 3439-0385`, WhatsApp `+55 (21) 98458-9108`, atendimento de segunda a sexta das 8h às 17h e endereço Rua Adolfo Bergamini, 199 – Engenho de Dentro, Rio de Janeiro – RJ. Não substitua nem disperse esses dados oficiais sem confirmação institucional.
+- **Terminologia institucional obrigatória:** descreva o acolhimento como terapêutico, 100% voluntário e exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Informe que familiares recebem orientação, escuta e informação e que não são acolhidos pela comunidade terapêutica.
+- **Compatibilidade estática:** não introduza dependências de build, frameworks pesados ou APIs que exijam Node.js em produção. A solução deve continuar operando por arquivos estáticos, scripts carregados com `defer` e recursos locais ou URLs previamente autorizadas.
