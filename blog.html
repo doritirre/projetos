@@ -13,17 +13,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="data/portal-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="page-top" class="blog-portal">
   <!-- Bloco: Atalho de teclado para alcançar diretamente o conteúdo principal -->
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  <!-- Bloco: Definições SVG reutilizadas para textura e ilustração cerebral do blog -->
   <svg class="blog-svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="blog-crayon-texture" x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="grain"></feTurbulence>
         <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
       </filter>
+      <symbol id="icon-blog-brain" viewBox="0 0 240 190">
+        <path d="M119 35c-12-19-40-18-49-2-20-4-34 11-31 28-17 10-17 34-1 44-7 19 5 37 25 39 5 20 29 27 45 13l11-12m0-110c12-19 40-18 49-2 20-4 34 11 31 28 17 10 17 34 1 44 7 19-5 37-25 39-5 20-29 27-45 13l-11-12M120 32v122m-68-87c16-4 26 6 22 20m-17 19c16-5 28 3 27 17m14-62c-13 2-17 14-9 23m-6 28c10-8 22-4 25 8m54-53c-16-4-26 6-22 20m17 19c-16-5-28 3-27 17m-14-62c13 2 17 14 9 23m6 28c-10-8-22-4-25 8"></path>
+        <path class="blog-doodle-spark" d="m31 25 4 9 9 4-9 4-4 9-4-9-9-4 9-4zm183 101 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path>
+      </symbol>
     </defs>
   </svg>
   <!-- Bloco: Cabeçalho global com a modalidade terapêutica adulta e opções de acessibilidade -->
@@ -62,8 +68,7 @@
     <!-- Bloco: Apresentação editorial sobre acolhimento terapêutico adulto e orientação à rede de apoio -->
     <section class="blog-hero" aria-labelledby="blog-title">
       <svg class="blog-doodle blog-doodle-brain" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
-        <path d="M119 35c-12-19-40-18-49-2-20-4-34 11-31 28-17 10-17 34-1 44-7 19 5 37 25 39 5 20 29 27 45 13l11-12m0-110c12-19 40-18 49-2 20-4 34 11 31 28 17 10 17 34 1 44 7 19-5 37-25 39-5 20-29 27-45 13l-11-12M120 32v122m-68-87c16-4 26 6 22 20m-17 19c16-5 28 3 27 17m14-62c-13 2-17 14-9 23m-6 28c10-8 22-4 25 8m54-53c-16-4-26 6-22 20m17 19c-16-5-28 3-27 17m-14-62c13 2 17 14 9 23m6 28c-10-8-22-4-25 8"></path>
-        <path class="blog-doodle-spark" d="m31 25 4 9 9 4-9 4-4 9-4-9-9-4 9-4zm183 101 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path>
+        <use href="#icon-blog-brain"></use>
       </svg>
       <div class="blog-hero-copy">
         <p class="portal-eyebrow"><span aria-hidden="true"></span> IDEIAS PARA DESCOBRIR, CONVERSAR E CRESCER</p>
@@ -105,18 +110,17 @@
       <a class="blog-featured-link" href="#pautas">Conheça os temas <span aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- Bloco: Pautas editoriais organizadas por tema e filtradas no navegador -->
+    <!-- Bloco: Pautas editoriais organizadas por tema, renderizadas dos dados e filtradas no navegador -->
     <section class="blog-topics" id="pautas" aria-labelledby="blog-topics-title">
       <svg class="blog-doodle blog-doodle-brain blog-doodle-topics" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
-        <path d="M119 35c-12-19-40-18-49-2-20-4-34 11-31 28-17 10-17 34-1 44-7 19 5 37 25 39 5 20 29 27 45 13l11-12m0-110c12-19 40-18 49-2 20-4 34 11 31 28 17 10 17 34 1 44 7 19-5 37-25 39-5 20-29 27-45 13l-11-12M120 32v122m-68-87c16-4 26 6 22 20m-17 19c16-5 28 3 27 17m14-62c-13 2-17 14-9 23m-6 28c10-8 22-4 25 8m54-53c-16-4-26 6-22 20m17 19c-16-5-28 3-27 17m-14-62c13 2 17 14 9 23m6 28c-10-8-22-4-25 8"></path>
-        <path class="blog-doodle-spark" d="m31 25 4 9 9 4-9 4-4 9-4-9-9-4 9-4zm183 101 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path>
+        <use href="#icon-blog-brain"></use>
       </svg>
       <div class="blog-topics-heading">
         <div>
           <p class="portal-eyebrow blog-eyebrow-dark"><span aria-hidden="true"></span> IDEIAS QUE PODEM VIRAR CONVERSA</p>
           <h2 id="blog-topics-title">Tem assunto para todo mundo.</h2>
         </div>
-        <p>Leia no seu tempo, compartilhe uma ideia ou use como ponto de partida para conversar. Estes temas ainda estão sendo preparados.</p>
+        <p>Leia no seu tempo, compartilhe uma ideia ou use como ponto de partida para conversas importantes sobre saúde, direitos e recomeços.</p>
       </div>
 
       <div class="blog-filters" role="group" aria-label="Filtrar artigos por categoria">
@@ -129,46 +133,19 @@
       <p class="blog-filter-count" data-blog-filter-count aria-live="polite">4 pautas disponíveis</p>
 
       <div class="blog-topic-grid">
-        <article class="blog-topic-card" data-blog-category="jovens">
-          <div class="blog-topic-meta">
-            <span class="blog-category-tag category-young">Jovens &amp; Recomeços</span>
-            <span class="blog-reading-time">Leitura estimada: 4 min</span>
-          </div>
-          <span class="blog-topic-number">01 / OLHAR PARA SI</span>
-          <h3>Autoconhecimento sem receita pronta</h3>
-          <p class="blog-topic-summary">Perguntas simples para reconhecer sentimentos e perceber o que faz sentido para você — sem fórmulas ou respostas iguais para todo mundo.</p>
-          <span class="blog-status blog-review-status">Revisão Técnica Multidisciplinar prevista</span>
-        </article>
-        <article class="blog-topic-card" data-blog-category="saude">
-          <div class="blog-topic-meta">
-            <span class="blog-category-tag category-health">Saúde &amp; Ciência</span>
-            <span class="blog-reading-time">Leitura estimada: 6 min</span>
-          </div>
-          <span class="blog-topic-number">02 / ENTENDER MELHOR</span>
-          <h3>Dependência química: informação sem rótulos</h3>
-          <p class="blog-topic-summary">Uma introdução acessível ao tema, com cuidado para separar informação baseada em fontes de qualidade de julgamentos e estigmas.</p>
-          <span class="blog-status blog-review-status">Revisão Técnica Multidisciplinar prevista</span>
-        </article>
-        <article class="blog-topic-card" data-blog-category="familia">
-          <div class="blog-topic-meta">
-            <span class="blog-category-tag category-family">Família &amp; Rede</span>
-            <span class="blog-reading-time">Leitura estimada: 5 min</span>
-          </div>
-          <span class="blog-topic-number">03 / CUIDAR DE QUEM CUIDA</span>
-          <h3>Como estar junto sem se esquecer</h3>
-          <p class="blog-topic-summary">Ideias sobre escuta, limites e rede de apoio; familiares e pessoas próximas podem receber orientação e informação. O acolhimento terapêutico voluntário é exclusivo para adultos.</p>
-          <span class="blog-status blog-review-status">Revisão Técnica Multidisciplinar prevista</span>
-        </article>
-        <article class="blog-topic-card" data-blog-category="vida-ct">
-          <div class="blog-topic-meta">
-            <span class="blog-category-tag category-ct">Vida na CT</span>
-            <span class="blog-reading-time">Leitura estimada: 5 min</span>
-          </div>
-          <span class="blog-topic-number">04 / CONVIVÊNCIA E DIREITOS</span>
-          <h3>Acolhimento terapêutico voluntário: o que vale saber</h3>
-          <p class="blog-topic-summary">Um panorama introdutório sobre convivência e direitos no acolhimento terapêutico voluntário exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.</p>
-          <span class="blog-status blog-review-status">Revisão Técnica Multidisciplinar prevista</span>
-        </article>
+        <!-- Bloco: Estrutura dos cartões de pauta preenchida com dados editoriais em script.js -->
+        <template id="blog-topic-template">
+          <article class="blog-topic-card">
+            <div class="blog-topic-meta">
+              <span class="blog-category-tag" data-field="categoryTag"></span>
+              <span class="blog-reading-time" data-field="readingTime"></span>
+            </div>
+            <span class="blog-topic-number" data-field="number"></span>
+            <h3 data-field="title"></h3>
+            <p class="blog-topic-summary" data-field="summary"></p>
+            <span class="blog-status blog-review-status" data-field="status"></span>
+          </article>
+        </template>
       </div>
     </section>
 
@@ -216,13 +193,13 @@
     </section>
   </main>
 
-  <!-- Bloco: Acesso ao WhatsApp oficial e retorno ao início da página -->
+  <!-- Bloco: Ações rápidas com acesso aos canais oficiais e ao topo do blog -->
   <div class="floating-actions" aria-label="Ações rápidas">
     <a class="whatsapp-contact" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp da Associação Maranathá: +55 (21) 98458-9108" title="WhatsApp: +55 (21) 98458-9108">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
       <span>WhatsApp</span>
     </a>
-    <a class="back-to-top" href="#page-top" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Início</span></a>
+    <a class="back-to-top" href="#page-top" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Início</span></a>
   </div>
   <!-- Bloco: Rodapé institucional e canais complementares -->
   <footer class="site-footer">
@@ -266,7 +243,7 @@
       </form>
     </section>
       <div class="footer-grid">
-        <!-- Bloco: Identificação institucional, acolhimento terapêutico adulto e links oficiais -->
+        <!-- Bloco: Identidade institucional, acolhimento terapêutico adulto e canais oficiais -->
         <section class="footer-identity" aria-label="Sobre a Associação Maranathá">
           <a class="footer-brand" href="index.html#inicio" aria-label="Associação Maranathá, início">
             <img src="maranatha-logo.jpg" alt="Associação Maranathá">
@@ -274,11 +251,12 @@
           </a>
           <p class="footer-motto">Acolher, cuidar e caminhar ao lado de quem deseja recomeçar.</p>
           <p class="footer-summary">Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
+          <!-- Bloco: Ícones decorativos para os canais oficiais, com rótulos nos links -->
           <ul class="footer-social" aria-label="Redes sociais">
-            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
           </ul>
         </section>
         <div class="footer-nav-column">
@@ -323,11 +301,11 @@
           </div>
         </div>
       </div>
-      <!-- Bloco: Identificação institucional oficial e retorno ao início do portal -->
+      <!-- Bloco: Identificação institucional oficial e retorno ao topo da página do blog -->
       <div class="footer-bottom">
         <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
         <p>Atendimento voluntário · Conformidade com a LGPD</p>
-        <a href="index.html#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        <a href="#page-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
         <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Cardoso Tirre</a></p>
       </div>
     </div>

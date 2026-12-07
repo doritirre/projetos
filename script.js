@@ -93,6 +93,73 @@ if (window.PortalData) {
       indicatorsGrid.append(card);
     });
   }
+
+  // Transparência: renderiza os documentos em listas por categoria e prepara links oficiais quando houver PDF.
+  const transparencyTemplate = document.querySelector('#transparency-document-template');
+  if (transparencyTemplate) {
+    document.querySelectorAll('[data-transparency-list]').forEach((list) => {
+      const category = list.dataset.transparencyList;
+      window.PortalData.transparencyDocuments
+        .filter((document) => document.category === category)
+        .forEach((document) => {
+          const card = transparencyTemplate.content.cloneNode(true);
+          const article = card.querySelector('.portal-document');
+          article.dataset.documentCategory = document.category;
+          card.querySelector('[data-field="title"]').textContent = document.title;
+          card.querySelector('[data-field="description"]').textContent = document.description;
+          card.querySelector('[data-field="legalBasis"]').textContent = document.legalBasis;
+          card.querySelector('[data-field="validity"]').textContent = document.validity;
+          card.querySelector('[data-field="status"]').textContent = document.status;
+
+          const action = card.querySelector('[data-field="action"]');
+          if (document.url) {
+            action.href = document.url;
+            action.textContent = 'Abrir documento';
+            action.target = '_blank';
+            action.rel = 'noopener noreferrer';
+            action.setAttribute('aria-label', `Abrir ${document.title} em nova aba`);
+          } else {
+            action.href = 'index.html#contato';
+            action.textContent = 'Solicitar informação';
+          }
+          list.append(card);
+        });
+    });
+  }
+}
+
+// Módulo da transparência: filtra documentos por categoria e prepara a impressão do resumo institucional.
+const documentFilterButtons = document.querySelectorAll('[data-document-filter]');
+const documentCount = document.querySelector('[data-document-count]');
+const printSummaryButton = document.querySelector('[data-print-summary]');
+
+if (documentFilterButtons.length && documentCount) {
+  documentFilterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.documentFilter;
+      let visibleCount = 0;
+
+      documentFilterButtons.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+
+      document.querySelectorAll('.portal-document[data-document-category]').forEach((item) => {
+        const isVisible = category === 'all' || item.dataset.documentCategory === category;
+        item.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      document.querySelectorAll('.portal-group[data-document-category]').forEach((group) => {
+        group.hidden = category !== 'all' && group.dataset.documentCategory !== category;
+      });
+
+      documentCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'documento listado' : 'documentos listados'}`;
+    });
+  });
+}
+
+if (printSummaryButton) {
+  printSummaryButton.addEventListener('click', () => window.print());
 }
 
 // Módulo do cabeçalho: mantém o menu acessível e recolhe a navegação durante a rolagem.
@@ -634,10 +701,45 @@ if (heroCarousel) {
   startAutoplay();
 }
 
-// Módulo do blog: filtra pautas por categoria e atualiza o total anunciado.
+// Módulo do blog: renderiza pautas dos dados e mantém filtros, estados e contador sincronizados.
+const blogTopicGrid = document.querySelector('.blog-topic-grid');
+const blogTopicTemplate = document.querySelector('#blog-topic-template');
+
+if (window.PortalData && Array.isArray(window.PortalData.blogTopics) && blogTopicGrid && blogTopicTemplate) {
+  window.PortalData.blogTopics.forEach((topic) => {
+    const card = blogTopicTemplate.content.cloneNode(true);
+    const article = card.querySelector('.blog-topic-card');
+    const categoryTag = card.querySelector('[data-field="categoryTag"]');
+    const readingTime = card.querySelector('[data-field="readingTime"]');
+    const number = card.querySelector('[data-field="number"]');
+    const title = card.querySelector('[data-field="title"]');
+    const summary = card.querySelector('[data-field="summary"]');
+    const status = card.querySelector('[data-field="status"]');
+
+    if (!article || !categoryTag || !readingTime || !number || !title || !summary || !status) {
+      console.error('O template das pautas do blog não contém todos os campos esperados.');
+      return;
+    }
+
+    article.dataset.blogCategory = topic.category;
+    categoryTag.textContent = topic.categoryLabel;
+    if (topic.categoryClass) categoryTag.classList.add(topic.categoryClass);
+    readingTime.textContent = topic.readingTime;
+    number.textContent = topic.number;
+    title.textContent = topic.title;
+    summary.textContent = topic.summary;
+    status.textContent = topic.status;
+    blogTopicGrid.append(card);
+  });
+}
+
 const blogFilters = document.querySelectorAll('[data-blog-filter]');
 const blogArticles = document.querySelectorAll('.blog-topic-card[data-blog-category]');
 const blogFilterCount = document.querySelector('[data-blog-filter-count]');
+
+if (blogFilterCount) {
+  blogFilterCount.textContent = `${blogArticles.length} ${blogArticles.length === 1 ? 'pauta disponível' : 'pautas disponíveis'}`;
+}
 
 if (blogFilters.length && blogArticles.length) {
   blogFilters.forEach((filter) => {

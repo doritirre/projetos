@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="data/portal-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body id="page-top" class="transparency-portal">
@@ -145,14 +146,14 @@
         <button class="print-summary" type="button" data-print-summary>Imprimir / Salvar Resumo Institucional</button>
       </div>
       <dl class="institutional-record-grid">
-        <div><dt>Razão Social</dt><dd>Informação em validação com o comprovante cadastral vigente.</dd></div>
+        <div><dt>Razão Social</dt><dd>Associação Maranathá</dd></div>
         <div><dt>CNPJ</dt><dd>05.284.121/0001-26</dd></div>
-        <div><dt>Natureza Jurídica</dt><dd>Entidade privada sem fins lucrativos; classificação cadastral em validação.</dd></div>
-        <div><dt>Unidades de Atendimento</dt><dd>Relação de unidades, endereços e licenças em validação nos registros oficiais.</dd></div>
+        <div><dt>Natureza Jurídica</dt><dd>Entidade privada sem fins lucrativos.</dd></div>
+        <div><dt>Unidades de Atendimento</dt><dd><a href="unidades.html">Rede com 16 unidades no RJ, MG e MA · Sede institucional na Rua Adolfo Bergamini, 199 – Engenho de Dentro, Rio de Janeiro – RJ</a></dd></div>
         <div><dt>Modalidade de Acolhimento</dt><dd>Acolhimento terapêutico voluntário exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.</dd></div>
-        <div><dt>Canais de Ouvidoria</dt><dd>Para solicitações, utilize o canal institucional de contato. Os dados de um canal próprio de ouvidoria serão divulgados quando disponíveis.</dd></div>
+        <div><dt>Canais de Atendimento e Solicitações</dt><dd>Telefone (21) 3439-0385, WhatsApp +55 (21) 98458-9108 e e-mail <a href="mailto:contato@maranatha.com">contato@maranatha.com</a> (segunda a sexta, das 8h às 17h).</dd></div>
       </dl>
-      <p class="record-note">Os dados desta ficha estão em validação. Consulte a Associação para obter informações cadastrais atualizadas antes de utilizá-las em processos de habilitação ou avaliação.</p>
+      <p class="record-note">Consulte a Associação para confirmar informações cadastrais atualizadas antes de utilizá-las em processos de habilitação ou avaliação.</p>
     </section>
 
     <!-- Bloco: Missão, acolhimento terapêutico adulto, orientação familiar e colaboração -->
@@ -250,6 +251,23 @@
         </div>
         <p data-document-count aria-live="polite">9 documentos listados</p>
       </div>
+      <!-- Bloco: Modelo reutilizável dos documentos gerados a partir dos dados institucionais -->
+      <template id="transparency-document-template">
+        <article class="portal-document" data-document-category="">
+          <div class="portal-document-main">
+            <h4 data-field="title"></h4>
+            <p data-field="description"></p>
+            <dl class="document-meta">
+              <div><dt>Base legal / órgão</dt><dd data-field="legalBasis"></dd></div>
+              <div><dt>Vigência / ano</dt><dd data-field="validity"></dd></div>
+            </dl>
+          </div>
+          <div class="document-actions">
+            <span class="portal-document-status status-review" data-field="status"></span>
+            <a class="document-action" data-field="action" href="index.html#contato">Solicitar informação</a>
+          </div>
+        </article>
+      </template>
 
       <!-- Bloco: Documentos de governança e representação institucional -->
       <section class="portal-group" id="governanca" data-document-category="governanca" aria-labelledby="governanca-title">
@@ -257,16 +275,7 @@
           <span>01</span>
           <div><p>ESTRUTURA INSTITUCIONAL</p><h3 id="governanca-title">Governança e representação</h3></div>
         </div>
-        <div class="portal-document-list">
-          <article class="portal-document" data-document-category="governanca">
-            <div class="portal-document-main"><h4>Estatuto Social e Ata de Eleição e Posse</h4><p>Estatuto registrado, ata de eleição e posse, representação legal e período de mandato.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Código Civil · Cartório de Registro Civil de Pessoas Jurídicas</dd></div><div><dt>Vigência / ano</dt><dd>A confirmar conforme registro vigente</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-          <article class="portal-document" data-document-category="governanca">
-            <div class="portal-document-main"><h4>Relação Nominal dos Dirigentes</h4><p>Relação de cargos e mandatos, com divulgação limitada aos dados necessários para a finalidade institucional.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Estatuto Social · Governança da entidade</dd></div><div><dt>Vigência / ano</dt><dd>Mandato em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-        </div>
+        <div class="portal-document-list" data-transparency-list="governanca"></div>
       </section>
 
       <!-- Bloco: Instrumentos de parceria, execução e prestação de contas -->
@@ -275,16 +284,7 @@
           <span>02</span>
           <div><p>INSTRUMENTOS E PRESTAÇÃO DE CONTAS</p><h3 id="parcerias-title">Termos e execução financeira</h3></div>
         </div>
-        <div class="portal-document-list">
-          <article class="portal-document" data-document-category="parcerias">
-            <div class="portal-document-main"><h4>Termos de Colaboração — SECID e DEPAD</h4><p>Instrumentos, plano de trabalho, aditivos, valores e situação de prestação de contas, quando existentes.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Lei nº 13.019/2014 · órgão concedente em validação institucional</dd></div><div><dt>Vigência / ano</dt><dd>Instrumento e período em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-          <article class="portal-document" data-document-category="parcerias">
-            <div class="portal-document-main"><h4>Execução financeira e prestação de contas</h4><p>Demonstrativos, execução do objeto e relatórios referentes aos instrumentos formalizados.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>MROSC e regras do instrumento aplicável</dd></div><div><dt>Vigência / ano</dt><dd>Período de referência em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-        </div>
+        <div class="portal-document-list" data-transparency-list="parcerias"></div>
       </section>
 
       <!-- Bloco: Documentos sobre atividades e projeto terapêutico -->
@@ -293,16 +293,7 @@
           <span>03</span>
           <div><p>ATIVIDADES E METODOLOGIA DE ACOLHIMENTO</p><h3 id="atuacao-title">Atuação e projeto terapêutico</h3></div>
         </div>
-        <div class="portal-document-list">
-          <article class="portal-document" data-document-category="atuacao">
-            <div class="portal-document-main"><h4>Relatório Anual de Atividades</h4><p>Ações realizadas, público atendido em dados agregados, resultados e período de execução institucional.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Requisitos do edital ou instrumento aplicável</dd></div><div><dt>Vigência / ano</dt><dd>Exercício em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-          <article class="portal-document" data-document-category="atuacao">
-            <div class="portal-document-main"><h4>Projeto Terapêutico Singular (PTS)</h4><p>Metodologia, objetivos, atividades, rotina, participação familiar e revisão do plano, conforme práticas efetivamente adotadas.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>RDC Anvisa nº 29/2011 · Lei nº 11.343/2006</dd></div><div><dt>Vigência / ano</dt><dd>Versão e revisão em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-        </div>
+        <div class="portal-document-list" data-transparency-list="atuacao"></div>
       </section>
 
       <!-- Bloco: Licenças, certidões e registros de regularidade -->
@@ -311,22 +302,9 @@
           <span>04</span>
           <div><p>REGULARIDADE JURÍDICA, FISCAL E SANITÁRIA</p><h3 id="regularidade-title">Certidões, licença e responsabilidade técnica</h3></div>
         </div>
-        <div class="portal-document-list">
-          <article class="portal-document" data-document-category="regularidade">
-            <div class="portal-document-main"><h4>Comprovante de Inscrição no CNPJ e Certidões Negativas</h4><p>Comprovante cadastral e certidões fiscais, trabalhistas e do FGTS exigidas para análise.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Receita Federal · órgãos emissores das certidões</dd></div><div><dt>Vigência / ano</dt><dd>Emissão e validade em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-          <article class="portal-document" data-document-category="regularidade">
-            <div class="portal-document-main"><h4>Licença Sanitária da Unidade</h4><p>Licença da autoridade competente, vinculada à unidade, atividade autorizada e período de validade.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Vigilância Sanitária competente · RDC Anvisa nº 29/2011</dd></div><div><dt>Vigência / ano</dt><dd>Número e validade em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
-          <article class="portal-document" data-document-category="regularidade">
-            <div class="portal-document-main"><h4>Responsável Técnico e Equipe</h4><p>Qualificação, registros profissionais quando aplicáveis e documentos de responsabilidade técnica por unidade.</p><dl class="document-meta"><div><dt>Base legal / órgão</dt><dd>Conselho profissional e autoridade competente, conforme atividade</dd></div><div><dt>Vigência / ano</dt><dd>Registros e documentos em validação institucional</dd></div></dl></div>
-            <div class="document-actions"><span class="portal-document-status status-review">Em validação</span><a class="document-action" href="index.html#contato">Solicitar informação</a></div>
-          </article>
+        <div class="portal-document-list" data-transparency-list="regularidade"></div>
       </section>
 
-      <!-- Bloco: Limites do guia e necessidade de conferir o edital aplicável -->
       <!-- Bloco: Limites do guia e necessidade de conferir o edital aplicável -->
       <aside class="portal-guidance" aria-labelledby="portal-guidance-title">
         <span class="portal-guidance-mark" aria-hidden="true">!</span>
@@ -351,10 +329,10 @@
   <!-- Bloco: Acesso ao WhatsApp oficial e retorno ao início da página -->
   <div class="floating-actions" aria-label="Ações rápidas">
     <a class="whatsapp-contact" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp da Associação Maranathá: +55 (21) 98458-9108" title="WhatsApp: +55 (21) 98458-9108">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
       <span>WhatsApp</span>
     </a>
-    <a class="back-to-top" href="#page-top" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Início</span></a>
+    <a class="back-to-top" href="#page-top" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Início</span></a>
   </div>
   <!-- Bloco: Rodapé institucional e canais complementares -->
   <footer class="site-footer">
@@ -393,7 +371,7 @@
           <span>Concordo em receber novidades e artigos por e-mail.</span>
         </label>
         <p id="footer-newsletter-consent-error" class="footer-newsletter-error" role="alert" hidden>⚠ É necessário concordar antes de enviar.</p>
-        <p class="footer-newsletter-notice">A inscrição por e-mail ainda não está disponível. O endereço informado não será enviado nem armazenado.</p>
+        <p class="footer-newsletter-notice">Prévia de formulário: a lista ainda está em preparação. Nenhum dado será enviado ou armazenado.</p>
         <p class="footer-newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -407,10 +385,10 @@
           <p class="footer-motto">Acolher, cuidar e caminhar ao lado de quem deseja recomeçar.</p>
           <p class="footer-summary">Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
           <ul class="footer-social" aria-label="Redes sociais">
-            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
-            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
           </ul>
         </section>
         <div class="footer-nav-column">
@@ -455,42 +433,15 @@
           </div>
         </div>
       </div>
-      <!-- Bloco: Identificação institucional oficial e retorno ao início do portal -->
+      <!-- Bloco: Identificação institucional oficial e retorno ao início desta página -->
       <div class="footer-bottom">
         <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
         <p>Atendimento voluntário · Conformidade com a LGPD</p>
-        <a href="index.html#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        <a href="#page-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
         <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Cardoso Tirre</a></p>
       </div>
     </div>
   </footer>
-  <script>
-    // Módulo da transparência: filtra documentos por categoria e prepara a impressão do resumo.
-    const filterButtons = document.querySelectorAll('[data-document-filter]');
-    const documentItems = document.querySelectorAll('.portal-document[data-document-category]');
-    const documentGroups = document.querySelectorAll('.portal-group[data-document-category]');
-    const documentCount = document.querySelector('[data-document-count]');
-    const printButton = document.querySelector('[data-print-summary]');
-
-    filterButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const category = button.dataset.documentFilter;
-        let visibleCount = 0;
-        filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        documentItems.forEach((item) => {
-          const isVisible = category === 'all' || item.dataset.documentCategory === category;
-          item.hidden = !isVisible;
-          if (isVisible) visibleCount += 1;
-        });
-        documentGroups.forEach((group) => {
-          group.hidden = category !== 'all' && group.dataset.documentCategory !== category;
-        });
-        if (documentCount) documentCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'documento listado' : 'documentos listados'}`;
-      });
-    });
-
-    if (printButton) printButton.addEventListener('click', () => window.print());
-  </script>
   <!-- Bloco: Widget oficial VLibras disponível em todas as páginas -->
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
