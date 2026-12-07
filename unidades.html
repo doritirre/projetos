@@ -147,8 +147,8 @@
     </section>
   </main>
 
-  <!-- Bloco: Detalhes da unidade selecionada, preenchidos pelo JavaScript -->
-  <dialog class="unit-detail-modal" id="unit-detail-modal" role="dialog" aria-modal="true" aria-labelledby="unit-modal-title" aria-describedby="unit-modal-description">
+  <!-- Bloco: Detalhes da unidade selecionada, preenchidos pelo JavaScript com semântica nativa -->
+  <dialog class="unit-detail-modal" id="unit-detail-modal" aria-modal="true" aria-labelledby="unit-modal-title" aria-describedby="unit-modal-description">
     <div class="unit-modal-shell">
       <button class="unit-modal-close" type="button" data-close-unit-modal aria-label="Fechar detalhes da unidade">&times;</button>
       <div class="unit-modal-content" data-unit-modal-content></div>
@@ -187,7 +187,7 @@
         <h2 id="footer-newsletter-title">Boas ideias merecem chegar até você.</h2>
         <p>Receba novidades da Associação e novos artigos do Blog Maranathá diretamente no seu e-mail.</p>
       </div>
-      <!-- Bloco: Coleta demonstrativa de interesse, sem transmissão ou armazenamento -->
+      <!-- Bloco: Prévia da newsletter, sem transmissão ou armazenamento de dados -->
       <form class="footer-newsletter-form" data-newsletter-form>
         <label class="footer-newsletter-email-label" for="footer-newsletter-email">Seu melhor e-mail</label>
         <div class="footer-newsletter-input-row">
@@ -200,7 +200,7 @@
           <span>Concordo em receber novidades e artigos por e-mail.</span>
         </label>
         <p id="footer-newsletter-consent-error" class="footer-newsletter-error" role="alert" hidden>⚠ É necessário concordar antes de enviar.</p>
-        <p class="footer-newsletter-notice">A inscrição por e-mail ainda não está disponível. O endereço informado não será enviado nem armazenado.</p>
+        <p class="footer-newsletter-notice">Prévia de formulário: a lista ainda está em preparação. Nenhum dado será enviado ou armazenado.</p>
         <p class="footer-newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -262,11 +262,11 @@
           </div>
         </div>
       </div>
-      <!-- Bloco: Identificação institucional oficial e retorno ao início do portal -->
+      <!-- Bloco: Identificação institucional oficial e retorno ao início desta página -->
       <div class="footer-bottom">
         <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
         <p>Atendimento voluntário · Conformidade com a LGPD</p>
-        <a href="index.html#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        <a href="#page-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
         <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Cardoso Tirre</a></p>
       </div>
     </div>
