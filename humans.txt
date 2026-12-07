@@ -6,4 +6,4 @@ Contact/Portfolio: https://www.linkedin.com/in/d-tirre/
 Project: Portal institucional da Associação Maranathá
 Role: Desenvolvimento front-end
 Technologies: HTML5 semântico, CSS3 e JavaScript
-Accessibility: WCAG 2.2, landmarks semânticos, navegação por teclado e atributos ARIA
+Acessibilidade: compromisso com WCAG 2.1 nível AA, eMAG, Lei Brasileira de Inclusão, navegação por teclado e atributos ARIA

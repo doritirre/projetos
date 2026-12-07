@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8fb">
-  <meta name="description" content="Associação Maranathá. Acolhimento, informação e apoio para pessoas e famílias que convivem com a dependência química.">
+  <!-- Bloco: Metadados com a modalidade terapêutica para adultos e a orientação oferecida às famílias -->
+  <meta name="description" content="Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.">
   <meta name="author" content="Dorimar Tirre">
   <link type="text/plain" rel="author" href="humans.txt">
   <title>Associação Maranathá | Um caminho possível, juntos</title>
@@ -13,9 +14,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- Bloco: Dados compartilhados usados pelos templates estruturados da página -->
+  <script src="data/portal-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Bloco: Atalho de teclado para alcançar diretamente o conteúdo principal -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  <!-- Bloco: Definição SVG usada na textura das chamadas editoriais -->
   <svg class="blog-svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="blog-crayon-texture" x="-5%" y="-5%" width="110%" height="110%">
@@ -24,18 +30,23 @@
       </filter>
     </defs>
   </svg>
+  <!-- Bloco: Cabeçalho global com a modalidade terapêutica adulta e opções de acessibilidade -->
   <header class="site-header">
     <div class="header-topbar">
       <div class="header-container topbar-container">
         <p class="topbar-info">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
-          <span>Acolhimento 100% Voluntário · Rede RJ, MG e MA · Conformidade RDC ANVISA nº 29/2011</span>
+          <span>Acolhimento terapêutico voluntário para adultos · Orientação, escuta e informação para familiares · RDC ANVISA nº 29/2011</span>
         </p>
         <div class="topbar-tools">
+          <!-- Bloco: Acesso ao comunicado Freemind no cabeçalho compartilhado -->
           <a class="topbar-freemind" href="#freemind-announcement" data-open-freemind-dialog aria-haspopup="dialog"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
-          <div class="font-size-controls" role="group" aria-label="Tamanho do texto">
+          <!-- Bloco: Controles de leitura, contraste e acesso às informações de acessibilidade -->
+          <div class="accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade">
             <button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button>
             <button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button>
+            <a class="accessibility-page-link" href="acessibilidade.html">Acessibilidade</a>
           </div>
           <p class="topbar-emergency"><span>Urgência:</span> <a href="tel:192">SAMU 192</a></p>
         </div>
@@ -47,7 +58,8 @@
           <span class="brand-logo-frame"><img class="brand-symbol" src="maranatha-logo.jpg" alt=""></span>
           <span class="brand-name">Associação <strong>Maranathá</strong><small>Comunidade Terapêutica · Saúde e Reinserção</small></span>
         </a>
-        <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <!-- Bloco: Navegação principal e acesso ao comunicado institucional -->
+        <nav class="site-nav" id="site-nav" aria-label="Menu principal">
           <a href="#associacao">A Associação</a>
           <a href="unidades.html">Unidades</a>
           <a href="transparencia.html">Transparência</a>
@@ -55,11 +67,15 @@
           <a href="parcerias.html">Parcerias</a>
           <a href="blog.html">Blog</a>
           <div class="drawer-only">
+            <!-- Bloco: Acesso ao comunicado Freemind dentro do menu móvel -->
             <a class="topbar-freemind" href="#freemind-announcement" data-open-freemind-dialog aria-haspopup="dialog"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
           </div>
-          <div class="drawer-font-controls font-size-controls" role="group" aria-label="Tamanho do texto">
+          <!-- Bloco: Controles de acessibilidade mantidos no menu para telas menores -->
+          <div class="drawer-font-controls accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade">
             <button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button>
             <button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button>
+            <a class="accessibility-page-link" href="acessibilidade.html">Acessibilidade</a>
           </div>
           <div class="header-actions">
             <a class="btn-header-outline" href="parcerias.html">Quero Apoiar</a>
@@ -73,9 +89,11 @@
     </div>
   </header>
 
-  <main>
+  <!-- Bloco: Conteúdo principal da página inicial -->
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- Bloco: Acolhimento terapêutico voluntário para adultos e orientação para familiares apresentados em carrossel -->
     <section class="hero" id="inicio">
-      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Imagens de acolhimento e convivência">
+      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Imagens de acolhimento e convivência. Use as setas do teclado para navegar." tabindex="0">
         <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 5" aria-hidden="false">
           <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2200&q=88" alt="Grupo de pessoas reunidas ao ar livre em um momento de convivência" fetchpriority="high">
         </div>
@@ -93,10 +111,10 @@
         </div>
       </div>
       <div class="hero-overlay"></div>
-      <div class="hero-content container">
-        <p class="eyebrow"><span></span><span data-slide-eyebrow>ACOLHIMENTO PARA PESSOAS E FAMÍLIAS</span></p>
+      <div class="hero-content container" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow"><span></span><span data-slide-eyebrow>ACOLHIMENTO TERAPÊUTICO VOLUNTÁRIO · ADULTOS</span></p>
         <h1><span data-slide-title>Acolher</span><br><em data-slide-emphasis>faz diferença.</em></h1>
-        <p class="hero-copy" data-slide-copy>Um espaço de escuta e respeito pode ajudar a enxergar possibilidades, um passo de cada vez.</p>
+        <p class="hero-copy" data-slide-copy>Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
         <div class="hero-actions">
           <a class="button button-teal btn btn-primary" href="#contato">Converse com a Maranathá <span aria-hidden="true">↗</span></a>
           <a class="hero-link" href="#associacao">Conheça a associação <span aria-hidden="true">↓</span></a>
@@ -112,12 +130,13 @@
           <button class="slide-indicator" type="button" data-slide-to="3" aria-label="Mostrar imagem 4" aria-pressed="false"></button>
           <button class="slide-indicator" type="button" data-slide-to="4" aria-label="Mostrar imagem 5" aria-pressed="false"></button>
         </div>
-        <span class="slide-count" aria-hidden="true"><span data-current-slide>01</span> / 05</span>
+        <span class="slide-count" aria-live="polite" aria-atomic="true"><span data-current-slide>01</span> / 05</span>
         <button class="slide-pause" type="button" data-slide-toggle aria-label="Pausar troca automática" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
         <button class="slide-arrow" type="button" data-slide-direction="next" aria-label="Próxima imagem">›</button>
       </div>
     </section>
 
+    <!-- Bloco: Atalhos para acolhimento terapêutico adulto, orientação familiar e canais institucionais -->
     <section class="quick-access" aria-labelledby="quick-access-heading">
       <div class="quick-access-content">
         <div class="quick-access-heading">
@@ -127,8 +146,8 @@
         <div class="quick-access-grid">
           <a class="quick-access-card" href="#caminhos">
             <span class="quick-access-number">01</span>
-            <span class="quick-access-title">Acolhimento e famílias</span>
-            <span class="quick-access-description">Conheça caminhos de apoio para você e para quem caminha junto.</span>
+            <span class="quick-access-title">Acolhimento adulto e orientação familiar</span>
+            <span class="quick-access-description">Acolhimento terapêutico voluntário para adultos; orientação, escuta e informação para familiares.</span>
             <span class="quick-access-link">Ver opções <span aria-hidden="true">→</span></span>
           </a>
           <a class="quick-access-card" href="parcerias.html">
@@ -156,6 +175,7 @@
       </div>
     </section>
 
+    <!-- Bloco: Apresentação da Associação, do acolhimento adulto e da orientação à rede de apoio -->
     <section class="intro-section section-pad" id="associacao">
       <svg class="section-illustration illustration-organic" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
         <path class="illustration-wash" d="M320 0v178c-30 20-66 28-102 20-52-12-78-55-64-104C168 45 235 10 320 0Z"/>
@@ -166,13 +186,15 @@
       <div class="intro-content">
         <h2>Um lugar de escuta.<br><em>Um começo com apoio.</em></h2>
         <div class="intro-text">
-          <p>A Associação Maranathá é uma casa de recuperação para pessoas que enfrentam a dependência química. Acreditamos que cada trajetória é única e merece ser tratada com humanidade, respeito e esperança.</p>
-          <p>Este espaço é também para quem ama, acompanha e procura entender como apoiar. Informação e acolhimento ajudam a abrir conversas importantes.</p>
+          <p>A Associação Maranathá oferece acolhimento terapêutico voluntário exclusivamente a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Cada trajetória é tratada com humanidade, respeito e esperança.</p>
+          <p>Familiares e pessoas próximas podem buscar orientação, escuta e informação para compreender a situação e apoiar quem está em tratamento. O acolhimento terapêutico da comunidade não se destina a familiares.</p>
+          <p>Esse compromisso com o acolhimento também se estende ao ambiente digital: o portal segue padrões internacionais de acessibilidade, incluindo as diretrizes WCAG, para favorecer a autonomia de navegação de qualquer cidadão, família ou parceiro. <a href="acessibilidade.html">Conheça os recursos de acessibilidade do portal.</a></p>
           <a class="underlined-link" href="#contato">Saiba como conversar com a equipe <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
+    <!-- Bloco: Etapas do acolhimento terapêutico voluntário para adultos e orientação à rede de apoio -->
     <section class="path-section section-pad" id="caminhos">
       <svg class="section-illustration illustration-path" viewBox="0 0 360 260" aria-hidden="true" focusable="false">
         <path class="illustration-wash" d="M360 0v146c-47 40-96 66-147 68-45 2-84-17-107-49 57 16 104 9 141-21C286 113 318 67 360 0Z"/>
@@ -184,55 +206,56 @@
           <p class="eyebrow eyebrow-blue"><span></span> CADA HISTÓRIA TEM SEU TEMPO</p>
           <h2>Um caminho de cada vez.</h2>
         </div>
-        <p>Não existe uma conversa igual à outra. O primeiro passo pode ser simplesmente pedir orientação.</p>
+        <p>O acolhimento terapêutico voluntário é destinado exclusivamente a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Familiares e pessoas próximas podem pedir orientação para apoiar quem está em tratamento.</p>
       </div>
       <div class="path-grid row g-3">
         <article class="path-card path-card-blue col-md-6 col-lg-4">
           <span class="card-number">01</span>
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 24c0-8.8 7.2-16 16-16s16 7.2 16 16-7.2 16-16 16c-3 0-5.8-.8-8.2-2.2L8 40l2.2-7.8A15.8 15.8 0 0 1 8 24Z"/><path d="M16 24h16M24 16v16"/></svg></div>
           <h3>Uma conversa<br>sem julgamentos</h3>
-          <p>Falar sobre o que está acontecendo pode ser difícil. A escuta respeitosa ajuda a organizar dúvidas e pensar nos próximos passos.</p>
+          <p>O acolhimento terapêutico voluntário é exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. A equipe orienta sobre os próximos passos.</p>
           <span class="card-accent"></span>
         </article>
         <article class="path-card path-card-pale col-md-6 col-lg-4">
           <span class="card-number">02</span>
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="6"/><path d="M11 39c1.3-8 5.6-12 13-12s11.7 4 13 12M10 18c-3 1-5 3.4-5 6.5s2 5.5 5 6.5m28-13c3 1 5 3.4 5 6.5s-2 5.5-5 6.5"/></svg></div>
-          <h3>Apoio para<br>quem acompanha</h3>
-          <p>Familiares e pessoas próximas também precisam de espaço para receber orientação, falar sobre seus limites e encontrar apoio.</p>
+          <h3>Orientação para<br>quem acompanha</h3>
+          <p>Familiares e pessoas próximas recebem orientação, escuta e informação para apoiar quem está em tratamento. O acolhimento terapêutico voluntário é exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.</p>
           <span class="card-accent"></span>
         </article>
         <article class="path-card path-card-teal col-md-6 col-lg-4">
           <span class="card-number">03</span>
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38V20l14-11 14 11v18H10Z"/><path d="M19 38V27h10v11M16 21h.1M32 21h.1"/></svg></div>
           <h3>Um cotidiano<br>com novos sentidos</h3>
-          <p>O processo de recuperação se constrói com tempo, cuidado e participação. Cada pessoa tem sua própria história e necessidades.</p>
+          <p>Para adultos acolhidos voluntariamente em tratamento terapêutico por enfrentarem problemas relacionados à dependência de álcool e outras drogas, o processo de recuperação se constrói com tempo, cuidado e participação, respeitando a história e as necessidades de cada pessoa.</p>
           <span class="card-accent"></span>
         </article>
       </div>
       <div class="path-steps" aria-labelledby="path-steps-heading">
         <div class="path-steps-heading">
-          <p class="eyebrow eyebrow-blue"><span></span> ACOLHIMENTO VOLUNTÁRIO</p>
-          <h3 id="path-steps-heading">Três etapas, construídas com respeito à história de cada pessoa.</h3>
+          <p class="eyebrow eyebrow-blue"><span></span> ACOLHIMENTO TERAPÊUTICO VOLUNTÁRIO · ADULTOS</p>
+          <h3 id="path-steps-heading">Etapas do acolhimento terapêutico voluntário exclusivo para adultos.</h3>
         </div>
         <ol class="path-steps-list">
           <li>
             <span class="path-step-number">1</span>
-            <div><h4>Escuta e Orientação Inicial</h4><p>Uma conversa para acolher a demanda, esclarecer dúvidas e apresentar possibilidades.</p></div>
+            <div><h4>Escuta e Orientação Inicial</h4><p>Uma conversa com o adulto interessado no acolhimento para esclarecer dúvidas, conhecer sua situação e apresentar possibilidades.</p></div>
           </li>
           <li>
             <span class="path-step-number">2</span>
-            <div><h4>Avaliação Técnica e Plano Singular</h4><p>Com a participação voluntária da pessoa, a equipe avalia necessidades e combina um plano de cuidado individualizado.</p></div>
+            <div><h4>Avaliação Técnica e Plano Singular</h4><p>Com a participação voluntária do adulto, a equipe avalia necessidades e combina um plano de cuidado individualizado.</p></div>
           </li>
           <li>
             <span class="path-step-number">3</span>
-            <div><h4>Convivência Terapêutica e Reinserção Social</h4><p>O percurso pode incluir convivência, fortalecimento de vínculos e apoio à construção de projetos de vida.</p></div>
+            <div><h4>Convivência Terapêutica e Reinserção Social</h4><p>Durante o acolhimento terapêutico voluntário, exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, a pessoa acolhida participa da convivência terapêutica, fortalece vínculos e constrói projetos de vida.</p></div>
           </li>
         </ol>
-        <p class="path-steps-note">As etapas e possibilidades dependem da avaliação individual, da vontade da pessoa e dos serviços disponíveis.</p>
+        <p class="path-steps-note">O ingresso depende da vontade da pessoa adulta, de avaliação individual e dos serviços disponíveis. Familiares recebem orientação, escuta e informação, mas não são acolhidos na comunidade terapêutica.</p>
       </div>
       <p class="section-note">O cuidado adequado depende de avaliação individual. Converse com profissionais de saúde para receber orientação sobre cada situação.</p>
     </section>
 
+    <!-- Bloco: Referências institucionais, incluindo a modalidade terapêutica voluntária exclusiva para adultos -->
     <section class="compliance-seals" aria-label="Selos de compromisso com a saúde e conformidade legal">
       <div class="compliance-seals-inner">
         <div class="compliance-seals-heading">
@@ -242,7 +265,7 @@
         <div class="compliance-seals-grid">
           <article class="seal-badge">
             <span class="seal-badge-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 13 3.5-2 4.1 2.2a2 2 0 0 0 2.2-.1l1.5-1.1a2 2 0 0 1 2-.2l4.7 2.2-5.8 5a2 2 0 0 1-2.3.2l-3.6-2.1H6.5L3 15.5Z"></path><path d="m7 11 2.2-2.5a2 2 0 0 1 2.8-.2l1.2 1m-7 6.8-2-1.3"></path></svg></span>
-            <span class="seal-badge-copy"><strong>Acolhimento 100% Voluntário</strong><span>Respeito à autonomia e aos direitos humanos</span></span>
+            <span class="seal-badge-copy"><strong>Acolhimento terapêutico voluntário</strong><span>Exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas</span></span>
           </article>
           <article class="seal-badge">
             <span class="seal-badge-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span>
@@ -269,6 +292,7 @@
       </div>
     </section>
 
+    <!-- Bloco: Portal da Transparência e acesso a informações, documentos e conformidade institucional -->
     <section class="transparency-section section-pad" id="transparencia" aria-labelledby="transparency-heading">
       <div class="transparency-content">
         <div>
@@ -276,12 +300,13 @@
           <h2 id="transparency-heading">Transparência que fortalece a confiança.</h2>
         </div>
         <div class="transparency-copy">
-          <p>Este espaço é dedicado à divulgação de informações institucionais, relatórios de atividades e documentos relacionados às parcerias da Associação Maranathá. Os materiais serão publicados após validação da equipe, para manter as informações corretas e atualizadas.</p>
+          <p>O Portal da Transparência reúne informações institucionais, documentos de governança, informações sobre conformidade legal e relatórios de atividades da Associação Maranathá.</p>
           <a class="transparency-link" href="transparencia.html">Acessar o Portal da Transparência <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
+    <!-- Bloco: Indicadores públicos apresentados com contexto e fontes -->
     <section class="indicators-section section-pad" id="indicadores" aria-labelledby="indicators-heading">
       <div class="indicators-content">
         <div>
@@ -295,10 +320,11 @@
       </div>
     </section>
 
+    <!-- Bloco: Apresentação da rede de acolhimento terapêutico voluntário adulto e acesso ao diretório -->
     <section class="units-promo" id="unidades" aria-labelledby="units-promo-title">
       <div class="units-promo-content">
         <p class="eyebrow eyebrow-blue"><span></span> PRESENÇA EM TRÊS ESTADOS</p>
-        <h2 id="units-promo-title">Uma rede de acolhimento em 16 unidades.</h2>
+        <h2 id="units-promo-title">Uma rede de acolhimento terapêutico voluntário exclusivo para adultos, em 16 unidades.</h2>
         <p class="units-promo-intro">Conheça a presença da Associação Maranathá no Rio de Janeiro, em Minas Gerais e no Maranhão.</p>
         <div class="units-promo-grid">
           <article class="units-promo-card units-promo-card--rj">
@@ -321,6 +347,7 @@
       </div>
     </section>
 
+    <!-- Bloco: Apresentação do Blog Maranathá como espaço educativo sobre prevenção e reinserção social -->
     <section class="blog-section section-pad" id="blog" aria-labelledby="blog-section-heading">
       <svg class="blog-doodle blog-doodle-brain" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
         <path d="M119 35c-12-19-40-18-49-2-20-4-34 11-31 28-17 10-17 34-1 44-7 19 5 37 25 39 5 20 29 27 45 13l11-12m0-110c12-19 40-18 49-2 20-4 34 11 31 28 17 10 17 34 1 44 7 19-5 37-25 39-5 20-29 27-45 13l-11-12M120 32v122m-68-87c16-4 26 6 22 20m-17 19c16-5 28 3 27 17m14-62c-13 2-17 14-9 23m-6 28c10-8 22-4 25 8m54-53c-16-4-26 6-22 20m17 19c-16-5-28 3-27 17m-14-62c13 2 17 14 9 23m6 28c-10-8-22-4-25 8"></path>
@@ -341,12 +368,13 @@
           <span class="blog-section-sticker" aria-hidden="true">✦</span>
           <p class="blog-section-kicker">UM CANTINHO PARA VOCÊ</p>
           <h3>Autoconhecimento, cuidado e novos caminhos — sem julgamentos.</h3>
-          <p>Leituras leves e responsáveis para aprender, se reconhecer e começar conversas importantes. Os primeiros textos estão sendo preparados.</p>
+          <p>Um espaço de leitura educativa sobre prevenção, cuidado, convivência e reinserção social. As informações sobre famílias tratam de orientação e apoio, não de acolhimento terapêutico.</p>
           <a class="blog-section-link" href="blog.html">Conheça o Blog <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
+    <!-- Bloco: Rede parceira, formas de apoio e convite para parcerias institucionais -->
     <section class="partners-section section-pad" id="parceiros" aria-labelledby="partners-heading">
       <div class="partners-heading">
         <p class="eyebrow eyebrow-blue"><span></span> TRABALHO EM REDE</p>
@@ -355,92 +383,27 @@
           <p>Educação, qualificação, pesquisa e articulação institucional contribuem para ampliar oportunidades e fortalecer redes de apoio.</p>
         </div>
       </div>
-      <div class="partners-grid">
+      <!-- Bloco: Grade preenchida pelo template de parceiros -->
+      <div class="partners-grid" data-partners-grid></div>
+      <template id="partner-card-template">
         <article class="partner-item">
-          <span class="partner-index">01 / EDUCAÇÃO PROFISSIONAL</span>
-          <h3><a class="partner-logo-link" href="https://www.rj.senac.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site do SENAC">
-            <img class="partner-logo" src="senac-logo.svg" alt="Logomarca SENAC">
-          </a></h3>
-          <p>Oferece cursos técnicos e de qualificação que ampliam o acesso à educação profissional e preparam pessoas para o mundo do trabalho.</p>
-          <a class="partner-visit" href="https://www.rj.senac.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
+          <span class="partner-index" data-field="index"></span>
+          <h3><a class="partner-logo-link" data-field="logo-link" target="_blank" rel="noreferrer"><span data-field="logo"></span></a></h3>
+          <p data-field="description"></p>
+          <a class="partner-visit" data-field="visit" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="partner-item">
-          <span class="partner-index">02 / FORMAÇÃO PARA A INDÚSTRIA</span>
-          <h3><a class="partner-logo-link" href="https://www.senai.portaldaindustria.com.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site do SENAI">
-            <img class="partner-logo partner-logo--large" src="senai-logo.png" alt="Logomarca SENAI">
-          </a></h3>
-          <p>Promove educação profissional e desenvolve competências para ampliar oportunidades na indústria e no mundo do trabalho.</p>
-          <a class="partner-visit" href="https://www.senai.portaldaindustria.com.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">03 / CIDADANIA E FAMÍLIA</span>
-          <h3><a class="partner-logo-link" href="https://cidadania.prefeitura.rio/" target="_blank" rel="noreferrer" aria-label="Visitar o site da SECID">
-            <span class="partner-logo-frame partner-logo-frame-prefeitura"><img class="partner-logo" src="prefeitura-rio-logo.png" alt="Logomarca da Prefeitura do Rio de Janeiro"></span>
-            <span class="partner-affiliation">SECID</span>
-          </a></h3>
-          <p>Secretaria da Prefeitura do Rio dedicada à cidadania e à proteção social de famílias e pessoas em situação de vulnerabilidade.</p>
-          <a class="partner-visit" href="https://cidadania.prefeitura.rio/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">04 / POLÍTICA PÚBLICA FEDERAL</span>
-          <h3><a class="partner-logo-link" href="https://www.gov.br/mds/pt-br/composicao/secretaria-executiva/departamento-de-entidades-de-apoio-e-acolhimento-atuantes-em-alcool-e-drogas" target="_blank" rel="noreferrer" aria-label="Visitar a página do DEPAD">
-            <img class="partner-logo" src="depad-logo.webp" alt="Logomarca GOV.BR">
-            <span class="partner-affiliation">DEPAD<span class="partner-affiliation-sub">MDS</span></span>
-          </a></h3>
-          <p>Departamento federal que regula, monitora e fiscaliza entidades de apoio e acolhimento atuantes em álcool e outras drogas.</p>
-          <a class="partner-visit" href="https://www.gov.br/mds/pt-br/composicao/secretaria-executiva/departamento-de-entidades-de-apoio-e-acolhimento-atuantes-em-alcool-e-drogas" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">05 / EMPREENDEDORISMO E QUALIFICAÇÃO</span>
-          <h3><a class="partner-logo-link" href="https://sebrae.com.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site do Sebrae">
-            <img class="partner-logo" src="sebrae-logo.svg" alt="Logomarca Sebrae">
-          </a></h3>
-          <p>Apoia pequenos negócios com orientação e capacitação, contribuindo para a gestão institucional, a qualificação profissional e a geração de renda.</p>
-          <a class="partner-visit" href="https://sebrae.com.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">06 / REPRESENTAÇÃO E CAPACITAÇÃO</span>
-          <h3><a class="partner-logo-link" href="https://febract.org.br/portal/" target="_blank" rel="noreferrer" aria-label="Visitar o site da FEBRACT">
-            <span class="partner-logo-backdrop"><img class="partner-logo partner-logo--large" src="febract-header-logo.png" alt="Logomarca FEBRACT"></span>
-          </a></h3>
-          <p>Representa e capacita comunidades terapêuticas desde 1990, difundindo referências para um acolhimento voluntário, humanizado e conforme às normas.</p>
-          <a class="partner-visit" href="https://febract.org.br/portal/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">07 / FREEMIND · ISSUP BRASIL</span>
-          <h3><a class="partner-logo-link" href="https://www.freemind.com.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site do Movimento Freemind">
-            <img class="partner-logo partner-logo--large partner-logo--featured" src="freemind-logo-sharp.png" alt="Logomarca Movimento Freemind">
-          </a></h3>
-          <p>Promove prevenção, capacitação e boas práticas baseadas em evidências, apoiando a atualização profissional e o intercâmbio de conhecimento.</p>
-          <a class="partner-visit" href="https://www.freemind.com.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">08 / ARTICULAÇÃO NACIONAL</span>
-          <h3><a class="partner-logo-link" href="https://confenact.org.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site da CONFENACT">
-            <img class="partner-logo partner-logo--large partner-logo--featured" src="confenact-logo.png" alt="Logomarca CONFENACT">
-          </a></h3>
-          <p>Articula federações e representa comunidades terapêuticas nacionalmente, promovendo diálogo sobre políticas públicas e direitos humanos.</p>
-          <a class="partner-visit" href="https://confenact.org.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="partner-item">
-          <span class="partner-index">09 / PESQUISA E EVIDÊNCIAS</span>
-          <h3><a class="partner-logo-link" href="https://lenad.uniad.org.br/" target="_blank" rel="noreferrer" aria-label="Visitar o site do LENAD">
-            <img class="partner-logo partner-logo--large partner-logo--featured" src="lenad-logo.svg" alt="Logomarca LENAD">
-          </a></h3>
-          <p>Estudo da UNIAD/UNIFESP sobre álcool, drogas e tratamento no Brasil, que subsidia estratégias de prevenção e cuidado baseadas em evidências.</p>
-          <a class="partner-visit" href="https://lenad.uniad.org.br/" target="_blank" rel="noreferrer">Visitar site <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+      </template>
       <div class="partner-invite">
         <div class="partner-invite-copy">
           <span class="partner-invite-label">NOVAS PARCERIAS</span>
           <h3>Quer somar a essa rede?</h3>
-          <p>Conheça o espaço que estamos preparando para futuras parcerias com a Associação Maranathá.</p>
+          <p>Conheça as formas de apoio, doações e parcerias institucionais disponíveis para fortalecer a Associação Maranathá.</p>
         </div>
         <a class="partner-invite-link" href="parcerias.html">Tenho interesse <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
+    <!-- Bloco: Orientação familiar e definição do acolhimento terapêutico voluntário adulto -->
     <section class="family-section" id="familia">
       <svg class="section-illustration illustration-family" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
         <path class="illustration-wash" d="M300 0v166c-31 25-68 32-103 18-40-16-54-56-36-96C182 44 235 15 300 0Z"/>
@@ -453,17 +416,18 @@
       </div>
       <div class="family-content">
         <p class="eyebrow eyebrow-blue"><span></span> PARA QUEM CAMINHA JUNTO</p>
-        <h2>Você também<br>merece <em>acolhimento.</em></h2>
-        <p>Conviver com a dependência química de alguém próximo pode trazer dúvidas, medo e cansaço. Cuidar de si não é abandonar quem você ama: é reconhecer que essa caminhada também pede apoio para você.</p>
+        <h2>Orientação e apoio<br>para quem <em>caminha junto.</em></h2>
+        <p>Conviver com problemas relacionados à dependência de álcool e outras drogas de alguém próximo pode trazer dúvidas, medo e cansaço. Familiares e pessoas próximas podem buscar orientação, escuta e informação para lidar com a situação e apoiar quem está em tratamento. O acolhimento terapêutico voluntário é exclusivo para adultos.</p>
         <ul class="family-list">
           <li><span aria-hidden="true">+</span> Procure informação confiável e converse com profissionais.</li>
           <li><span aria-hidden="true">+</span> Compartilhe suas preocupações com alguém de confiança.</li>
-          <li><span aria-hidden="true">+</span> Respeite seus limites e busque apoio para a família.</li>
+          <li><span aria-hidden="true">+</span> Respeite seus limites e procure orientação para a rede familiar.</li>
         </ul>
         <a class="button button-blue btn btn-primary" href="#contato">Peça orientação <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
+    <!-- Bloco: Respostas sobre acolhimento terapêutico voluntário exclusivo para adultos e orientação familiar -->
     <section class="faq-section section-pad" aria-labelledby="faq-heading">
       <div class="faq-heading">
         <p class="eyebrow eyebrow-blue"><span></span> DÚVIDAS FREQUENTES</p>
@@ -473,11 +437,15 @@
       <div class="faq-list">
         <details>
           <summary>Como posso conversar com a Associação Maranathá?<span aria-hidden="true"></span></summary>
-          <p>Use os canais oficiais indicados nesta página para conversar com a equipe e conhecer as possibilidades de acolhimento e orientação.</p>
+          <p>O acolhimento terapêutico voluntário é exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Familiares e pessoas próximas podem procurar a equipe para receber orientação, escuta e informação.</p>
+        </details>
+        <details>
+          <summary>Quem pode ser acolhido na comunidade terapêutica?<span aria-hidden="true"></span></summary>
+          <p>Somente adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas e escolhem voluntariamente o acolhimento terapêutico podem ser acolhidos. Familiares e pessoas próximas recebem orientação, escuta e informação, mas não são acolhidos na comunidade terapêutica.</p>
         </details>
         <details>
           <summary>A família pode buscar orientação também?<span aria-hidden="true"></span></summary>
-          <p>Sim. Familiares e pessoas próximas podem procurar informações e apoio. A equipe poderá orientar sobre as possibilidades disponíveis e os próximos passos para cada caso.</p>
+          <p>Sim. Familiares e pessoas próximas podem procurar orientação, escuta e informação sobre como lidar com a situação e apoiar quem está em tratamento. Esse apoio não é acolhimento terapêutico.</p>
         </details>
         <details>
           <summary>O que fazer em uma situação urgente?<span aria-hidden="true"></span></summary>
@@ -486,21 +454,67 @@
       </div>
     </section>
 
+    <!-- Bloco: Contato institucional compacto com canais oficiais e orientação direta -->
     <section class="contact-section" id="contato">
       <div class="contact-copy">
         <p class="eyebrow"><span></span> UM PRIMEIRO PASSO</p>
         <h2>Uma conversa<br>pode abrir <em>caminhos.</em></h2>
         <p>Entre em contato com a Associação Maranathá para conhecer o trabalho e entender como buscar orientação.</p>
       </div>
+      <!-- Bloco: Canais organizados em grupos horizontais para reduzir o comprimento da seção -->
       <div class="contact-panel">
-        <div class="contact-item"><span class="contact-icon" aria-hidden="true">01</span><div><span class="contact-label">TELEFONE E WHATSAPP</span><p class="contact-placeholder">[Telefone / WhatsApp oficial]</p></div></div>
-        <div class="contact-item"><span class="contact-icon" aria-hidden="true">02</span><div><span class="contact-label">ENDEREÇO</span><p class="contact-placeholder">[Endereço institucional e horários]</p></div></div>
+        <div class="contact-primary-grid">
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">TELEFONE FIXO</span>
+              <p class="contact-value"><a class="contact-phone-link" href="tel:+552134390385">(21) 3439-0385</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">WHATSAPP OFICIAL</span>
+              <p class="contact-value"><a class="contact-phone-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer">+55 (21) 98458-9108</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">HORÁRIO DE ATENDIMENTO</span>
+              <p class="contact-value">Segunda a sexta, das 8h às 17h</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-details-grid">
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">E-MAIL OFICIAL</span>
+              <p class="contact-value"><a class="contact-phone-link" href="mailto:contato@maranatha.com">contato@maranatha.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">ENDEREÇO INSTITUCIONAL</span>
+              <p class="contact-value">Rua Adolfo Bergamini, 199 – Engenho de Dentro, Rio de Janeiro – RJ, CEP 20730-000. Rede com 16 unidades no RJ, MG e MA.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Bloco: Links diretos às redes sociais oficiais disponíveis na seção de contato -->
+        <nav class="contact-social" aria-label="Redes sociais oficiais">
+          <span class="contact-label">REDES SOCIAIS</span>
+          <div class="contact-social-links">
+            <a href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram">Instagram</a>
+            <a href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook">Facebook</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube">YouTube</a>
+            <a href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp">WhatsApp</a>
+          </div>
+        </nav>
       </div>
     </section>
 
+    <!-- Bloco: Orientação para emergências fora do escopo de atendimento do portal -->
     <aside class="urgent-note"><span class="urgent-mark" aria-hidden="true">!</span><p><strong>Precisa de ajuda imediata?</strong> Em uma emergência médica ou risco à vida, ligue para o SAMU (192) ou procure o serviço de urgência mais próximo.</p></aside>
   </main>
 
+  <!-- Bloco: Comunicado Freemind, aberto automaticamente uma vez ou por acionamento explícito -->
   <dialog class="freemind-dialog" id="freemind-announcement" role="dialog" aria-modal="true" aria-labelledby="freemind-modal-title" aria-describedby="freemind-modal-description">
     <div class="freemind-dialog-content">
       <button class="freemind-dialog-close" type="button" data-close-freemind-dialog aria-label="Fechar comunicado">&times;</button>
@@ -518,25 +532,27 @@
     </div>
   </dialog>
 
+  <!-- Bloco: Acesso ao WhatsApp oficial e retorno ao início da página -->
   <div class="floating-actions" aria-label="Ações rápidas">
-    <button class="whatsapp-contact" type="button" disabled aria-label="WhatsApp da Associação Maranathá: contato em configuração" title="O número oficial será adicionado após confirmação">
+    <a class="whatsapp-contact" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp da Associação Maranathá: +55 (21) 98458-9108" title="WhatsApp: +55 (21) 98458-9108">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
       <span>WhatsApp</span>
-      <span class="whatsapp-status">Em breve</span>
-    </button>
+    </a>
     <a class="back-to-top" href="#inicio" aria-label="Voltar ao início da página">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
       <span>Início</span>
     </a>
   </div>
 
+  <!-- Bloco: Rodapé institucional e canais complementares -->
   <footer class="site-footer">
     <div class="footer-container">
-      <section class="footer-cta-bar" aria-label="Orientação e apoio">
+      <!-- Bloco: Orientação à rede familiar e definição do acolhimento terapêutico voluntário exclusivo para adultos -->
+      <section class="footer-cta-bar" aria-label="Orientação a familiares e acolhimento terapêutico voluntário exclusivo para adultos">
         <div class="footer-cta-card">
           <div>
-            <h2>Precisa de orientação para você ou um familiar?</h2>
-            <p>Estamos disponíveis para ouvir, acolher e conversar sobre os caminhos possíveis.</p>
+            <h2>Precisa de orientação para apoiar um adulto em tratamento?</h2>
+            <p>Familiares e pessoas próximas podem receber escuta, orientação e informação. O acolhimento terapêutico voluntário é exclusivo para adultos.</p>
           </div>
           <a class="footer-cta-link" href="#contato">Fale com a equipe <span aria-hidden="true">→</span></a>
         </div>
@@ -549,6 +565,7 @@
         </div>
       </section>
 
+      <!-- Bloco: Newsletter informativa, ainda sem transmissão de dados -->
       <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
         <svg class="footer-newsletter-doodles" viewBox="0 0 360 230" aria-hidden="true" focusable="false">
           <g class="newsletter-doodle-sparkles">
@@ -571,80 +588,105 @@
           <h2 id="footer-newsletter-title">Boas ideias merecem chegar até você.</h2>
           <p>Receba novidades da Associação e novos artigos do Blog Maranathá diretamente no seu e-mail.</p>
         </div>
+        <!-- Bloco: Coleta demonstrativa de interesse, sem transmissão ou armazenamento -->
         <form class="footer-newsletter-form" data-newsletter-form>
-          <label class="visually-hidden" for="footer-newsletter-email">Seu melhor e-mail</label>
+          <label class="footer-newsletter-email-label" for="footer-newsletter-email">Seu melhor e-mail</label>
           <div class="footer-newsletter-input-row">
-            <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-            <button type="submit">Quero receber <span aria-hidden="true">→</span></button>
+            <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" aria-invalid="false" aria-describedby="footer-newsletter-email-error" required>
+            <button type="submit" aria-busy="false">Quero receber <span aria-hidden="true">→</span></button>
           </div>
-          <label class="footer-newsletter-consent">
-            <input name="consent" type="checkbox" required>
+          <p id="footer-newsletter-email-error" class="footer-newsletter-error" role="alert" hidden>⚠ Informe um endereço de e-mail válido.</p>
+          <label class="footer-newsletter-consent" for="footer-newsletter-consent">
+            <input id="footer-newsletter-consent" name="consent" type="checkbox" aria-invalid="false" aria-describedby="footer-newsletter-consent-error" required>
             <span>Concordo em receber novidades e artigos por e-mail.</span>
           </label>
+          <p id="footer-newsletter-consent-error" class="footer-newsletter-error" role="alert" hidden>⚠ É necessário concordar antes de enviar.</p>
           <p class="footer-newsletter-notice">Prévia de formulário: a lista ainda está em preparação. Nenhum dado será enviado ou armazenado.</p>
           <p class="footer-newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
         </form>
       </section>
 
       <div class="footer-grid">
+        <!-- Bloco: Identificação institucional, acolhimento terapêutico adulto e links oficiais -->
         <section class="footer-identity" aria-label="Sobre a Associação Maranathá">
           <a class="footer-brand" href="#inicio" aria-label="Associação Maranathá, início">
-            <img src="maranatha-logo.jpg" alt="Logotipo da Associação Maranathá">
+            <img src="maranatha-logo.jpg" alt="Associação Maranathá">
             <span>Associação <strong>Maranathá</strong></span>
           </a>
-          <p class="footer-motto">Acolher. Caminhar junto. Recomeçar.</p>
-          <p class="footer-summary">Comunidade terapêutica dedicada ao acolhimento voluntário, escuta humanizada e reinserção social.</p>
+          <p class="footer-motto">Acolher, cuidar e caminhar ao lado de quem deseja recomeçar.</p>
+          <p class="footer-summary">Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
           <ul class="footer-social" aria-label="Redes sociais">
-            <li><span class="footer-social-icon" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></li>
-            <li><span class="footer-social-icon" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></li>
-            <li><span class="footer-social-icon" role="img" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></li>
-            <li><span class="footer-social-icon" role="img" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></li>
+            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
           </ul>
         </section>
 
         <div class="footer-nav-column">
-          <h2>Acolhimento</h2>
+          <h2>Acolhimento e orientação</h2>
+          <!-- Bloco: Atalhos do rodapé para informações de acolhimento -->
           <nav aria-label="Links de acolhimento">
             <a href="#associacao">A Associação</a>
             <a href="#caminhos">Etapas do Acolhimento</a>
-            <a href="#familia">Apoio às Famílias</a>
+            <a href="#familia">Orientação às Famílias</a>
             <a href="#faq-heading">Dúvidas Frequentes</a>
           </nav>
         </div>
 
         <div class="footer-nav-column">
           <h2>Transparência e Conhecimento</h2>
+          <!-- Bloco: Navegação do rodapé para transparência, dados, conteúdo e acessibilidade -->
           <nav aria-label="Links institucionais">
             <a href="transparencia.html">Portal da Transparência</a>
             <a href="indicadores.html">Indicadores e Dados</a>
             <a href="unidades.html">Nossas Unidades</a>
             <a href="blog.html">Blog Maranathá</a>
+            <a href="acessibilidade.html">Acessibilidade</a>
             <a href="#freemind-announcement" data-open-freemind-dialog aria-haspopup="dialog">Congresso Freemind 2026</a>
           </nav>
         </div>
 
         <div class="footer-nav-column footer-contact-column">
           <h2>Parcerias e Contato</h2>
+          <!-- Bloco: Acesso a parcerias e canais de contato -->
           <nav aria-label="Links de contato e parcerias">
             <a href="parcerias.html">Seja Parceiro / Doações</a>
             <a href="#contato">Fale com a Equipe</a>
           </nav>
+          <!-- Bloco: Canais oficiais e horário de atendimento da rede institucional -->
           <div class="footer-contact-info">
-            <h3>Endereço e unidades</h3>
-            <p>[Endereço institucional e unidades de atendimento]</p>
+            <h3>Telefone fixo</h3>
+            <p><a href="tel:+552134390385">(21) 3439-0385</a></p>
+            <h3>E-mail oficial</h3>
+            <p><a href="mailto:contato@maranatha.com">contato@maranatha.com</a></p>
             <h3>Horário de atendimento</h3>
-            <p>[Dias e horários de atendimento]</p>
+            <p>Segunda a sexta, das 8h às 17h</p>
+            <h3>Endereço e unidades</h3>
+            <p>Rua Adolfo Bergamini, 199 – Engenho de Dentro, Rio de Janeiro – RJ, CEP 20730-000. O atendimento também abrange as demais unidades da rede no RJ, MG e MA.</p>
           </div>
         </div>
       </div>
 
+      <!-- Bloco: Identificação institucional oficial e retorno ao início do portal -->
       <div class="footer-bottom">
-        <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 00.000.000/0001-00</p>
+        <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
         <p>Atendimento voluntário · Conformidade com a LGPD</p>
         <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
         <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Tirre</a></p>
       </div>
     </div>
   </footer>
+  <!-- Bloco: Widget oficial VLibras para tradução do conteúdo em Libras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
 </body>
 </html>

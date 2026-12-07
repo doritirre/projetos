@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15344b">
+  <meta name="description" content="Conheça os recursos de acessibilidade do portal da Associação Maranathá e saiba como relatar barreiras de navegação.">
+  <meta name="author" content="Dorimar Cardoso Tirre">
+  <link type="text/plain" rel="author" href="humans.txt">
+  <title>Acessibilidade | Associação Maranathá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="page-top" class="accessibility-portal">
+  <!-- Bloco: Atalho para alcançar diretamente o conteúdo principal -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Bloco: Cabeçalho global com a modalidade terapêutica adulta e opções de acessibilidade -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="header-container topbar-container">
+        <p class="topbar-info">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>Acolhimento terapêutico voluntário para adultos · Orientação, escuta e informação para familiares · RDC ANVISA nº 29/2011</span>
+        </p>
+        <div class="topbar-tools">
+          <!-- Bloco: Acesso ao comunicado Freemind no cabeçalho compartilhado -->
+          <a class="topbar-freemind" href="index.html#freemind-announcement"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
+          <!-- Bloco: Controles de leitura, contraste e acesso às informações de acessibilidade -->
+          <div class="accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade">
+            <button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button>
+            <a class="accessibility-page-link" href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+          </div>
+          <p class="topbar-emergency"><span>Urgência:</span> <a href="tel:192">SAMU 192</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="header-container header-main-container">
+        <a class="brand" href="index.html#inicio" aria-label="Associação Maranathá, início">
+          <span class="brand-logo-frame"><img class="brand-symbol" src="maranatha-logo.jpg" alt=""></span>
+          <span class="brand-name">Associação <strong>Maranathá</strong><small>Comunidade Terapêutica · Saúde e Reinserção</small></span>
+        </a>
+        <!-- Bloco: Navegação institucional e controles acessíveis no menu para telas menores -->
+        <nav class="site-nav" id="site-nav" aria-label="Menu principal">
+          <a href="index.html#associacao">A Associação</a>
+          <a href="unidades.html">Unidades</a>
+          <a href="transparencia.html">Transparência</a>
+          <a href="indicadores.html">Indicadores</a>
+          <a href="parcerias.html">Parcerias</a>
+          <a href="blog.html">Blog</a>
+          <div class="drawer-only">
+            <!-- Bloco: Acesso ao comunicado Freemind dentro do menu móvel -->
+            <a class="topbar-freemind" href="index.html#freemind-announcement"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
+          </div>
+          <!-- Bloco: Controles de acessibilidade mantidos no menu para telas menores -->
+          <div class="drawer-font-controls accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade">
+            <button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button>
+            <a class="accessibility-page-link" href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+          </div>
+          <div class="header-actions">
+            <a class="btn-header-outline" href="parcerias.html">Quero Apoiar</a>
+            <a class="btn-header-primary" href="index.html#contato">Pedir Orientação <span aria-hidden="true">↗</span></a>
+          </div>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bloco: Declaração institucional, recursos disponíveis e canal para relatos -->
+  <main class="portal-main accessibility-main" id="conteudo-principal" tabindex="-1">
+    <p class="portal-breadcrumb"><a href="index.html">Início</a><span aria-hidden="true">/</span>Acessibilidade</p>
+
+    <!-- Bloco: Apresentação do compromisso institucional com acessibilidade -->
+    <section class="portal-hero accessibility-hero" aria-labelledby="accessibility-title">
+      <div>
+        <p class="portal-eyebrow"><span aria-hidden="true"></span> ACESSO À INFORMAÇÃO E AUTONOMIA</p>
+        <h1 id="accessibility-title">Acessibilidade no portal</h1>
+        <p class="portal-hero-copy">A Associação Maranathá busca oferecer a todas as pessoas acesso autônomo às informações e aos serviços publicados neste portal.</p>
+      </div>
+    </section>
+
+    <!-- Bloco: Referenciais legais e técnicos que orientam as melhorias do portal -->
+    <section class="accessibility-section accessibility-commitment" aria-labelledby="accessibility-commitment-title">
+      <h2 id="accessibility-commitment-title">Compromisso institucional</h2>
+      <p>Trabalhamos para alinhar o portal às Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.1, nível AA, ao Modelo de Acessibilidade em Governo Eletrônico (eMAG) e aos princípios da Lei Brasileira de Inclusão da Pessoa com Deficiência — Lei nº 13.146/2015.</p>
+      <p>Esses referenciais orientam a evolução do conteúdo e dos recursos digitais. Esta declaração registra um compromisso de melhoria contínua e não representa uma certificação formal de conformidade.</p>
+      <ul class="accessibility-reference-list" aria-label="Referenciais de acessibilidade">
+        <li>WCAG 2.1 Nível AA</li>
+        <li>eMAG</li>
+        <li>Lei nº 13.146/2015 (LBI)</li>
+      </ul>
+    </section>
+
+    <!-- Bloco: Recursos de navegação, leitura e acesso a conteúdo multimídia -->
+    <section class="accessibility-section accessibility-resources" aria-labelledby="accessibility-resources-title">
+      <h2 id="accessibility-resources-title">Recursos disponíveis</h2>
+      <ul class="accessibility-resource-list">
+        <li>
+          <span class="accessibility-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h2m2 0h2m2 0h2M7 14h10"></path></svg></span>
+          <p><strong>Navegação por teclado:</strong> use Tab e Shift+Tab para percorrer os controles e links e Enter para ativá-los. Esc fecha o menu móvel e os diálogos disponíveis. O link “Pular para o conteúdo principal”, no início da página, permite avançar diretamente ao conteúdo.</p>
+        </li>
+        <li>
+          <span class="accessibility-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3"></circle><path d="M5 20c1-4 3.5-6 7-6s6 2 7 6M8 8H5m11 0h3"></path></svg></span>
+          <p><strong>Leitores de tela:</strong> a estrutura semântica do HTML, os rótulos dos controles e as descrições textuais auxiliam o uso com NVDA, JAWS e VoiceOver.</p>
+        </li>
+        <li>
+          <span class="accessibility-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="M12 4v16M12 8h4.5M12 12h7M12 16h4.5"></path></svg></span>
+          <p><strong>Ajustes de leitura e contraste:</strong> os controles A- e A+ alteram o tamanho do texto; “Alto contraste” alterna uma apresentação de alto contraste. As preferências são mantidas no navegador.</p>
+        </li>
+        <li>
+          <span class="accessibility-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v12H9l-5 3V5Z"></path><path d="M8 9h8M8 13h5"></path></svg></span>
+          <p><strong>Tradução em Libras:</strong> o portal disponibiliza o assistente oficial VLibras.</p>
+        </li>
+        <li>
+          <span class="accessibility-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg></span>
+          <p><strong>Vídeos institucionais:</strong> quando publicados, os vídeos contam com legendas e transcrição textual.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bloco: Canal para identificar barreiras e orientar melhorias contínuas -->
+    <section class="accessibility-section accessibility-feedback-section" aria-labelledby="accessibility-feedback-title">
+      <h2 id="accessibility-feedback-title">Melhoria Contínua</h2>
+      <p>Se encontrar uma barreira de navegação ou tiver uma sugestão, relate à equipe pelos canais oficiais na <a href="index.html#contato">página de contato</a> ou envie um e-mail. A informação ajuda a identificar ajustes necessários.</p>
+      <p>No momento, a página de contato não possui formulário de envio. O portal disponibiliza atendimento por telefone, WhatsApp e e-mail.</p>
+      <div class="accessibility-feedback">
+        <a class="accessibility-feedback-link" href="index.html#contato">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H8l-4 4V5Z"></path><path d="M8 9h8M8 12h5"></path></svg>
+          <span>Acessar canais de contato</span>
+        </a>
+        <a class="accessibility-feedback-link" href="mailto:contato@maranatha.com?subject=Relato%20de%20barreira%20de%20acessibilidade">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+          <span>Enviar relato por e-mail</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bloco: Rodapé institucional com navegação, contato e crédito de autoria -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <!-- Bloco: Colunas de identidade, navegação institucional e contato -->
+      <div class="footer-grid">
+        <!-- Bloco: Identificação institucional, acolhimento terapêutico adulto e resumo da atuação -->
+        <section class="footer-identity" aria-label="Sobre a Associação Maranathá">
+          <a class="footer-brand" href="index.html#inicio" aria-label="Associação Maranathá, início">
+            <img src="maranatha-logo.jpg" alt="Associação Maranathá">
+            <span>Associação <strong>Maranathá</strong></span>
+          </a>
+          <p class="footer-motto">Acolher, cuidar e caminhar ao lado de quem deseja recomeçar.</p>
+          <p class="footer-summary">Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
+        </section>
+        <div class="footer-nav-column">
+          <h2>Acolhimento e orientação</h2>
+          <!-- Bloco: Atalhos do rodapé para informações de acolhimento -->
+          <nav aria-label="Links de acolhimento">
+            <a href="index.html#associacao">A Associação</a>
+            <a href="unidades.html">Nossas Unidades</a>
+            <a href="index.html#familia">Orientação às Famílias</a>
+          </nav>
+        </div>
+        <div class="footer-nav-column">
+          <h2>Transparência e Conhecimento</h2>
+          <!-- Bloco: Acesso aos conteúdos institucionais e à página de acessibilidade -->
+          <nav aria-label="Links institucionais">
+            <a href="transparencia.html">Portal da Transparência</a>
+            <a href="indicadores.html">Indicadores e Dados</a>
+            <a href="blog.html">Blog Maranathá</a>
+            <a href="acessibilidade.html" aria-current="page">Acessibilidade</a>
+          </nav>
+        </div>
+        <div class="footer-nav-column footer-contact-column">
+          <h2>Parcerias e Contato</h2>
+          <!-- Bloco: Canais oficiais de contato e colaboração -->
+          <nav aria-label="Links de contato e parcerias">
+            <a href="parcerias.html">Seja Parceiro / Doações</a>
+            <a href="index.html#contato">Fale com a Equipe</a>
+          </nav>
+          <!-- Bloco: Telefone e e-mail oficiais da Associação -->
+          <div class="footer-contact-info">
+            <h3>Telefone fixo</h3>
+            <p><a href="tel:+552134390385">(21) 3439-0385</a></p>
+            <h3>E-mail oficial</h3>
+            <p><a href="mailto:contato@maranatha.com">contato@maranatha.com</a></p>
+          </div>
+        </div>
+      </div>
+      <!-- Bloco: Dados institucionais e retorno ao início da página -->
+      <div class="footer-bottom">
+        <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
+        <p>Atendimento voluntário · Conformidade com a LGPD</p>
+        <a href="#page-top">Voltar ao topo <span aria-hidden="true">↑</span></a>
+        <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Cardoso Tirre</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bloco: Widget oficial VLibras para tradução do conteúdo em Libras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fb">
+  <!-- Bloco: Identificação autoral e recursos visuais compartilhados com o portal -->
+  <meta name="description" content="Biblioteca viva dos padrões visuais e interativos do portal da Associação Maranathá.">
+  <meta name="author" content="Dorimar Cardoso Tirre">
+  <title>Sistema de Design | Associação Maranathá</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Bloco: Atalho de teclado para alcançar o conteúdo principal da biblioteca -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <!-- Bloco: Definição SVG exigida pela textura editorial presente no portal -->
+  <svg class="blog-svg-definitions" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="blog-crayon-texture" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="grain"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Bloco: Cabeçalho institucional adaptado com âncoras para cada seção do sistema -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="header-container topbar-container">
+        <p class="topbar-info">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <span>Biblioteca viva · Componentes reais do portal da Associação Maranathá</span>
+        </p>
+        <div class="topbar-tools">
+          <a class="topbar-freemind" href="#motion"><span aria-hidden="true"></span>Movimento e interação</a>
+          <div class="accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade">
+            <button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button>
+            <button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button>
+            <button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button>
+            <a class="accessibility-page-link" href="acessibilidade.html">Acessibilidade</a>
+          </div>
+          <p class="topbar-emergency"><span>Urgência:</span> <a href="tel:192">SAMU 192</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="header-container header-main-container">
+        <a class="brand" href="#inicio" aria-label="Associação Maranathá, início">
+          <span class="brand-logo-frame"><img class="brand-symbol" src="maranatha-logo.jpg" alt=""></span>
+          <span class="brand-name">Associação <strong>Maranathá</strong><small>Sistema de Design · Biblioteca viva</small></span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Seções do sistema de design">
+          <a href="#inicio">Hero</a>
+          <a href="#typography">Tipografia</a>
+          <a href="#colors">Cores</a>
+          <a href="#components">Componentes</a>
+          <a href="#layout-spacing">Layout</a>
+          <a href="#motion">Movimento</a>
+          <a href="#icons">Ícones</a>
+          <div class="header-actions">
+            <a class="btn-header-outline" href="#typography">Ver tipografia</a>
+            <a class="btn-header-primary" href="#components">Explorar componentes <span aria-hidden="true">↗</span></a>
+          </div>
+        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bloco: Exemplos canônicos do portal organizados por contexto visual e funcional -->
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- Bloco: Hero original com texto editorial substituído pela apresentação da biblioteca -->
+    <section class="hero" id="inicio">
+      <div class="hero-carousel" role="region" aria-roledescription="carrossel" aria-label="Imagens de acolhimento e convivência. Use as setas do teclado para navegar." tabindex="0">
+        <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 5" aria-hidden="false">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2200&q=88" alt="Grupo de pessoas reunidas ao ar livre em um momento de convivência" fetchpriority="high">
+        </div>
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 de 5" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=88" alt="Família compartilhando um momento de proximidade" loading="lazy">
+        </div>
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 de 5" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=2200&q=88" alt="Adultos e crianças caminhando juntos ao ar livre" loading="lazy">
+        </div>
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="4 de 5" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88" alt="Pessoas conversando e colaborando em grupo" loading="lazy">
+        </div>
+        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="5 de 5" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=2200&q=88" alt="Amigos reunidos em um encontro descontraído" loading="lazy">
+        </div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content container" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow"><span></span><span data-slide-eyebrow>SISTEMA DE DESIGN · ASSOCIAÇÃO MARANATHÁ</span></p>
+        <h1><span data-slide-title>Design</span><br><em data-slide-emphasis>com propósito.</em></h1>
+        <p class="hero-copy" data-slide-copy>Conheça os padrões de tipografia, cores, superfícies, componentes, layouts e movimentos que dão forma ao portal da Associação Maranathá. Esta biblioteca reúne exemplos reais e interativos para orientar sua aplicação consistente em cada página.</p>
+        <div class="hero-actions">
+          <a class="button button-teal btn btn-primary" href="#components">Converse com a Maranathá <span aria-hidden="true">↗</span></a>
+          <a class="hero-link" href="#typography">Conheça o sistema <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-caption"><span class="caption-rule"></span> CUIDADO COM RESPEITO, PRESENÇA E DIGNIDADE</div>
+      <div class="hero-controls" aria-label="Controles do slideshow">
+        <button class="slide-arrow" type="button" data-slide-direction="prev" aria-label="Imagem anterior">‹</button>
+        <div class="slide-indicators" role="group" aria-label="Escolher imagem">
+          <button class="slide-indicator is-active" type="button" data-slide-to="0" aria-label="Mostrar imagem 1" aria-pressed="true"></button>
+          <button class="slide-indicator" type="button" data-slide-to="1" aria-label="Mostrar imagem 2" aria-pressed="false"></button>
+          <button class="slide-indicator" type="button" data-slide-to="2" aria-label="Mostrar imagem 3" aria-pressed="false"></button>
+          <button class="slide-indicator" type="button" data-slide-to="3" aria-label="Mostrar imagem 4" aria-pressed="false"></button>
+          <button class="slide-indicator" type="button" data-slide-to="4" aria-label="Mostrar imagem 5" aria-pressed="false"></button>
+        </div>
+        <span class="slide-count" aria-live="polite" aria-atomic="true"><span data-current-slide>01</span> / 05</span>
+        <button class="slide-pause" type="button" data-slide-toggle aria-label="Pausar troca automática" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+        <button class="slide-arrow" type="button" data-slide-direction="next" aria-label="Próxima imagem">›</button>
+      </div>
+    </section>
+
+    <!-- Bloco: Escala tipográfica demonstrada com elementos e contextos existentes no portal -->
+    <section class="quick-access" id="typography" aria-labelledby="typography-heading">
+      <div class="quick-access-content">
+        <div class="quick-access-heading">
+          <p class="eyebrow eyebrow-blue"><span></span> HIERARQUIA E RITMO</p>
+          <h2 id="typography-heading">Tipografia</h2>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Estilo</th>
+              <th scope="col">Prévia ao vivo</th>
+              <th class="text-end" scope="col">Tamanho / entrelinha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Heading 1</th>
+              <td><a href="#inicio">Design com propósito. <span aria-hidden="true">↗</span></a></td>
+              <td class="text-end">72px / 77.76px*</td>
+            </tr>
+            <tr>
+              <th scope="row">Heading 2</th>
+              <td><div class="intro-content"><h2>Um lugar de escuta.<br><em>Um começo com apoio.</em></h2></div></td>
+              <td class="text-end">49px / 55.37px*</td>
+            </tr>
+            <tr>
+              <th scope="row">Heading 3</th>
+              <td><article class="path-card path-card-blue"><h3>Uma conversa sem julgamentos</h3></article></td>
+              <td class="text-end">19px / 23.75px</td>
+            </tr>
+            <tr>
+              <th scope="row">Heading 4</th>
+              <td><ol class="path-steps-list"><li><div><h4>Escuta e orientação inicial</h4></div></li></ol></td>
+              <td class="text-end">16px / 23.2px</td>
+            </tr>
+            <tr>
+              <th scope="row">Bold L</th>
+              <td><article class="path-card path-card-teal"><h3>Tempo, cuidado e participação</h3></article></td>
+              <td class="text-end">19px / 23.75px</td>
+            </tr>
+            <tr>
+              <th scope="row">Bold M</th>
+              <td><div class="seal-badge-copy"><strong>Conformidade sanitária</strong></div></td>
+              <td class="text-end">14px / 19.6px</td>
+            </tr>
+            <tr>
+              <th scope="row">Bold S</th>
+              <td><p class="footer-newsletter-error">Informe um endereço de e-mail válido.</p></td>
+              <td class="text-end">12px / 18.6px</td>
+            </tr>
+            <tr>
+              <th scope="row">Paragraph (maior)</th>
+              <td><p class="hero-copy">Cuidado, respeito e convivência em cada etapa.</p></td>
+              <td class="text-end">16px / 28.8px</td>
+            </tr>
+            <tr>
+              <th scope="row">Regular L</th>
+              <td><article class="path-card path-card-pale"><p>O cuidado respeita a história e o tempo de cada pessoa.</p></article></td>
+              <td class="text-end">14px / 23.8px</td>
+            </tr>
+            <tr>
+              <th scope="row">Regular M</th>
+              <td><div class="contact-item"><p>Orientação, escuta e informação para familiares.</p></div></td>
+              <td class="text-end">13px / 20.15px</td>
+            </tr>
+            <tr>
+              <th scope="row">Regular S</th>
+              <td><article class="units-promo-card"><p>Presença institucional no RJ, em MG e no MA.</p></article></td>
+              <td class="text-end">12px / 20.4px</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>* Valores máximos em telas largas; os títulos com clamp() reduzem sua escala em telas menores.</p>
+      </div>
+    </section>
+
+    <!-- Bloco: Cores institucionais, superfícies, divisórias e gradientes usados na página inicial -->
+    <section class="units-promo" id="colors" aria-labelledby="colors-heading">
+      <div class="units-promo-content">
+        <p class="eyebrow eyebrow-blue"><span></span> PALETA E SUPERFÍCIES</p>
+        <h2 id="colors-heading">Cores que sustentam o cuidado.</h2>
+        <p class="units-promo-intro">As amostras usam componentes reais para mostrar fundos, bordas, sobreposições e gradientes do portal.</p>
+        <div class="units-promo-grid">
+          <article class="path-card path-card-blue">
+            <span class="card-number">01</span>
+            <h3>Azul institucional</h3>
+            <p>#1d4d70 · azul profundo #15344b</p>
+          </article>
+          <article class="path-card path-card-pale">
+            <span class="card-number">02</span>
+            <h3>Verde terapêutico</h3>
+            <p>#1f635d · superfície suave #e3f1ed</p>
+          </article>
+          <article class="path-card path-card-teal">
+            <span class="card-number">03</span>
+            <h3>Papel e divisórias</h3>
+            <p>#f5f8fb · linha #dce4e9 · branco #fff</p>
+          </article>
+        </div>
+        <div class="contact-section">
+          <div class="contact-copy">
+            <p class="eyebrow"><span></span> SOBREPOSIÇÃO E CONTRASTE</p>
+            <h2>Superfícies em camadas.</h2>
+            <p>O painel translúcido e a faixa institucional demonstram o contraste aplicado no portal.</p>
+          </div>
+          <div class="contact-panel">
+            <div class="contact-primary-grid">
+              <div class="contact-item"><div><span class="contact-label">PAINEL TRANSLÚCIDO</span><p class="contact-value">Branco com opacidade sobre fundo azul.</p></div></div>
+              <div class="contact-item"><div><span class="contact-label">DIVISÓRIA</span><p class="contact-value">Linha clara separa informações relacionadas.</p></div></div>
+              <div class="contact-item"><div><span class="contact-label">GRADIENTE</span><p class="contact-value">Fundo em tons de terracota, papel e verde.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco: Botões, estados interativos e formulário de e-mail existentes no rodapé -->
+    <section class="section-pad" id="components" aria-labelledby="components-heading">
+      <div class="quick-access-heading">
+        <p class="eyebrow eyebrow-blue"><span></span> CONTROLES E RESPOSTAS VISUAIS</p>
+        <h2 id="components-heading">Componentes</h2>
+      </div>
+      <div class="quick-access-grid">
+        <article class="quick-access-card">
+          <span class="quick-access-number">PADRÃO</span>
+          <span class="quick-access-title">Ação principal</span>
+          <button class="button button-blue btn btn-primary" type="button">Botão padrão <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">HOVER</span>
+          <span class="quick-access-title">Passe o cursor para ver a elevação</span>
+          <button class="button button-blue btn btn-primary" type="button">Botão interativo <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">ATIVO</span>
+          <span class="quick-access-title">Estado selecionado</span>
+          <button class="button button-blue btn btn-primary active" type="button" aria-pressed="true">Ação selecionada <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">FOCO E DESATIVADO</span>
+          <span class="quick-access-title">Use Tab para foco; o controle abaixo está desativado.</span>
+          <button class="button button-blue btn btn-primary" type="button">Foco pelo teclado</button>
+          <button class="button button-blue btn btn-primary" type="button" disabled>Indisponível</button>
+        </article>
+      </div>
+      <section class="footer-newsletter" aria-labelledby="newsletter-demo-heading">
+        <div class="footer-newsletter-copy">
+          <span class="footer-newsletter-kicker"><span aria-hidden="true"></span> CAMPO E VALIDAÇÃO</span>
+          <h2 id="newsletter-demo-heading">Formulário demonstrativo.</h2>
+          <p>O envio permanece local; o formulário valida o e-mail e o consentimento sem transmitir dados.</p>
+        </div>
+        <form class="footer-newsletter-form" data-newsletter-form>
+          <label class="footer-newsletter-email-label" for="design-system-email">Seu melhor e-mail</label>
+          <div class="footer-newsletter-input-row">
+            <input id="design-system-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" aria-invalid="false" aria-describedby="design-system-email-error" required>
+            <button type="submit" aria-busy="false">Quero receber <span aria-hidden="true">→</span></button>
+          </div>
+          <p id="design-system-email-error" class="footer-newsletter-error" role="alert" hidden>⚠ Informe um endereço de e-mail válido.</p>
+          <label class="footer-newsletter-consent" for="design-system-consent">
+            <input id="design-system-consent" name="consent" type="checkbox" aria-invalid="false" aria-describedby="design-system-consent-error" required>
+            <span>Concordo em receber novidades e artigos por e-mail.</span>
+          </label>
+          <p id="design-system-consent-error" class="footer-newsletter-error" role="alert" hidden>⚠ É necessário concordar antes de enviar.</p>
+          <p class="footer-newsletter-notice">Prévia de formulário: nenhum dado será enviado ou armazenado.</p>
+          <p class="footer-newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <!-- Bloco: Padrões espaciais originais em grade, colunas e composição dividida -->
+    <section class="quick-access" id="layout-spacing" aria-labelledby="layout-heading">
+      <div class="quick-access-content">
+        <div class="quick-access-heading">
+          <p class="eyebrow eyebrow-blue"><span></span> CONTÊINERES, COLUNAS E RITMO</p>
+          <h2 id="layout-heading">Layout e espaçamento</h2>
+        </div>
+        <div class="quick-access-grid">
+          <a class="quick-access-card" href="#inicio">
+            <span class="quick-access-number">PADRÃO 01</span>
+            <span class="quick-access-title">Hero sobreposto</span>
+            <span class="quick-access-description">Imagem em tela ampla, camada de contraste e conteúdo alinhado ao centro do contêiner.</span>
+            <span class="quick-access-link">Ver o hero <span aria-hidden="true">↑</span></span>
+          </a>
+          <a class="quick-access-card" href="#colors">
+            <span class="quick-access-number">PADRÃO 02</span>
+            <span class="quick-access-title">Grade responsiva</span>
+            <span class="quick-access-description">Cartões em colunas iguais, com espaçamento e reorganização adaptáveis.</span>
+            <span class="quick-access-link">Ver amostras <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="quick-access-card" href="#icons">
+            <span class="quick-access-number">PADRÃO 03</span>
+            <span class="quick-access-title">Composição dividida</span>
+            <span class="quick-access-description">Imagem e conteúdo textual em colunas equilibradas, com adaptação para telas menores.</span>
+            <span class="quick-access-link">Ver ícones e cards <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="quick-access-card" href="#components">
+            <span class="quick-access-number">MEDIDAS</span>
+            <span class="quick-access-title">Ritmo do portal</span>
+            <span class="quick-access-description">Contêineres limitados a 70rem e áreas de seção com recuo lateral de 7%.</span>
+            <span class="quick-access-link">Ver componentes <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco: Galeria de animações e transições presentes na página inicial -->
+    <section class="section-pad" id="motion" aria-labelledby="motion-heading">
+      <div class="quick-access-heading">
+        <p class="eyebrow eyebrow-blue"><span></span> ANIMAÇÕES E RESPOSTAS</p>
+        <h2 id="motion-heading">Movimento e interação</h2>
+      </div>
+      <div class="quick-access-grid">
+        <article class="quick-access-card">
+          <span class="quick-access-number">REVEAL · 0.75s</span>
+          <span class="quick-access-title">Entrada do conteúdo do hero</span>
+          <span class="quick-access-description">A entrada é demonstrada no bloco principal ao carregar a página.</span>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">HERO-DRIFT · 8s</span>
+          <span class="quick-access-title">Escala lenta da imagem</span>
+          <span class="quick-access-description">A imagem ativa aproxima-se suavemente; os controles mantêm as transições do carrossel.</span>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">COPY-SWAP · 0.45s</span>
+          <span class="quick-access-title">Troca de conteúdo</span>
+          <span class="quick-access-description">Use as setas ou os indicadores do hero para ver a transição entre mensagens.</span>
+        </article>
+        <article class="quick-access-card">
+          <span class="quick-access-number">HOVER · 0.2s</span>
+          <span class="quick-access-title">Elevação de cartões e botões</span>
+          <span class="quick-access-description">Passe o cursor sobre os cartões das seções de cores e componentes.</span>
+        </article>
+      </div>
+      <div class="topbar-tools">
+        <a class="topbar-freemind" href="#motion"><span aria-hidden="true"></span>Indicador pulsante do cabeçalho · 2s</a>
+      </div>
+      <dialog class="freemind-dialog" open aria-labelledby="motion-dialog-heading">
+        <div class="freemind-dialog-content">
+          <div class="freemind-dialog-brand">
+            <img src="freemind-logo-sharp.png" alt="Freemind">
+            <span>ESTADO ABERTO · ENTRADA 0.24s</span>
+          </div>
+          <h3 id="motion-dialog-heading">Transição de entrada do comunicado.</h3>
+          <p>A abertura usa a animação breve do diálogo institucional, sem bloquear a leitura desta galeria.</p>
+          <div class="freemind-dialog-actions">
+            <a class="freemind-action-primary" href="#inicio">Voltar ao hero <span aria-hidden="true">↗</span></a>
+            <a class="freemind-action-secondary" href="#components">Ver controles <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Bloco: Ícones SVG e cartões originais com variações de cor e tamanho -->
+    <section class="path-section section-pad" id="icons" aria-labelledby="icons-heading">
+      <div class="path-heading">
+        <div>
+          <p class="eyebrow eyebrow-blue"><span></span> DESENHO VETORIAL E COR HERDADA</p>
+          <h2 id="icons-heading">Ícones</h2>
+        </div>
+        <p>Os ícones SVG em linha usam traços simples e herdam a cor do contexto do cartão.</p>
+      </div>
+      <div class="path-grid row g-3">
+        <article class="path-card path-card-blue col-md-6 col-lg-4">
+          <span class="card-number">48 × 48 · CLARO</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 24c0-8.8 7.2-16 16-16s16 7.2 16 16-7.2 16-16 16c-3 0-5.8-.8-8.2-2.2L8 40l2.2-7.8A15.8 15.8 0 0 1 8 24Z"/><path d="M16 24h16M24 16v16"/></svg></div>
+          <h3>Escuta e conversa</h3>
+          <p>Traço claro herdado do cartão azul.</p>
+          <span class="card-accent"></span>
+        </article>
+        <article class="path-card path-card-pale col-md-6 col-lg-4">
+          <span class="card-number">48 × 48 · AZUL</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="6"/><path d="M11 39c1.3-8 5.6-12 13-12s11.7 4 13 12M10 18c-3 1-5 3.4-5 6.5s2 5.5 5 6.5m28-13c3 1 5 3.4 5 6.5s-2 5.5-5 6.5"/></svg></div>
+          <h3>Rede de apoio</h3>
+          <p>Traço azul sobre superfície clara.</p>
+          <span class="card-accent"></span>
+        </article>
+        <article class="path-card path-card-teal col-md-6 col-lg-4">
+          <span class="card-number">48 × 48 · VERDE</span>
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 38V20l14-11 14 11v18H10Z"/><path d="M19 38V27h10v11M16 21h.1M32 21h.1"/></svg></div>
+          <h3>Convivência</h3>
+          <p>Traço verde terapêutico em cartão suave.</p>
+          <span class="card-accent"></span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bloco: Ações flutuantes compartilhadas para retorno ao início e contato -->
+  <div class="floating-actions" aria-label="Ações rápidas">
+    <a class="whatsapp-contact" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp da Associação Maranathá: +55 (21) 98458-9108" title="WhatsApp: +55 (21) 98458-9108">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="back-to-top" href="#inicio" aria-label="Voltar ao início da página">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      <span>Início</span>
+    </a>
+  </div>
+
+  <!-- Bloco: Widget VLibras mantido como recurso de acessibilidade do portal -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+</body>
+</html>

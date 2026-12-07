@@ -15,35 +15,49 @@
   <script src="script.js" defer></script>
 </head>
 <body id="page-top" class="transparency-portal">
+  <!-- Bloco: Atalho de teclado para alcançar diretamente o conteúdo principal -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  <!-- Bloco: Cabeçalho global com a modalidade terapêutica adulta e opções de acessibilidade -->
   <header class="site-header">
     <div class="header-topbar"><div class="header-container topbar-container">
-      <p class="topbar-info"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Acolhimento 100% Voluntário · Rede RJ, MG e MA · Conformidade RDC ANVISA nº 29/2011</span></p>
-      <div class="topbar-tools"><a class="topbar-freemind" href="index.html#freemind-announcement" data-open-freemind-dialog aria-haspopup="dialog"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
-        <div class="font-size-controls" role="group" aria-label="Tamanho do texto"><button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button><button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button></div>
+      <p class="topbar-info"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>Acolhimento terapêutico voluntário para adultos · Orientação, escuta e informação para familiares · RDC ANVISA nº 29/2011</span></p>
+      <div class="topbar-tools">
+        <!-- Bloco: Acesso ao comunicado Freemind no cabeçalho compartilhado -->
+        <a class="topbar-freemind" href="index.html#freemind-announcement"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
+        <!-- Bloco: Controles de leitura, contraste e acesso às informações de acessibilidade -->
+        <div class="accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade"><button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button><button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button><button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button><a class="accessibility-page-link" href="acessibilidade.html">Acessibilidade</a></div>
         <p class="topbar-emergency"><span>Urgência:</span> <a href="tel:192">SAMU 192</a></p>
       </div>
     </div></div>
     <div class="header-main"><div class="header-container header-main-container">
       <a class="brand" href="index.html#inicio" aria-label="Associação Maranathá, início"><span class="brand-logo-frame"><img class="brand-symbol" src="maranatha-logo.jpg" alt=""></span><span class="brand-name">Associação <strong>Maranathá</strong><small>Comunidade Terapêutica · Saúde e Reinserção</small></span></a>
-      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+      <!-- Bloco: Navegação interna e ações institucionais do cabeçalho -->
+      <nav class="site-nav" id="site-nav" aria-label="Menu principal">
         <a href="index.html#associacao">A Associação</a><a href="unidades.html">Unidades</a><a href="transparencia.html" aria-current="page">Transparência</a><a href="indicadores.html">Indicadores</a><a href="parcerias.html">Parcerias</a><a href="blog.html">Blog</a>
-        <div class="drawer-only"><a class="topbar-freemind" href="index.html#freemind-announcement" data-open-freemind-dialog aria-haspopup="dialog"><span aria-hidden="true"></span>Delegação Freemind 2026</a></div>
-        <div class="drawer-font-controls font-size-controls" role="group" aria-label="Tamanho do texto"><button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button><button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button></div>
+        <div class="drawer-only">
+          <!-- Bloco: Acesso ao comunicado Freemind dentro do menu móvel -->
+          <a class="topbar-freemind" href="index.html#freemind-announcement"><span aria-hidden="true"></span>Delegação Freemind 2026</a>
+        </div>
+        <!-- Bloco: Controles de acessibilidade mantidos no menu para telas menores -->
+        <div class="drawer-font-controls accessibility-bar font-size-controls" role="group" aria-label="Opções de acessibilidade"><button type="button" data-font-size="decrease" aria-label="Diminuir tamanho da fonte">A-</button><button type="button" data-font-size="increase" aria-label="Aumentar tamanho da fonte">A+</button><button type="button" data-high-contrast aria-pressed="false" aria-label="Ativar alto contraste">Alto contraste</button><a class="accessibility-page-link" href="acessibilidade.html">Acessibilidade</a></div>
         <div class="header-actions"><a class="btn-header-outline" href="parcerias.html">Quero Apoiar</a><a class="btn-header-primary" href="index.html#contato">Pedir Orientação <span aria-hidden="true">↗</span></a></div>
       </nav>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     </div></div>
   </header>
 
-  <main class="portal-main">
+  <!-- Bloco: Conteúdo principal do Portal da Transparência -->
+  <main class="portal-main" id="conteudo-principal" tabindex="-1">
     <p class="portal-breadcrumb"><a href="index.html">Início</a><span aria-hidden="true">/</span>Transparência</p>
 
+    <!-- Bloco: Apresentação do portal e compromisso com informação conferida -->
     <section class="portal-hero" aria-labelledby="portal-title">
       <div>
         <p class="portal-eyebrow"><span aria-hidden="true"></span> INFORMAÇÃO INSTITUCIONAL</p>
         <h1 id="portal-title">Transparência e prestação de contas.</h1>
         <p class="portal-hero-copy">Um espaço para consultar informações sobre a atuação, as parcerias e os documentos da Associação Maranathá. Publicações oficiais são disponibilizadas após conferência institucional.</p>
       </div>
+      <!-- Bloco: Critério de publicação após conferência das informações -->
       <aside class="portal-commitment" aria-label="Compromisso com a transparência">
         <span class="portal-commitment-label">NOSSO COMPROMISSO</span>
         <h2>Informação clara, responsável e acessível.</h2>
@@ -51,6 +65,7 @@
       </aside>
     </section>
 
+    <!-- Bloco: Referenciais regulatórios e situação das evidências institucionais -->
     <section class="compliance-panel" aria-labelledby="compliance-title">
       <div class="compliance-heading">
         <p class="portal-eyebrow"><span aria-hidden="true"></span> REFERENCIAIS DE CONFORMIDADE</p>
@@ -60,7 +75,7 @@
       <div class="compliance-grid">
         <article class="compliance-card">
           <span class="compliance-reference">RDC ANVISA Nº 29/2011</span>
-          <h3>Acolhimento voluntário e PTS</h3>
+          <h3>Acolhimento terapêutico voluntário e PTS</h3>
           <p>Verificação de voluntariedade, direitos da pessoa acolhida, registros e projeto terapêutico compatível com as práticas do serviço.</p>
           <span class="compliance-status">Evidências em validação</span>
         </article>
@@ -85,6 +100,7 @@
       </div>
     </section>
 
+    <!-- Bloco: Síntese dos compromissos de saúde, direitos e conformidade -->
     <section class="compliance-seals compliance-seals--portal" aria-label="Selos de compromisso com a saúde e conformidade legal">
       <div class="compliance-seals-heading">
         <p class="portal-eyebrow"><span aria-hidden="true"></span> COMPROMISSOS INSTITUCIONAIS</p>
@@ -93,7 +109,7 @@
       <div class="compliance-seals-grid">
         <article class="seal-badge">
           <span class="seal-badge-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 13 3.5-2 4.1 2.2a2 2 0 0 0 2.2-.1l1.5-1.1a2 2 0 0 1 2-.2l4.7 2.2-5.8 5a2 2 0 0 1-2.3.2l-3.6-2.1H6.5L3 15.5Z"></path><path d="m7 11 2.2-2.5a2 2 0 0 1 2.8-.2l1.2 1m-7 6.8-2-1.3"></path></svg></span>
-          <span class="seal-badge-copy"><strong>Acolhimento 100% Voluntário</strong><span>Respeito à autonomia e aos direitos humanos</span></span>
+          <span class="seal-badge-copy"><strong>Acolhimento terapêutico voluntário</strong><span>Exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas</span></span>
         </article>
         <article class="seal-badge">
           <span class="seal-badge-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 19 6v5c0 4.7-2.9 8-7 10-4.1-2-7-5.3-7-10V6l7-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span>
@@ -119,6 +135,7 @@
       <p class="compliance-seals-note">Compromissos e referências orientadoras. A comprovação específica depende dos documentos institucionais vigentes.</p>
     </section>
 
+    <!-- Bloco: Dados cadastrais e modalidade institucional do acolhimento -->
     <section class="institutional-record" aria-labelledby="institutional-record-title">
       <div class="institutional-record-heading">
         <div>
@@ -129,15 +146,16 @@
       </div>
       <dl class="institutional-record-grid">
         <div><dt>Razão Social</dt><dd>Informação em validação com o comprovante cadastral vigente.</dd></div>
-        <div><dt>CNPJ</dt><dd>Não informado neste portal.</dd></div>
+        <div><dt>CNPJ</dt><dd>05.284.121/0001-26</dd></div>
         <div><dt>Natureza Jurídica</dt><dd>Entidade privada sem fins lucrativos; classificação cadastral em validação.</dd></div>
         <div><dt>Unidades de Atendimento</dt><dd>Relação de unidades, endereços e licenças em validação nos registros oficiais.</dd></div>
-        <div><dt>Modalidade de Acolhimento</dt><dd>Acolhimento voluntário; características e capacidade devem ser confirmadas por unidade.</dd></div>
+        <div><dt>Modalidade de Acolhimento</dt><dd>Acolhimento terapêutico voluntário exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.</dd></div>
         <div><dt>Canais de Ouvidoria</dt><dd>Para solicitações, utilize o canal institucional de contato. Os dados de um canal próprio de ouvidoria serão divulgados quando disponíveis.</dd></div>
       </dl>
       <p class="record-note">Os dados desta ficha estão em validação. Consulte a Associação para obter informações cadastrais atualizadas antes de utilizá-las em processos de habilitação ou avaliação.</p>
     </section>
 
+    <!-- Bloco: Missão, acolhimento terapêutico adulto, orientação familiar e colaboração -->
     <section class="portal-about" aria-labelledby="portal-about-title">
       <div class="portal-about-heading">
         <div>
@@ -149,12 +167,12 @@
         <article class="portal-about-card">
           <span class="portal-about-number">01 / PROPÓSITO</span>
           <h3>Nossa Missão</h3>
-          <p>Promover acolhimento voluntário e apoio a pessoas que vivenciam problemas relacionados ao uso de álcool e outras drogas, com respeito à dignidade, à autonomia e aos direitos humanos, valorizando também a participação da família e da rede de apoio.</p>
+          <p>Promover acolhimento terapêutico voluntário exclusivamente para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, com respeito à dignidade, à autonomia e aos direitos humanos. Familiares e pessoas próximas recebem orientação, escuta e informação para apoiar quem está em tratamento; não são acolhidos na comunidade terapêutica.</p>
         </article>
         <article class="portal-about-card">
           <span class="portal-about-number">02 / INSTITUIÇÃO</span>
           <h3>Quem Somos</h3>
-          <p>A Associação Maranathá é uma entidade dedicada ao acolhimento e ao apoio de pessoas com problemas decorrentes do uso de álcool e outras drogas. Sua atuação valoriza a convivência, o cuidado individualizado, o fortalecimento de vínculos e a reinserção social.</p>
+          <p>A Associação Maranathá oferece acolhimento terapêutico voluntário exclusivamente a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Sua atuação valoriza a convivência, o cuidado individualizado, o fortalecimento de vínculos e a reinserção social. Familiares podem buscar orientação, escuta e informação para apoiar quem está em tratamento, mas não recebem acolhimento terapêutico.</p>
         </article>
         <article class="portal-about-card">
           <span class="portal-about-number">03 / ATENDIMENTO</span>
@@ -169,11 +187,12 @@
       </div>
     </section>
 
+    <!-- Bloco: Composição e registros da equipe técnica -->
     <section class="technical-team" aria-labelledby="technical-team-title">
       <div class="technical-team-heading">
         <p class="portal-eyebrow"><span aria-hidden="true"></span> GOVERNANÇA DO CUIDADO</p>
         <h2 id="technical-team-title">Equipe Técnica Multidisciplinar</h2>
-        <p>Composição, identificação e registros devem ser confirmados por unidade e divulgados somente após validação institucional e profissional.</p>
+        <p>A composição da equipe, sua identificação e os registros profissionais são informados conforme os documentos institucionais vigentes.</p>
       </div>
       <div class="technical-team-grid">
         <article class="technical-team-card"><span>01 / RESPONSABILIDADE</span><h3>Responsável Técnico</h3><p>Nome, qualificação, registro profissional quando aplicável e documento de responsabilidade técnica.</p><strong>Identificação em validação institucional</strong></article>
@@ -183,11 +202,13 @@
       </div>
     </section>
 
+    <!-- Bloco: Índice para localizar documentos por assunto -->
     <section class="portal-index" aria-labelledby="portal-index-title">
       <div class="portal-index-heading">
         <h2 id="portal-index-title">Documentação para análise institucional</h2>
         <p>Consulte os principais eixos de informação para avaliação de propostas, parcerias e capacidade institucional.</p>
       </div>
+      <!-- Bloco: Navegação direta entre categorias documentais -->
       <nav class="portal-categories" aria-label="Assuntos do Portal da Transparência">
         <a class="portal-category" href="#governanca">
           <span class="portal-category-number">01 / GOVERNANÇA</span>
@@ -212,6 +233,7 @@
       </nav>
     </section>
 
+    <!-- Bloco: Catálogo de documentos e critérios de consulta -->
     <section class="portal-directory" aria-labelledby="portal-documents-title">
       <div class="portal-documents-heading">
         <p class="portal-eyebrow"><span aria-hidden="true"></span> PUBLICAÇÕES</p>
@@ -229,6 +251,7 @@
         <p data-document-count aria-live="polite">9 documentos listados</p>
       </div>
 
+      <!-- Bloco: Documentos de governança e representação institucional -->
       <section class="portal-group" id="governanca" data-document-category="governanca" aria-labelledby="governanca-title">
         <div class="portal-group-heading">
           <span>01</span>
@@ -246,6 +269,7 @@
         </div>
       </section>
 
+      <!-- Bloco: Instrumentos de parceria, execução e prestação de contas -->
       <section class="portal-group" id="parcerias-e-termos" data-document-category="parcerias" aria-labelledby="parcerias-title">
         <div class="portal-group-heading">
           <span>02</span>
@@ -263,6 +287,7 @@
         </div>
       </section>
 
+      <!-- Bloco: Documentos sobre atividades e projeto terapêutico -->
       <section class="portal-group" id="atuacao" data-document-category="atuacao" aria-labelledby="atuacao-title">
         <div class="portal-group-heading">
           <span>03</span>
@@ -280,6 +305,7 @@
         </div>
       </section>
 
+      <!-- Bloco: Licenças, certidões e registros de regularidade -->
       <section class="portal-group" id="regularidade" data-document-category="regularidade" aria-labelledby="regularidade-title">
         <div class="portal-group-heading">
           <span>04</span>
@@ -300,34 +326,40 @@
           </article>
       </section>
 
+      <!-- Bloco: Limites do guia e necessidade de conferir o edital aplicável -->
+      <!-- Bloco: Limites do guia e necessidade de conferir o edital aplicável -->
       <aside class="portal-guidance" aria-labelledby="portal-guidance-title">
         <span class="portal-guidance-mark" aria-hidden="true">!</span>
         <div>
           <h3 id="portal-guidance-title">Atenção aos critérios de cada seleção</h3>
-          <p>O acolhimento em comunidade terapêutica é voluntário e deve respeitar os direitos das pessoas acolhidas. A descrição da metodologia precisa corresponder às práticas efetivamente realizadas. Exigências de habilitação, documentos e consequências por desconformidade variam conforme a legislação e o edital; este guia não substitui análise jurídica, sanitária ou técnica do órgão responsável.</p>
+          <p>O acolhimento terapêutico em comunidade terapêutica é voluntário e, na Associação Maranathá, destinado exclusivamente a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Os direitos das pessoas acolhidas devem ser respeitados e a descrição da metodologia precisa corresponder às práticas efetivamente realizadas. Familiares podem receber orientação, escuta e informação, mas não são acolhidos. Exigências de habilitação, documentos e consequências por desconformidade variam conforme a legislação e o edital; este guia não substitui análise jurídica, sanitária ou técnica do órgão responsável.</p>
         </div>
       </aside>
       <p class="portal-legal-note">Referências citadas: Lei nº 13.019/2014 (MROSC), Lei nº 11.343/2006 e RDC Anvisa nº 29/2011, sem prejuízo das normas locais e dos requisitos específicos de cada instrumento.</p>
     </section>
 
+    <!-- Bloco: Canais oficiais de telefone fixo e WhatsApp para solicitações institucionais -->
     <section class="portal-contact" aria-labelledby="portal-contact-title">
       <div>
         <h2 id="portal-contact-title">Precisa de uma informação?</h2>
-        <p>Entre em contato com a Associação para encaminhar sua solicitação. Os canais oficiais devem ser confirmados pela equipe.</p>
+        <p>Para encaminhar sua solicitação, ligue para <a href="tel:+552134390385">(21) 3439-0385</a> ou converse pelo WhatsApp oficial: <a href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer">+55 (21) 98458-9108</a>.</p>
       </div>
       <a class="portal-contact-link" href="index.html#contato">Falar com a Associação <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 
+  <!-- Bloco: Acesso ao WhatsApp oficial e retorno ao início da página -->
   <div class="floating-actions" aria-label="Ações rápidas">
-    <button class="whatsapp-contact" type="button" disabled aria-label="WhatsApp da Associação Maranathá indisponível no momento" title="O número oficial será divulgado após confirmação pela Associação">
+    <a class="whatsapp-contact" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp da Associação Maranathá: +55 (21) 98458-9108" title="WhatsApp: +55 (21) 98458-9108">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 3.9A11.5 11.5 0 0 0 2 17.8L.5 23.5l5.8-1.5a11.5 11.5 0 0 0 5.5 1.4h.1A11.5 11.5 0 0 0 20.1 3.9ZM12 21.3a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9.5 9.5 0 1 1 12 21.3Zm5.2-7.1c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.7c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.3-.6-.5Z"/></svg>
-      <span>WhatsApp</span><span class="whatsapp-status">Indisponível</span>
-    </button>
+      <span>WhatsApp</span>
+    </a>
     <a class="back-to-top" href="#page-top" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Início</span></a>
   </div>
+  <!-- Bloco: Rodapé institucional e canais complementares -->
   <footer class="site-footer">
     <div class="footer-container">
+    <!-- Bloco: Formulário demonstrativo de novidades, sem envio de dados -->
     <section class="footer-newsletter" aria-labelledby="footer-newsletter-title">
       <svg class="footer-newsletter-doodles" viewBox="0 0 360 230" aria-hidden="true" focusable="false">
         <g class="newsletter-doodle-sparkles">
@@ -348,64 +380,84 @@
         <h2 id="footer-newsletter-title">Boas ideias merecem chegar até você.</h2>
         <p>Receba novidades da Associação e novos artigos do Blog Maranathá diretamente no seu e-mail.</p>
       </div>
+      <!-- Bloco: Coleta demonstrativa de interesse, sem transmissão ou armazenamento -->
       <form class="footer-newsletter-form" data-newsletter-form>
-        <label class="visually-hidden" for="footer-newsletter-email">Seu melhor e-mail</label>
+        <label class="footer-newsletter-email-label" for="footer-newsletter-email">Seu melhor e-mail</label>
         <div class="footer-newsletter-input-row">
-          <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-          <button type="submit">Quero receber <span aria-hidden="true">→</span></button>
+          <input id="footer-newsletter-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" aria-invalid="false" aria-describedby="footer-newsletter-email-error" required>
+          <button type="submit" aria-busy="false">Quero receber <span aria-hidden="true">→</span></button>
         </div>
-        <label class="footer-newsletter-consent">
-          <input name="consent" type="checkbox" required>
+        <p id="footer-newsletter-email-error" class="footer-newsletter-error" role="alert" hidden>⚠ Informe um endereço de e-mail válido.</p>
+        <label class="footer-newsletter-consent" for="footer-newsletter-consent">
+          <input id="footer-newsletter-consent" name="consent" type="checkbox" aria-invalid="false" aria-describedby="footer-newsletter-consent-error" required>
           <span>Concordo em receber novidades e artigos por e-mail.</span>
         </label>
+        <p id="footer-newsletter-consent-error" class="footer-newsletter-error" role="alert" hidden>⚠ É necessário concordar antes de enviar.</p>
         <p class="footer-newsletter-notice">A inscrição por e-mail ainda não está disponível. O endereço informado não será enviado nem armazenado.</p>
         <p class="footer-newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
       </form>
     </section>
       <div class="footer-grid">
+        <!-- Bloco: Identificação institucional, acolhimento terapêutico adulto e links oficiais -->
         <section class="footer-identity" aria-label="Sobre a Associação Maranathá">
           <a class="footer-brand" href="index.html#inicio" aria-label="Associação Maranathá, início">
-            <img src="maranatha-logo.jpg" alt="Logotipo da Associação Maranathá">
+            <img src="maranatha-logo.jpg" alt="Associação Maranathá">
             <span>Associação <strong>Maranathá</strong></span>
           </a>
-          <p class="footer-motto">Acolher. Caminhar junto. Recomeçar.</p>
-          <p class="footer-summary">Comunidade terapêutica dedicada ao acolhimento voluntário, escuta humanizada e reinserção social.</p>
+          <p class="footer-motto">Acolher, cuidar e caminhar ao lado de quem deseja recomeçar.</p>
+          <p class="footer-summary">Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas, em um ambiente de cuidado, respeito e convivência. Familiares recebem orientação, escuta e informação.</p>
+          <ul class="footer-social" aria-label="Redes sociais">
+            <li><a class="footer-social-link" href="https://www.instagram.com/maranathario/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Instagram"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="footer-social-dot" cx="18" cy="6.5" r="1"></circle></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://web.facebook.com/maranathariio/?locale=pt_BR&amp;_rdc=1&amp;_rdr#" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no Facebook"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h1.7V1.4C17 1.2 15.8 1 14.5 1 11.4 1 9.5 2.9 9.5 6.4V9H6v4h3.5v8H14Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no YouTube"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.4V8.6l6 3.4-6 3.4Z"></path></svg></span></a></li>
+            <li><a class="footer-social-link" href="https://wa.me/5521984589108" target="_blank" rel="noopener noreferrer" aria-label="Associação Maranathá no WhatsApp"><span class="footer-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9 9 0 0 1-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3A9 9 0 1 1 12 21Zm5-6.7c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2c-.2.3-.8.9-1 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4H7.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.2.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.2-.3-.4-.6-.5Z"></path></svg></span></a></li>
+          </ul>
         </section>
         <div class="footer-nav-column">
-          <h2>Acolhimento</h2>
+          <h2>Acolhimento e orientação</h2>
+          <!-- Bloco: Atalhos do rodapé para informações de acolhimento -->
           <nav aria-label="Links de acolhimento">
             <a href="index.html#associacao">A Associação</a>
             <a href="index.html#caminhos">Etapas do Acolhimento</a>
-            <a href="index.html#familia">Apoio às Famílias</a>
+            <a href="index.html#familia">Orientação às Famílias</a>
             <a href="index.html#faq-heading">Dúvidas Frequentes</a>
           </nav>
         </div>
         <div class="footer-nav-column">
           <h2>Transparência e Conhecimento</h2>
+          <!-- Bloco: Navegação do rodapé para transparência, dados, conteúdo e acessibilidade -->
           <nav aria-label="Links institucionais">
             <a href="transparencia.html">Portal da Transparência</a>
             <a href="indicadores.html">Indicadores e Dados</a>
             <a href="unidades.html">Nossas Unidades</a>
             <a href="blog.html">Blog Maranathá</a>
+            <a href="acessibilidade.html">Acessibilidade</a>
             <a href="https://www.freemind.com.br/congresso2026/programacao/" target="_blank" rel="noopener noreferrer">Congresso Freemind 2026</a>
           </nav>
         </div>
         <div class="footer-nav-column">
           <h2>Parcerias e Contato</h2>
+          <!-- Bloco: Acesso a parcerias e canais de contato -->
           <nav aria-label="Links de contato e parcerias">
             <a href="parcerias.html">Seja Parceiro / Doações</a>
             <a href="index.html#contato">Fale com a Equipe</a>
           </nav>
+          <!-- Bloco: Canais oficiais e horário de atendimento da rede institucional -->
           <div class="footer-contact-info">
-            <h3>Endereço e unidades</h3>
-            <p>Consulte a equipe para obter informações atualizadas sobre endereços e unidades de atendimento.</p>
+            <h3>Telefone fixo</h3>
+            <p><a href="tel:+552134390385">(21) 3439-0385</a></p>
+            <h3>E-mail oficial</h3>
+            <p><a href="mailto:contato@maranatha.com">contato@maranatha.com</a></p>
             <h3>Horário de atendimento</h3>
-            <p>Os horários de atendimento devem ser confirmados diretamente com a equipe.</p>
+            <p>Segunda a sexta, das 8h às 17h</p>
+            <h3>Endereço e unidades</h3>
+            <p>Rua Adolfo Bergamini, 199 – Engenho de Dentro, Rio de Janeiro – RJ, CEP 20730-000. O atendimento também abrange as demais unidades da rede no RJ, MG e MA.</p>
           </div>
         </div>
       </div>
+      <!-- Bloco: Identificação institucional oficial e retorno ao início do portal -->
       <div class="footer-bottom">
-        <p>© <span id="current-year">2026</span> Associação Maranathá · Informações cadastrais em atualização.</p>
+        <p>© <span id="current-year">2026</span> Associação Maranathá · CNPJ: 05.284.121/0001-26</p>
         <p>Atendimento voluntário · Conformidade com a LGPD</p>
         <a href="index.html#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
         <p class="developer-credit">Desenvolvido por <a href="https://www.linkedin.com/in/d-tirre/" target="_blank" rel="noopener noreferrer">Dorimar Cardoso Tirre</a></p>
@@ -413,6 +465,7 @@
     </div>
   </footer>
   <script>
+    // Módulo da transparência: filtra documentos por categoria e prepara a impressão do resumo.
     const filterButtons = document.querySelectorAll('[data-document-filter]');
     const documentItems = document.querySelectorAll('.portal-document[data-document-category]');
     const documentGroups = document.querySelectorAll('.portal-group[data-document-category]');
@@ -437,6 +490,15 @@
     });
 
     if (printButton) printButton.addEventListener('click', () => window.print());
+  </script>
+  <!-- Bloco: Widget oficial VLibras disponível em todas as páginas -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
   </script>
 </body>
 </html>

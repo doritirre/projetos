@@ -1,8 +1,106 @@
-// Associação Maranathá · 2026 · Desenvolvedor: Dorimar Tirre
+// Associação Maranathá · 2026 · Desenvolvido por Dorimar Cardoso Tirre
+// Renderização estruturada: clones templates preservam classes e acessibilidade da marcação original.
+if (window.PortalData) {
+  const partnerGrid = document.querySelector('[data-partners-grid]');
+  const partnerTemplate = document.querySelector('#partner-card-template');
+  if (partnerGrid && partnerTemplate) {
+    window.PortalData.partners.forEach((partner) => {
+      const card = partnerTemplate.content.cloneNode(true);
+      card.querySelector('[data-field="index"]').textContent = partner.index;
+      card.querySelector('[data-field="description"]').textContent = partner.description;
+
+      const logoLink = card.querySelector('[data-field="logo-link"]');
+      logoLink.href = partner.url;
+      logoLink.setAttribute('aria-label', partner.label);
+      const visitLink = card.querySelector('[data-field="visit"]');
+      visitLink.href = partner.url;
+
+      const logoSlot = card.querySelector('[data-field="logo"]');
+      logoSlot.replaceChildren();
+
+      let logoContainer = logoSlot;
+      if (partner.logoFrame) {
+        logoContainer = document.createElement('span');
+        logoContainer.className = `partner-logo-frame ${partner.logoFrame}`;
+      } else if (partner.logoBackdrop) {
+        logoContainer = document.createElement('span');
+        logoContainer.className = 'partner-logo-backdrop';
+      }
+
+      const image = document.createElement('img');
+      image.className = 'partner-logo';
+      if (partner.logoClass) partner.logoClass.split(' ').forEach((className) => image.classList.add(className));
+      image.src = partner.logo;
+      image.alt = partner.alt;
+      logoContainer.append(image);
+      if (logoContainer !== logoSlot) logoSlot.append(logoContainer);
+
+      if (partner.affiliation) {
+        const affiliation = document.createElement('span');
+        affiliation.className = 'partner-affiliation';
+        affiliation.textContent = partner.affiliation;
+        if (partner.affiliationSub) {
+          const sub = document.createElement('span');
+          sub.className = 'partner-affiliation-sub';
+          sub.textContent = partner.affiliationSub;
+          affiliation.append(sub);
+        }
+        logoSlot.append(affiliation);
+      }
+
+      partnerGrid.append(card);
+    });
+  }
+
+  const referenceTemplate = document.querySelector('#partnership-reference-template');
+  if (referenceTemplate) {
+    document.querySelectorAll('[data-partnership-references]').forEach((grid) => {
+      const references = window.PortalData.partnershipReferences[grid.dataset.partnershipReferences] || [];
+      references.forEach((reference) => {
+        const card = referenceTemplate.content.cloneNode(true);
+        if (reference.dark) card.querySelector('[data-field="card"]').classList.add('partnership-logo-card-dark');
+        const image = card.querySelector('[data-field="logo"]');
+        image.src = reference.logo;
+        image.alt = reference.alt;
+        card.querySelector('[data-field="title"]').textContent = reference.title;
+        card.querySelector('[data-field="description"]').textContent = reference.description;
+        grid.append(card);
+      });
+    });
+  }
+
+  const unitsGrid = document.querySelector('[data-units-overview]');
+  const unitsTemplate = document.querySelector('#units-overview-template');
+  if (unitsGrid && unitsTemplate) {
+    window.PortalData.unitsOverview.forEach((item) => {
+      const card = unitsTemplate.content.cloneNode(true);
+      card.querySelector('[data-field="icon"]').textContent = item.icon;
+      card.querySelector('[data-field="title"]').textContent = item.title;
+      card.querySelector('[data-field="description"]').textContent = item.description;
+      unitsGrid.append(card);
+    });
+  }
+
+  const indicatorsGrid = document.querySelector('[data-institutional-indicators]');
+  const indicatorTemplate = document.querySelector('#institutional-indicator-template');
+  if (indicatorsGrid && indicatorTemplate) {
+    window.PortalData.institutionalIndicators.forEach((item) => {
+      const card = indicatorTemplate.content.cloneNode(true);
+      card.querySelector('[data-field="index"]').textContent = item.index;
+      card.querySelector('[data-field="value"]').textContent = item.value;
+      card.querySelector('[data-field="title"]').textContent = item.title;
+      card.querySelector('[data-field="description"]').textContent = item.description;
+      indicatorsGrid.append(card);
+    });
+  }
+}
+
+// Módulo do cabeçalho: mantém o menu acessível e recolhe a navegação durante a rolagem.
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
 const siteHeader = document.querySelector('.site-header');
 
+// Menu do cabeçalho: fecha o painel e mantém o estado acessível do botão.
 function closeMenu() {
   if (menuToggle) {
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -17,6 +115,11 @@ if (menuToggle && siteNav) {
     menuToggle.setAttribute('aria-expanded', String(!isExpanded));
     menuToggle.setAttribute('aria-label', isExpanded ? 'Abrir menu' : 'Fechar menu');
     siteNav.classList.toggle('is-open', !isExpanded);
+
+    if (!isExpanded) {
+      const firstMenuItem = siteNav.querySelector('a, button');
+      if (firstMenuItem) firstMenuItem.focus();
+    }
   });
 
   siteNav.querySelectorAll('a').forEach((link) => {
@@ -24,7 +127,8 @@ if (menuToggle && siteNav) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 1024) closeMenu();
+    const desktopBreakpoint = 64 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (window.innerWidth > desktopBreakpoint) closeMenu();
   });
 
   document.addEventListener('keydown', (event) => {
@@ -58,11 +162,14 @@ if (siteHeader) {
   }, { passive: true });
 }
 
+// Módulo Freemind: abre o comunicado na página inicial por chamada explícita, link direto ou primeira visita.
 const freemindDialog = document.querySelector('#freemind-announcement');
-const freemindOpenLinks = document.querySelectorAll('[data-open-freemind-dialog]');
+const isHomePage = window.location.pathname.endsWith('/') || window.location.pathname.endsWith('/index.html');
 
-if (freemindDialog) {
-  const freemindSeenKey = 'maranatha_freemind_2026_seen';
+if (freemindDialog && isHomePage) {
+  const freemindSeenKey = 'maranatha_freemind_seen_v1';
+  const legacyFreemindSeenKey = 'maranatha_freemind_2026_seen';
+  const freemindOpenLinks = document.querySelectorAll('[data-open-freemind-dialog]');
   const originalBodyOverflow = document.body.style.overflow;
   const closeFreemindControls = freemindDialog.querySelectorAll('[data-close-freemind-dialog]');
   const freemindCloseButton = freemindDialog.querySelector('.freemind-dialog-close');
@@ -70,28 +177,38 @@ if (freemindDialog) {
   let freemindWasSeen = false;
 
   try {
-    freemindWasSeen = window.localStorage.getItem(freemindSeenKey) === 'true';
+    freemindWasSeen = window.localStorage.getItem(freemindSeenKey) === 'true'
+      || window.localStorage.getItem(legacyFreemindSeenKey) === 'true';
   } catch (error) {
-    // Keep the dialog available when browser storage is disabled.
+    // Sem armazenamento, a janela continua disponível nesta visita.
   }
 
+  // Comunicado Freemind: registra a visualização para evitar nova abertura automática.
+  function markFreemindAsSeen() {
+    freemindWasSeen = true;
+    try {
+      window.localStorage.setItem(freemindSeenKey, 'true');
+    } catch (error) {
+      // A janela continua disponível mesmo sem persistência no navegador.
+    }
+  }
+
+  // Comunicado Freemind: abre o diálogo somente quando ele existe e mantém o foco acessível.
   function openFreemindDialog(trigger) {
-    if (freemindDialog.open) return;
+    if (!freemindDialog || freemindDialog.open) return;
     freemindReturnFocus = trigger || document.activeElement;
     document.body.style.overflow = 'hidden';
     freemindDialog.showModal();
+    markFreemindAsSeen();
     if (freemindCloseButton) freemindCloseButton.focus();
   }
 
+  // Comunicado Freemind: ao fechar, restaura a rolagem e devolve o foco ao ponto de abertura.
   function closeFreemindDialog() {
     if (!freemindDialog.open) return;
     freemindDialog.close();
     document.body.style.overflow = originalBodyOverflow;
-    try {
-      window.localStorage.setItem(freemindSeenKey, 'true');
-    } catch (error) {
-      // The dialog still closes normally when browser storage is disabled.
-    }
+    markFreemindAsSeen();
     if (freemindReturnFocus && freemindReturnFocus.isConnected) freemindReturnFocus.focus();
   }
 
@@ -148,12 +265,18 @@ if (freemindDialog) {
   });
 
   if (window.location.hash === '#freemind-announcement') {
-    window.setTimeout(() => openFreemindDialog(), 0);
-  } else if (!freemindWasSeen) {
-    window.setTimeout(() => openFreemindDialog(), 800);
+    openFreemindDialog(document.querySelector('.site-header .brand'));
+  }
+
+  // A abertura automática ocorre uma vez; nas visitas seguintes, só os gatilhos explícitos abrem o diálogo.
+  if (!freemindWasSeen) {
+    window.setTimeout(() => {
+      if (!freemindWasSeen) openFreemindDialog();
+    }, 800);
   }
 }
 
+// Módulo do rodapé: atualiza o ano e recolhe as ações rápidas quando o rodapé aparece.
 const currentYear = document.querySelector('#current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
@@ -166,33 +289,105 @@ if (siteFooter && floatingActions && 'IntersectionObserver' in window) {
   footerVisibilityObserver.observe(siteFooter);
 }
 
-const newsletterForm = document.querySelector('[data-newsletter-form]');
-if (newsletterForm) {
+// Módulo da newsletter: valida e informa de forma acessível que o formulário é demonstrativo.
+document.querySelectorAll('[data-newsletter-form]').forEach((newsletterForm) => {
+  newsletterForm.noValidate = true;
+
+  const emailInput = newsletterForm.querySelector('[name="email"]');
+  const consentInput = newsletterForm.querySelector('[name="consent"]');
+  const emailError = newsletterForm.querySelector('[id$="email-error"]');
+  const consentError = newsletterForm.querySelector('[id$="consent-error"]');
   const newsletterStatus = newsletterForm.querySelector('[data-newsletter-status]');
+  const submitButton = newsletterForm.querySelector('button[type="submit"]');
+
+  const setFieldError = (field, errorElement, hasError) => {
+    if (!field || !errorElement) return;
+    field.setAttribute('aria-invalid', String(hasError));
+    errorElement.hidden = !hasError;
+  };
+
+  const validateEmail = () => {
+    const isValid = Boolean(emailInput && emailInput.value.trim() && emailInput.validity.valid);
+    setFieldError(emailInput, emailError, !isValid);
+    return isValid;
+  };
+
+  const validateConsent = () => {
+    const isValid = Boolean(consentInput && consentInput.checked);
+    setFieldError(consentInput, consentError, !isValid);
+    return isValid;
+  };
+
+  emailInput?.addEventListener('input', () => {
+    if (emailInput.getAttribute('aria-invalid') === 'true') validateEmail();
+  });
+  consentInput?.addEventListener('change', () => {
+    if (consentInput.getAttribute('aria-invalid') === 'true') validateConsent();
+  });
 
   newsletterForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    newsletterForm.reset();
-    if (newsletterStatus) {
-      newsletterStatus.textContent = 'Obrigado pelo interesse! A inscrição ainda não está disponível. Nenhum dado foi enviado ou armazenado.';
-    }
-  });
-}
 
+    const emailValid = validateEmail();
+    const consentValid = validateConsent();
+    if (!emailValid) {
+      emailInput?.focus();
+      return;
+    }
+    if (!consentValid) {
+      consentInput?.focus();
+      return;
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      submitButton.textContent = 'Processando...';
+    }
+    newsletterForm.setAttribute('aria-busy', 'true');
+
+    window.setTimeout(() => {
+      newsletterForm.reset();
+      setFieldError(emailInput, emailError, false);
+      setFieldError(consentInput, consentError, false);
+      newsletterForm.removeAttribute('aria-busy');
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.setAttribute('aria-busy', 'false');
+        submitButton.textContent = 'Quero receber →';
+      }
+      if (newsletterStatus) {
+        newsletterStatus.textContent = 'Obrigado pelo interesse! A inscrição ainda não está disponível. Nenhum dado foi enviado ou armazenado.';
+      }
+    }, 500);
+  });
+});
+
+// Módulo de acessibilidade: mantém a escala de texto e o alto contraste entre as páginas.
 const fontSizeControls = document.querySelectorAll('[data-font-size]');
 const legacyFontToggle = document.querySelector('[data-font-toggle]');
-if (fontSizeControls.length || legacyFontToggle) {
+const contrastControls = document.querySelectorAll('[data-high-contrast]');
+if (fontSizeControls.length || legacyFontToggle || contrastControls.length) {
   const fontSizeStorageKey = 'maranatha-font-size';
+  const contrastStorageKey = 'maranatha-high-contrast';
   const fontSizeLevels = ['normal', 'medium', 'large'];
   let fontSizeLevel = 'normal';
+  let highContrastEnabled = false;
 
   try {
     const storedLevel = window.localStorage.getItem(fontSizeStorageKey);
     if (fontSizeLevels.includes(storedLevel)) fontSizeLevel = storedLevel;
   } catch (error) {
-    // The control remains usable when browser storage is unavailable.
+    // Sem armazenamento, o controle funciona durante esta visita.
   }
 
+  try {
+    highContrastEnabled = window.localStorage.getItem(contrastStorageKey) === 'true';
+  } catch (error) {
+    // O contraste continua disponível durante esta visita sem armazenamento.
+  }
+
+  // Fonte acessível: aplica o nível selecionado aos estilos e rótulos do controle legado.
   function updateFontSize() {
     document.documentElement.dataset.fontSize = fontSizeLevel;
     document.documentElement.style.fontSize = ({
@@ -208,12 +403,13 @@ if (fontSizeControls.length || legacyFontToggle) {
     }
   }
 
+  // Fonte acessível: atualiza a página e persiste a escolha quando o navegador permite.
   function saveFontSize() {
     updateFontSize();
     try {
       window.localStorage.setItem(fontSizeStorageKey, fontSizeLevel);
     } catch (error) {
-      // The selected size still applies for the current page view.
+      // A alteração vale nesta página, mesmo sem persistência.
     }
   }
 
@@ -228,6 +424,29 @@ if (fontSizeControls.length || legacyFontToggle) {
     });
   });
 
+  // Alto contraste: sincroniza o estado visual com os botões da barra compartilhada.
+  function updateHighContrast() {
+    document.documentElement.classList.toggle('high-contrast', highContrastEnabled);
+    contrastControls.forEach((control) => {
+      control.setAttribute('aria-pressed', String(highContrastEnabled));
+      control.setAttribute('aria-label', highContrastEnabled
+        ? 'Desativar alto contraste'
+        : 'Ativar alto contraste');
+    });
+  }
+
+  contrastControls.forEach((control) => {
+    control.addEventListener('click', () => {
+      highContrastEnabled = !highContrastEnabled;
+      updateHighContrast();
+      try {
+        window.localStorage.setItem(contrastStorageKey, String(highContrastEnabled));
+      } catch (error) {
+        // A alteração visual permanece ativa nesta página sem armazenamento.
+      }
+    });
+  });
+
   if (legacyFontToggle) {
     legacyFontToggle.addEventListener('click', () => {
       fontSizeLevel = fontSizeLevel === 'normal' ? 'large' : 'normal';
@@ -236,8 +455,10 @@ if (fontSizeControls.length || legacyFontToggle) {
   }
 
   updateFontSize();
+  updateHighContrast();
 }
 
+// Módulo do carrossel: apresenta o acolhimento terapêutico exclusivo para adultos e a orientação familiar.
 const heroCarousel = document.querySelector('.hero-carousel');
 
 if (heroCarousel) {
@@ -253,42 +474,44 @@ if (heroCarousel) {
   const description = document.querySelector('[data-slide-copy]');
   const slideMessages = [
     {
-      eyebrow: 'ACOLHIMENTO PARA PESSOAS E FAMÍLIAS',
+      eyebrow: 'ACOLHIMENTO TERAPÊUTICO VOLUNTÁRIO · ADULTOS',
       title: 'Acolher',
       emphasis: 'faz diferença.',
-      description: 'Um espaço de escuta e respeito pode ajudar a enxergar possibilidades, um passo de cada vez.'
+      description: 'Oferecemos acolhimento terapêutico voluntário a adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Familiares recebem orientação, escuta e informação.'
     },
     {
-      eyebrow: 'PRESENÇA TAMBÉM É CUIDADO',
+      eyebrow: 'ORIENTAÇÃO PARA FAMILIARES',
       title: 'Família e afeto.',
       emphasis: 'Laços que apoiam.',
-      description: 'Quem acompanha alguém em recuperação também merece ser ouvido, orientado e acolhido.'
+      description: 'Familiares e pessoas próximas recebem escuta, orientação e informação para apoiar quem está em tratamento. O acolhimento terapêutico voluntário é destinado exclusivamente a adultos.'
     },
     {
       eyebrow: 'CADA HISTÓRIA TEM SEU TEMPO',
       title: 'Cada passo',
       emphasis: 'tem seu tempo.',
-      description: 'O caminho de recuperação é único. Respeitar o ritmo de cada pessoa também é cuidado.'
+      description: 'O acolhimento terapêutico voluntário é exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.'
     },
     {
       eyebrow: 'ESCUTA SEM JULGAMENTO',
       title: 'A escuta abre',
       emphasis: 'novos caminhos.',
-      description: 'Conversas respeitosas podem abrir espaço para pedir ajuda e construir apoio.'
+      description: 'O acolhimento terapêutico voluntário é exclusivo para adultos. Familiares e pessoas próximas recebem orientação, escuta e informação.'
     },
     {
       eyebrow: 'VÍNCULOS DE CONFIANÇA',
       title: 'Juntos,',
       emphasis: 'há mais apoio.',
-      description: 'Presença e vínculos de confiança fazem parte de uma rede de apoio para seguir em frente.'
+      description: 'A rede de apoio fortalece adultos em tratamento; o acolhimento terapêutico voluntário é exclusivo para adultos.'
     }
   ];
   let activeIndex = 0;
-  let isPaused = false;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isPaused = reducedMotionQuery.matches;
   let autoplayId;
   let touchStartX;
   let touchStartY;
 
+  // Carrossel: sincroniza o slide visível, os controles e o texto anunciado.
   function updateSlide(index) {
     if (!slides.length) return;
     activeIndex = (index + slides.length) % slides.length;
@@ -301,11 +524,12 @@ if (heroCarousel) {
       const isActive = slideIndex === activeIndex;
       indicator.classList.toggle('is-active', isActive);
       indicator.setAttribute('aria-pressed', String(isActive));
+      if (isActive) indicator.setAttribute('aria-current', 'true');
+      else indicator.removeAttribute('aria-current');
     });
     if (currentSlide) currentSlide.textContent = String(activeIndex + 1).padStart(2, '0');
     if (eyebrow) eyebrow.textContent = slideMessages[activeIndex].eyebrow;
-    if (title) title.textContent = slideMessages[activeIndex].title;
-    if (emphasis) emphasis.textContent = slideMessages[activeIndex].emphasis;
+    // O título principal da página permanece estável; o carrossel altera apenas chamadas auxiliares.
     if (description) description.textContent = slideMessages[activeIndex].description;
     if (heroContent) {
       heroContent.classList.remove('is-changing');
@@ -314,11 +538,13 @@ if (heroCarousel) {
     }
   }
 
+  // Carrossel: pausa a troca automática durante interação ou navegação fora da página.
   function stopAutoplay() {
     window.clearInterval(autoplayId);
     autoplayId = undefined;
   }
 
+  // Carrossel: retoma a rotação apenas quando há slides e a página está visível.
   function startAutoplay() {
     stopAutoplay();
     if (slides.length && !isPaused && document.visibilityState === 'visible') {
@@ -326,6 +552,7 @@ if (heroCarousel) {
     }
   }
 
+  // Carrossel: atualiza o estado acessível e o ícone do controle de pausa.
   function updatePauseButton() {
     if (!pauseButton) return;
     pauseButton.setAttribute('aria-pressed', String(isPaused));
@@ -333,6 +560,18 @@ if (heroCarousel) {
     const pauseIcon = pauseButton.querySelector('span');
     if (pauseIcon) pauseIcon.textContent = isPaused ? '▶' : 'Ⅱ';
   }
+
+  heroCarousel.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      updateSlide(activeIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      startAutoplay();
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      updateSlide(event.key === 'Home' ? 0 : slides.length - 1);
+      startAutoplay();
+    }
+  });
 
   document.querySelectorAll('[data-slide-direction]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -384,10 +623,18 @@ if (heroCarousel) {
     startAutoplay();
   }, { passive: true });
   document.addEventListener('visibilitychange', startAutoplay);
+  const handleReducedMotionChange = (event) => {
+    isPaused = event.matches;
+    stopAutoplay();
+    updatePauseButton();
+    if (!event.matches) startAutoplay();
+  };
+  reducedMotionQuery.addEventListener?.('change', handleReducedMotionChange);
   updatePauseButton();
   startAutoplay();
 }
 
+// Módulo do blog: filtra pautas por categoria e atualiza o total anunciado.
 const blogFilters = document.querySelectorAll('[data-blog-filter]');
 const blogArticles = document.querySelectorAll('.blog-topic-card[data-blog-category]');
 const blogFilterCount = document.querySelector('[data-blog-filter-count]');
@@ -415,6 +662,7 @@ if (blogFilters.length && blogArticles.length) {
   });
 }
 
+// Módulo de unidades: mantém clara a modalidade terapêutica adulta e distingue dados operacionais não publicados.
 const unitDirectoryData = [
   { id: 'lins', name: 'Unidade Lins', municipality: 'Rio de Janeiro', state: 'rj', stateName: 'Rio de Janeiro', stateCode: 'RJ', regionTag: 'Zona Norte', bgColor: '#e6f3ee', borderColor: '#c6dfd5', accentColor: '#397b68', address: 'Rua Ernestina, 57 - Lins de Vasconcelos - Rio de Janeiro, CEP: 20710-000' },
   { id: 'madureira', name: 'Unidade Madureira', municipality: 'Rio de Janeiro', state: 'rj', stateName: 'Rio de Janeiro', stateCode: 'RJ', regionTag: 'Zona Norte', bgColor: '#e7f0f8', borderColor: '#cadbe9', accentColor: '#47759a' },
@@ -434,36 +682,37 @@ const unitDirectoryData = [
   { id: 'maranhao', name: 'Unidade Maranhão', municipality: 'Maranhão', state: 'ma', stateName: 'Maranhão', stateCode: 'MA', regionTag: 'Unidade Estadual', bgColor: '#f7f0e2', borderColor: '#e6d9bb', accentColor: '#987a43' }
 ].map((unit) => ({
   ...unit,
-  profile: unit.profile || 'Acolhimento voluntário · perfil de atendimento a confirmar',
+  profile: unit.profile || 'Acolhimento terapêutico voluntário exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas.',
   focus: unit.focus || 'Escuta, convivência e apoio à reinserção social.',
-  capacity: unit.capacity || 'A confirmar',
-  monthlyTurnover: unit.monthlyTurnover || 'A apurar',
-  programDuration: unit.programDuration || 'A confirmar',
-  partnerships: unit.partnerships || 'A confirmar',
-  address: unit.address || 'Endereço completo a confirmar',
-  visits: unit.visits || 'Dias e horários a confirmar com a equipe',
+  capacity: unit.capacity || 'Informação não publicada',
+  monthlyTurnover: unit.monthlyTurnover || 'Informação não publicada',
+  programDuration: unit.programDuration || 'Informação não publicada',
+  partnerships: unit.partnerships || 'Informação não publicada',
+  address: unit.address || 'Endereço não publicado',
+  visits: unit.visits || 'Segunda a sexta, das 8h às 17h',
   youtubeId: unit.youtubeId || '',
   activities: unit.activities || [
     'Escuta psicológica e atendimento social',
     'Grupos operativos e de partilha',
     'Oficinas produtivas e laborterapia',
     'Atividades físicas e de autocuidado',
-    'Apoio à reinserção familiar'
+    'Apoio à reinserção familiar da pessoa adulta acolhida'
   ],
   team: unit.team || [
-    { role: 'Coordenação Técnica', credential: 'A confirmar' },
-    { role: 'Psicologia', credential: 'CRP a confirmar' },
-    { role: 'Serviço Social', credential: 'CRESS a confirmar' },
-    { role: 'Apoio em Saúde / Enfermagem', credential: 'COREN a confirmar' },
-    { role: 'Monitores Terapêuticos', credential: 'Equipe a confirmar' }
+    { role: 'Coordenação Técnica', credential: 'Informação não publicada' },
+    { role: 'Psicologia', credential: 'CRP não publicado' },
+    { role: 'Serviço Social', credential: 'CRESS não publicado' },
+    { role: 'Apoio em Saúde / Enfermagem', credential: 'COREN não publicado' },
+    { role: 'Monitores Terapêuticos', credential: 'Informação não publicada' }
   ],
   photos: unit.photos || [
-    { src: 'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80', alt: 'Área verde ilustrativa', caption: 'Áreas verdes · imagem ilustrativa' },
-    { src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80', alt: 'Espaço de convivência ilustrativo', caption: 'Convivência · imagem ilustrativa' },
-    { src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80', alt: 'Atividade de oficina ilustrativa', caption: 'Oficinas · imagem ilustrativa' }
+    { src: 'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80',     alt: '', caption: 'Áreas verdes · imagem ilustrativa' },
+    { src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80',     alt: '', caption: 'Convivência · imagem ilustrativa' },
+    { src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80',     alt: '', caption: 'Oficinas · imagem ilustrativa' }
   ]
 }));
 
+// Módulo de unidades: protege valores dinâmicos e normaliza termos de busca.
 function escapeUnitHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     '&': '&amp;',
@@ -474,10 +723,12 @@ function escapeUnitHtml(value) {
   })[character]);
 }
 
+// Busca de unidades: remove diferenças de acento e caixa antes de comparar os termos.
 function normalizeUnitSearch(value) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
 }
 
+// Módulo de unidades: filtra o diretório, atualiza os cartões e abre os detalhes acessíveis.
 const unitFilters = document.querySelectorAll('[data-unit-filter]');
 const unitSearch = document.querySelector('[data-unit-search]');
 const unitList = document.querySelector('[data-unit-list]');
@@ -496,6 +747,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
   };
   const stateAnchors = unitList.closest('.units-directory')?.querySelectorAll('.unit-region-index a') || [];
 
+  // Diretório de unidades: filtra registros e reconstrói os grupos por estado.
   function renderUnitCards() {
     const searchTerm = normalizeUnitSearch(unitSearch ? unitSearch.value : '');
     const matchingUnits = unitDirectoryData.filter((unit) => {
@@ -570,6 +822,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
     });
   });
 
+  // Detalhes da unidade: reafirma a modalidade terapêutica adulta e preserva o retorno de foco ao fechar.
   function openUnitDetails(unit, trigger) {
     if (!unitDetailModal) return;
     const modalContent = unitDetailModal.querySelector('[data-unit-modal-content]');
@@ -581,7 +834,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
     </figure>`).join('');
     const activityMarkup = unit.activities.map((activity) => `<li>${escapeUnitHtml(activity)}</li>`).join('');
     const teamMarkup = unit.team.map((member) => `<li><span>${escapeUnitHtml(member.role)}</span><strong>${escapeUnitHtml(member.credential)}</strong></li>`).join('');
-    const mapMarkup = unit.address !== 'Endereço completo a confirmar'
+    const mapMarkup = unit.address !== 'Endereço não publicado'
       ? (() => {
         const encodedAddress = encodeURIComponent(unit.address);
         const mapEmbedUrl = `https://www.google.com/maps?q=${encodedAddress}&output=embed`;
@@ -596,9 +849,20 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
         </div>
         <p class="unit-modal-map-note">O Google Maps pode solicitar autorização para usar a localização do seu aparelho e orientar o trajeto.</p>`;
       })()
-      : '<div class="unit-modal-map-unavailable">O endereço desta unidade ainda não foi confirmado para exibir uma rota.</div>';
+      : '<div class="unit-modal-map-unavailable">O endereço desta unidade não está publicado para exibir uma rota.</div>';
     const videoMarkup = /^[\w-]{11}$/.test(unit.youtubeId)
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${escapeUnitHtml(unit.youtubeId)}" title="Vídeo institucional de ${escapeUnitHtml(unit.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+      ? `<div class="unit-modal-video-player">
+          <iframe src="https://www.youtube-nocookie.com/embed/${escapeUnitHtml(unit.youtubeId)}?cc_load_policy=1&amp;cc_lang_pref=pt" title="Vídeo institucional de ${escapeUnitHtml(unit.name)}, com legendas em português" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <details class="unit-modal-transcript">
+            <summary>Descrição e transcrição textual do vídeo</summary>
+            <div id="unit-modal-video-transcript">
+              <h3>Descrição</h3>
+              <p>Vídeo institucional da ${escapeUnitHtml(unit.name)}. Para o conteúdo audiovisual completo, utilize as legendas disponíveis no player.</p>
+              <h3>Transcrição textual</h3>
+              <p>Transcrição completa em preparação. Use o botão de legendas do player enquanto ela é publicada.</p>
+            </div>
+          </details>
+        </div>`
       : `<div class="unit-modal-video-placeholder"><span aria-hidden="true">▶</span><p>Vídeo institucional ou tour virtual ainda não disponibilizado.</p></div>`;
 
     unitDetailModal.style.setProperty('--unit-bg', unit.bgColor);
@@ -612,11 +876,11 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
     </div>
     </header>
     <div class="unit-modal-body">
-    <p class="unit-modal-validation">Informações operacionais e cadastrais em validação. Confirme os dados com a Associação antes de encaminhamentos.</p>
+    <p class="unit-modal-validation">O acolhimento terapêutico voluntário é exclusivo para adultos que enfrentam problemas relacionados à dependência de álcool e outras drogas. Para dados operacionais e cadastrais, consulte a Associação.</p>
     <section class="unit-modal-section" aria-labelledby="unit-modal-metrics-title">
       <h3 id="unit-modal-metrics-title">Resumo operacional</h3>
       <div class="unit-modal-metrics">
-        <div><span>Capacidade de Acolhimento</span><strong>${escapeUnitHtml(unit.capacity)}</strong></div>
+        <div><span>Capacidade de acolhimento</span><strong>${escapeUnitHtml(unit.capacity)}</strong></div>
         <div><span>Rotatividade Mensal Média</span><strong>${escapeUnitHtml(unit.monthlyTurnover)}</strong></div>
         <div><span>Tempo Médio do Programa</span><strong>${escapeUnitHtml(unit.programDuration)}</strong></div>
         <div><span>Articulação / Convênios</span><strong>${escapeUnitHtml(unit.partnerships)}</strong></div>
@@ -634,7 +898,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
       ${mapMarkup}
     </section>
     <footer class="unit-modal-footer">
-      <p><strong>Endereço:</strong> ${escapeUnitHtml(unit.address)}<br><strong>Visitas familiares:</strong> ${escapeUnitHtml(unit.visits)}</p>
+      <p><strong>Endereço:</strong> ${escapeUnitHtml(unit.address)}<br><strong>Visitas de familiares:</strong> ${escapeUnitHtml(unit.visits)}</p>
       <a class="unit-modal-contact" href="index.html#contato">Solicitar orientação para esta unidade <span aria-hidden="true">↗</span></a>
     </footer>
     </div>`;
@@ -647,6 +911,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
     if (closeButton) closeButton.focus();
   }
 
+  // Diálogo da unidade: mantém fechamento, foco e rolagem sob controle do navegador.
   unitDetailModal?.querySelector('[data-close-unit-modal]')?.addEventListener('click', () => {
     if (unitDetailModal.open) unitDetailModal.close();
   });
@@ -690,6 +955,7 @@ if (unitFilters.length && unitList && unitFilterCount && unitNoResults) {
   renderUnitCards();
 }
 
+// Módulo PIX: só habilita a cópia quando há uma chave oficial cadastrada.
 const pixButton = document.querySelector('[data-copy-pix]');
 
 if (pixButton) {
@@ -728,6 +994,7 @@ if (pixButton) {
   }
 }
 
+// Cópia PIX: alternativa para navegadores sem acesso à API moderna da área de transferência.
 function copyPixWithSelection(value) {
   const temporaryInput = document.createElement('textarea');
   temporaryInput.value = value;
