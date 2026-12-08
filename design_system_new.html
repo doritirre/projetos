@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bloco: Identificação e recursos compartilhados da biblioteca viva -->
+  <meta name="theme-color" content="#15344b">
+  <meta name="description" content="Vitrine interativa dos padrões visuais, componentes e movimentos do portal da Associação Maranathá.">
+  <meta name="author" content="Dorimar Cardoso Tirre">
+  <title>Vitrine Viva | Sistema de Design Maranathá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* --------------------------------------------------------------------------
+       1. Fundação visual - tokens institucionais e movimento compartilhado
+       -------------------------------------------------------------------------- */
+    :root {
+      --color-blue: #1d4d70;
+      --color-blue-deep: #15344b;
+      --color-teal: #1f635d;
+      --color-teal-deep: #164944;
+      --color-paper: #f5f8fb;
+      --color-white: #fff;
+      --color-ink: #192d3b;
+      --color-muted: #526674;
+      --color-line: #dce4e9;
+      --blue: #1d4d70;
+      --blue-deep: #15344b;
+      --blue-light: #dcebf4;
+      --teal: #1f635d;
+      --teal-deep: #164944;
+      --teal-soft: #e3f1ed;
+      --terracotta: #c86d3b;
+      --terracotta-text: #9b4a25;
+      --terracotta-soft: #f7ebe3;
+      --red: #b83b3b;
+      --paper: #f5f8fb;
+      --white: #fff;
+      --ink: #192d3b;
+      --muted: #526674;
+      --line: #dce4e9;
+      --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+      --font-display: "Manrope", "Segoe UI", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", monospace;
+      --font-size-body: clamp(1rem, 0.25vw + 0.95rem, 1.0625rem);
+      --font-size-heading: clamp(1.5625rem, 3vw, 2.125rem);
+      --space-xs: clamp(0.375rem, 0.5vw, 0.625rem);
+      --space-sm: clamp(0.75rem, 1vw, 1rem);
+      --space-md: clamp(1.25rem, 2rem, 2rem);
+      --space-lg: clamp(2.5rem, 5vw, 4.75rem);
+      --radius-sm: 0.5rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ds-glow-primary: 0 0 32px rgba(29, 77, 112, 0.28);
+      --ds-glow-accent: 0 0 28px rgba(31, 99, 93, 0.35);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    /* --------------------------------------------------------------------------
+       2. Reset e estrutura global - preservação da leitura e do foco
+       -------------------------------------------------------------------------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 7.25rem; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-body); font-size: var(--font-size-body); }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    :where(a, button, input, textarea, [tabindex]):focus-visible { outline: 0.1875rem solid var(--teal); outline-offset: 0.1875rem; }
+    .skip-link { position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem; transform: translateY(-150%); padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--blue-deep); color: var(--white); font-weight: 800; }
+    .skip-link:focus { transform: translateY(0); }
+
+    /* --------------------------------------------------------------------------
+       3. Fundo vivo das dobras - auroras discretas sem poluir o conteúdo
+       -------------------------------------------------------------------------- */
+    .ds-animated-section { position: relative; isolation: isolate; overflow: hidden; }
+    .ds-animated-section::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: -25%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(31, 99, 93, 0.12), transparent 38%),
+        radial-gradient(circle at 78% 72%, rgba(29, 77, 112, 0.13), transparent 42%);
+      animation: ds-ambient-drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .ds-animated-section::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(21, 52, 75, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 52, 75, 0.035) 1px, transparent 1px);
+      background-size: 3.5rem 3.5rem;
+      mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+      pointer-events: none;
+    }
+    @keyframes ds-ambient-drift {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(-2deg) scale(1); }
+      100% { transform: translate3d(3%, 2%, 0) rotate(2deg) scale(1.08); }
+    }
+
+    /* --------------------------------------------------------------------------
+       4. Cabeçalho institucional - classes reais do portal e navegação responsiva
+       -------------------------------------------------------------------------- */
+    .site-header { height: 7.25rem; position: fixed; z-index: 40; inset: 0 0 auto; display: flex; align-items: center; background: rgba(255,255,255,.88); border-bottom: 1px solid rgba(21,52,75,.10); backdrop-filter: blur(14px); transition: height .25s ease, box-shadow .25s ease; }
+    .site-header.is-compact { height: 4.875rem; box-shadow: 0 5px 18px rgba(21,52,75,.12); }
+    .header-container { width: min(70rem, 86%); margin-inline: auto; }
+    .header-main-container { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 0.625rem; color: var(--blue); }
+    .brand-symbol { width: 5.25rem; height: 5.25rem; border-radius: 50%; object-fit: cover; transition: width .25s ease, height .25s ease; }
+    .site-header.is-compact .brand-symbol { width: 3.625rem; height: 3.625rem; }
+    .brand-name { display: flex; flex-direction: column; color: var(--muted); font-size: 0.6875rem; line-height: 1.1; }
+    .brand-name strong { color: var(--blue-deep); font-size: 1.0625rem; font-weight: 800; }
+    .brand-name small { margin-top: 0.25rem; }
+    .site-nav { display: flex; align-items: center; gap: clamp(0.75rem, 1.35vw, 1.1875rem); color: #405361; font-size: 0.875rem; font-weight: 700; }
+    .site-nav > a:not(.nav-cta) { min-height: 2.75rem; position: relative; display: inline-flex; align-items: center; }
+    .site-nav > a:not(.nav-cta)::after { content: ""; position: absolute; right: 0; bottom: 0.3125rem; left: 0; height: 2px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, var(--teal), var(--blue)); transition: transform .24s var(--ease-out); }
+    .site-nav > a:not(.nav-cta):hover::after, .site-nav > a[aria-current="page"]::after { transform: scaleX(1); }
+    .nav-cta { min-height: 2.75rem; padding: 0.6875rem 0.9375rem; border: 1px solid rgba(255,255,255,.24); border-radius: var(--radius-sm); background: var(--blue); color: var(--white); box-shadow: 0 5px 16px rgba(21,52,75,.16); transition: transform .2s, background .2s; }
+    .nav-cta:hover { transform: translateY(-2px); background: var(--blue-deep); }
+    .menu-toggle { width: 2.75rem; height: 2.75rem; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.3125rem; border: 1px solid rgba(21,52,75,.2); border-radius: var(--radius-sm); background: var(--white); cursor: pointer; }
+    .menu-toggle span { width: 1.125rem; height: 0.125rem; border-radius: 2px; background: var(--blue-deep); transition: transform .2s, opacity .2s; }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(0.40625rem) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-0.40625rem) rotate(-45deg); }
+
+    /* --------------------------------------------------------------------------
+       5. Hero da vitrine - entrada em cascata, luz reativa e demonstração manual
+       -------------------------------------------------------------------------- */
+    .hero { min-height: 46rem; height: min(52rem, 100svh); margin-top: 7.25rem; display: grid; align-items: center; background: linear-gradient(120deg, #15344b 0%, #1d4d70 58%, #164944 130%); color: var(--white); }
+    .hero::before {
+      inset: -10%;
+      background:
+        radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(227,241,237,.20), transparent 18%),
+        radial-gradient(circle at 15% 25%, rgba(31,99,93,.34), transparent 32%),
+        radial-gradient(circle at 82% 70%, rgba(200,109,59,.16), transparent 28%);
+    }
+    .hero-content { width: min(70rem, 86%); margin: 0 auto; position: relative; z-index: 2; }
+    .eyebrow { margin: 0 0 1.375rem; display: flex; align-items: center; gap: 0.625rem; color: rgba(255,255,255,.82); font-size: 0.6875rem; font-weight: 800; letter-spacing: .09rem; text-transform: uppercase; }
+    .eyebrow > span:first-child { width: 1.5rem; height: 2px; background: #b9ddd6; }
+    .hero h1 { max-width: 54rem; margin: 0; font-family: var(--font-display); font-size: clamp(3.125rem, 7vw, 6.25rem); font-weight: 800; letter-spacing: -.055em; line-height: .94; }
+    .hero h1 em { display: block; background: linear-gradient(90deg, #e3f1ed 10%, #90cabc 48%, #dcebf4 82%); background-size: 180% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; animation: ds-gradient-flow 7s ease-in-out infinite alternate; }
+    .hero-copy { max-width: 38rem; margin: 1.5rem 0 2rem; color: rgba(255,255,255,.86); font-size: clamp(1rem, 1.2vw, 1.125rem); line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .button { position: relative; min-height: 3.25rem; padding: 0 1.25rem; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.8125rem; font-weight: 800; transition: transform .25s var(--ease-out), background .25s, box-shadow .25s, border-color .25s; }
+    .button:hover { transform: translateY(-3px); }
+    .button:active { transform: translateY(0) scale(.98); }
+    .button-motion-demo { min-height: 2.75rem; padding: 0 0.75rem; border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.08); color: var(--white); font-size: 0.6875rem; }
+    .button-teal, .hero .button-teal.btn-primary { background: var(--teal); color: var(--white); box-shadow: var(--ds-glow-accent); }
+    .button-teal::after { content: ""; position: absolute; top: -40%; bottom: -40%; width: 2.5rem; transform: translateX(-9rem) skewX(-18deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: ds-shimmer 4s ease-in-out infinite; }
+    .button-blue { background: var(--blue); color: var(--white); }
+    .hero-link { min-height: 3.25rem; padding: 0 0.75rem; display: inline-flex; align-items: center; gap: 0.75rem; border-radius: var(--radius-sm); color: var(--white); font-size: 0.8125rem; font-weight: 800; }
+    .hero-link span { transition: transform .25s var(--ease-out); }
+    .hero-link:hover span { transform: translateY(4px); }
+    .hero-meta { position: absolute; right: 7%; bottom: 2rem; display: flex; gap: 1.25rem; color: rgba(255,255,255,.72); font: 700 0.6875rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+    .ds-reveal { opacity: 0; transform: translateY(1.75rem); filter: blur(7px); transition: opacity .85s var(--ease-out), transform .85s var(--ease-out), filter .85s var(--ease-out); }
+    .ds-reveal.is-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .hero .ds-reveal { animation: ds-hero-enter .9s var(--ease-out) both; }
+    .hero .ds-reveal:nth-child(2) { animation-delay: .12s; }
+    .hero .ds-reveal:nth-child(3) { animation-delay: .24s; }
+    .hero .ds-reveal:nth-child(4) { animation-delay: .36s; }
+    @keyframes ds-hero-enter { from { opacity: 0; transform: translateY(1.25rem); filter: blur(8px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes ds-shimmer { 0%, 55% { transform: translateX(-9rem) skewX(-18deg); } 85%, 100% { transform: translateX(10rem) skewX(-18deg); } }
+    @keyframes ds-gradient-flow { 0% { background-position: 0 50%; } 100% { background-position: 100% 50%; } }
+
+    /* --------------------------------------------------------------------------
+       6. Conteúdo e seções compartilhadas - ritmo, largura e hierarquia
+       -------------------------------------------------------------------------- */
+    .section-pad { padding: var(--space-lg) 7%; }
+    .portal-main { width: min(70rem, 86%); margin-inline: auto; }
+    .section-heading { margin-bottom: 2rem; }
+    .section-heading h2 { margin: 0.25rem 0 0.75rem; color: var(--blue-deep); font-size: clamp(2.125rem, 3.7vw, 2.75rem); line-height: 1.08; letter-spacing: -.035em; }
+    .section-heading p { max-width: 44rem; margin: 0; color: var(--muted); line-height: 1.75; }
+    .eyebrow-blue { color: var(--teal-deep); }
+    .eyebrow-blue > span:first-child { background: var(--teal); }
+    .glass-panel { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.88); box-shadow: 0 20px 50px rgba(21,52,75,.10); backdrop-filter: blur(18px); }
+
+    /* --------------------------------------------------------------------------
+       7. Tipografia - tabela viva com especificações técnicas completas
+       -------------------------------------------------------------------------- */
+    #typography { background: var(--color-paper); }
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .type-card { min-width: 0; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+    .type-spec { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.375rem 1rem; color: var(--muted); font: 500 0.6875rem var(--font-mono); }
+    .type-spec strong { display: block; color: var(--ink); }
+    .type-h1 { font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -.04em; text-transform: none; }
+    .type-h2 { font-size: clamp(2.125rem, 3.7vw, 2.75rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; }
+    .type-h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+    .type-h4 { font-size: 1rem; font-weight: 700; line-height: 1.45; }
+    .type-h5 { font-size: 0.875rem; font-weight: 700; line-height: 1.45; text-transform: uppercase; letter-spacing: .06em; }
+    .type-h6 { font-size: 0.75rem; font-weight: 800; line-height: 1.5; text-transform: uppercase; letter-spacing: .08em; }
+    .body-lg { font-size: 1.125rem; font-weight: 400; line-height: 1.75; }
+    .body { font-size: var(--font-size-body); font-weight: 400; line-height: 1.75; }
+    .body-sm { font-size: 0.875rem; font-weight: 400; line-height: 1.7; }
+    .caption { font-size: 0.6875rem; font-weight: 700; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; }
+    .label { font-size: 0.75rem; font-weight: 800; line-height: 1.35; }
+    .helper-text { font-size: 0.75rem; font-weight: 500; line-height: 1.5; color: var(--muted); }
+    .loading-note { margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--teal-soft); color: var(--teal-deep); font: 500 0.75rem var(--font-mono); }
+
+    /* --------------------------------------------------------------------------
+       8. Cores - amostras copiáveis e regras semânticas contextuais
+       -------------------------------------------------------------------------- */
+    .color-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+    .color-swatch { min-height: 15.5rem; position: relative; padding: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); cursor: pointer; transition: transform .28s var(--ease-out), box-shadow .28s, border-color .28s; }
+    .color-swatch:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(21,52,75,.12); border-color: rgba(31,99,93,.35); }
+    .color-chip { height: 7.25rem; margin: -1rem -1rem 1rem; display: grid; place-items: end start; padding: 0.75rem; color: var(--white); font: 700 0.75rem var(--font-mono); }
+    .color-chip.blue { background: var(--blue); }
+    .color-chip.deep { background: var(--blue-deep); }
+    .color-chip.teal { background: var(--teal); }
+    .color-chip.paper { background: var(--paper); color: var(--ink); }
+    .color-chip.red { background: var(--red); }
+    .color-chip.terracotta { background: var(--terracotta-text); }
+    .color-meta { display: grid; gap: 0.25rem; font: 500 0.6875rem var(--font-mono); color: var(--muted); }
+    .contrast-badge { display: inline-flex; width: fit-content; margin-top: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal-deep); font-size: 0.625rem; font-weight: 800; letter-spacing: .04em; }
+    .alpha-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 1rem; }
+    .alpha-block { height: 3.5rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); font: 700 0.625rem var(--font-mono); }
+    .gradient-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 1.5rem; }
+    .gradient-demo { min-height: 10rem; padding: 1.25rem; display: flex; align-items: end; border-radius: var(--radius-lg); color: var(--white); font-weight: 800; }
+    .gradient-institutional { background: linear-gradient(135deg, var(--blue-deep), var(--teal)); }
+    .gradient-surface { background: linear-gradient(135deg, var(--white), var(--blue-light) 55%, var(--teal-soft)); color: var(--ink); }
+    .gradient-glow { background: radial-gradient(circle at 20% 20%, rgba(227,241,237,.95), transparent 28%), linear-gradient(135deg, var(--teal), var(--blue-deep)); }
+
+    /* --------------------------------------------------------------------------
+       9. Catálogo de componentes - estados reais e demonstrações funcionais
+       -------------------------------------------------------------------------- */
+    .component-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+    .component-panel { grid-column: span 6; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); }
+    .component-panel.wide { grid-column: span 12; }
+    .component-panel h3 { margin: 0 0 1rem; color: var(--blue-deep); font-size: 1.125rem; }
+    .state-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .button-outline { background: var(--white); color: var(--blue-deep); border-color: var(--line); }
+    .button-ghost { background: transparent; color: var(--teal-deep); }
+    .button:disabled { opacity: .48; cursor: not-allowed; transform: none; box-shadow: none; }
+    .ds-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+    .field { display: grid; gap: 0.375rem; }
+    .field label { color: var(--ink); font-size: 0.75rem; font-weight: 800; }
+    .field input { width: 100%; min-height: 3rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+    .field input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(31,99,93,.10); outline: none; }
+    .field input[aria-invalid="true"] { border-color: var(--red); box-shadow: 0 0 0 4px rgba(184,59,59,.08); }
+    .field-error { min-height: 1.125rem; color: var(--red); font-size: 0.6875rem; }
+    .field-success { color: var(--teal-deep); }
+    .check-row { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; }
+    .check-row input { accent-color: var(--teal); }
+    .card-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+    .path-card { position: relative; min-height: 13rem; padding: 1.25rem; display: flex; flex-direction: column; overflow: hidden; border: 1px solid transparent; border-radius: var(--radius-md); transition: transform .3s var(--ease-out), box-shadow .3s, border-color .3s; }
+    .path-card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(300px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,.20), transparent 48%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+    .path-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(21,52,75,.12); }
+    .path-card:hover::before { opacity: 1; }
+    .path-card-blue { background: var(--blue-deep); color: var(--white); }
+    .path-card-pale { background: var(--blue-light); color: var(--ink); }
+    .path-card-teal { background: var(--teal-soft); color: var(--ink); }
+    .card-number { align-self: flex-end; font-size: 0.6875rem; font-weight: 800; }
+    .path-card h4 { margin: auto 0 0.625rem; font-size: 1.125rem; }
+    .path-card p { margin: 0; font-size: 0.8125rem; line-height: 1.6; }
+    .navbar-demo { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-radius: var(--radius-md); }
+    .navbar-demo-links { display: flex; gap: 1rem; font-size: 0.8125rem; font-weight: 800; }
+    .navbar-demo-links [aria-current="page"] { color: var(--teal); }
+    .badge { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 1.625rem; padding: 0 0.625rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal-deep); font-size: 0.6875rem; font-weight: 800; }
+    .badge-status { background: var(--blue-light); color: var(--blue-deep); }
+    .badge-alert { background: var(--terracotta-soft); color: var(--terracotta-text); }
+    .badge-count { width: 1.625rem; justify-content: center; padding: 0; background: var(--blue-deep); color: var(--white); }
+    .tooltip-wrap { position: relative; display: inline-flex; }
+    .tooltip-box { position: absolute; z-index: 10; bottom: calc(100% + 0.625rem); left: 50%; width: max-content; max-width: 13rem; transform: translate(-50%, 0.625rem) scale(.96); opacity: 0; visibility: hidden; padding: 0.625rem 0.75rem; border-radius: var(--radius-sm); background: var(--blue-deep); color: var(--white); box-shadow: 0 10px 24px rgba(21,52,75,.24); font-size: 0.6875rem; pointer-events: none; transition: all .24s var(--ease-elastic); }
+    .tooltip-wrap:hover .tooltip-box, .tooltip-wrap:focus-within .tooltip-box { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+
+    /* --------------------------------------------------------------------------
+       10. Modal compartilhado - diálogo nativo com o gatilho freemind-dialog
+       -------------------------------------------------------------------------- */
+    .freemind-dialog { width: min(38.75rem, calc(100vw - 2rem)); max-width: none; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--white); color: var(--ink); box-shadow: 0 24px 60px rgba(10,31,45,.28); }
+    .freemind-dialog[open] { animation: ds-dialog-enter .24s var(--ease-out) both; }
+    .freemind-dialog::backdrop { background: rgba(13,35,51,.58); backdrop-filter: blur(5px); }
+    .freemind-dialog-content { position: relative; padding: clamp(1.625rem,5vw,2.625rem); }
+    .freemind-dialog-close { width: 2.5rem; height: 2.5rem; position: absolute; top: 1rem; right: 1rem; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--blue-deep); cursor: pointer; }
+    .freemind-dialog h3 { margin: 0 3rem 0.75rem 0; color: var(--blue-deep); font-size: clamp(1.625rem,4vw,2.25rem); }
+    .freemind-dialog p { color: var(--muted); line-height: 1.75; }
+    @keyframes ds-dialog-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* --------------------------------------------------------------------------
+       11. Ícones - grades SVG reutilizáveis com traçado óptico consistente
+       -------------------------------------------------------------------------- */
+    .icon-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 0.75rem; }
+    .icon-card { min-height: 8.5rem; display: grid; place-items: center; align-content: center; gap: 0.625rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); color: var(--blue-deep); transition: transform .25s var(--ease-out), border-color .25s, background .25s; }
+    .icon-card:hover { transform: translateY(-4px); border-color: rgba(31,99,93,.42); background: var(--teal-soft); }
+    .icon-base { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease-elastic); }
+    .icon-card:hover .icon-base { transform: scale(1.12); }
+    .icon-card span { color: var(--muted); font: 700 0.625rem var(--font-mono); }
+
+    /* --------------------------------------------------------------------------
+       12. Movimento - documentação dos tokens e demonstração ao vivo
+       -------------------------------------------------------------------------- */
+    .motion-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+    .motion-token { min-height: 10rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+    .motion-orbit { width: 3.5rem; height: 3.5rem; margin: 1rem auto; position: relative; border: 1px solid var(--line); border-radius: 50%; }
+    .motion-orbit::after { content: ""; width: 0.625rem; height: 0.625rem; position: absolute; top: -0.3125rem; left: calc(50% - 0.3125rem); border-radius: 50%; background: var(--teal); box-shadow: var(--ds-glow-accent); animation: ds-orbit 3s linear infinite; transform-origin: 0.3125rem 2.0625rem; }
+    @keyframes ds-orbit { to { transform: rotate(360deg); } }
+    .motion-token code { display: block; margin-top: 0.5rem; color: var(--muted); font: 500 0.625rem var(--font-mono); }
+
+    /* --------------------------------------------------------------------------
+       13. Rodapé - créditos institucionais compartilhados
+       -------------------------------------------------------------------------- */
+    .portal-footer { padding: 2rem 7%; background: var(--blue-deep); color: var(--white); }
+    .footer-grid { width: min(70rem,86%); margin-inline: auto; display: flex; justify-content: space-between; gap: 1rem; color: rgba(255,255,255,.72); font-size: 0.75rem; }
+
+    /* --------------------------------------------------------------------------
+       14. Acessibilidade visual - contraste, responsividade e preferência de movimento
+       -------------------------------------------------------------------------- */
+    html.high-contrast { filter: contrast(1.35); }
+    @media (max-width: 960px) {
+      .menu-toggle { display: flex; }
+      .site-nav { width: min(24rem, calc(100vw - 2rem)); height: calc(100svh - 7.25rem); position: fixed; z-index: 39; top: 7.25rem; right: 0; padding: 2rem; display: grid; align-content: start; gap: 0.75rem; transform: translateX(105%); background: var(--white); box-shadow: -12px 20px 40px rgba(21,52,75,.16); transition: transform .28s var(--ease-out); }
+      .site-nav.is-open { transform: translateX(0); }
+      .site-nav > a { min-height: 2.75rem; }
+      .nav-cta { width: 100%; margin-top: 0.75rem; }
+      .type-grid, .ds-form-grid { grid-template-columns: 1fr; }
+      .color-grid { grid-template-columns: repeat(2,1fr); }
+      .gradient-grid, .motion-grid { grid-template-columns: 1fr; }
+      .component-panel { grid-column: span 12; }
+      .card-grid { grid-template-columns: 1fr; }
+      .icon-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 600px) {
+      .header-container, .hero-content, .portal-main, .footer-grid { width: min(86%,70rem); }
+      .brand-name small { display: none; }
+      .brand-symbol { width: 4.25rem; height: 4.25rem; }
+      .hero { min-height: 40rem; height: calc(100svh - 7.25rem); }
+      .hero h1 { font-size: clamp(2.75rem, 15vw, 4rem); }
+      .hero-meta { display: none; }
+      .section-pad { padding-inline: 7%; }
+      .color-grid { grid-template-columns: 1fr; }
+      .alpha-row { grid-template-columns: repeat(3,1fr); }
+      .navbar-demo { align-items: flex-start; flex-direction: column; gap: 0.75rem; }
+      .navbar-demo-links { flex-wrap: wrap; }
+      .icon-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-grid { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html:not(.force-motion) { scroll-behavior: auto; }
+      html:not(.force-motion) *, html:not(.force-motion) *::before, html:not(.force-motion) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html:not(.force-motion) .ds-reveal { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bloco: Navegação principal e controles de acessibilidade compartilhados -->
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+  <header class="site-header">
+    <div class="header-container header-main-container">
+      <a class="brand" href="#inicio" aria-label="Associação Maranathá, início">
+        <img class="brand-symbol" src="maranatha-logo.jpg" alt="">
+        <span class="brand-name">Associação <strong>Maranathá</strong><small>Vitrine do Sistema de Design</small></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Seções da vitrine">
+        <a href="#typography">Tipografia</a>
+        <a href="#colors">Cores</a>
+        <a href="#components">Componentes</a>
+        <a href="#icons">Ícones</a>
+        <a href="#motion">Movimento</a>
+        <button class="button button-teal nav-cta" type="button" data-open-dialog aria-haspopup="dialog">Abrir modal</button>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Bloco: Conteúdo principal das seis dobras da vitrine -->
+  <main id="conteudo-principal" tabindex="-1">
+    <!-- Bloco: Hero cinematográfico com entrada em cascata e controle manual de movimento -->
+    <section class="hero ds-animated-section" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow ds-reveal"><span></span> Sistema vivo · Associação Maranathá</p>
+        <h1 class="ds-reveal" id="hero-title">Design com <em>propósito vivo.</em></h1>
+        <p class="hero-copy ds-reveal">Uma biblioteca técnica e editorial dos padrões que dão forma ao acolhimento, à informação pública e à presença institucional da comunidade terapêutica.</p>
+        <div class="hero-actions ds-reveal">
+          <a class="button button-teal btn btn-primary" href="#components">Explorar componentes <span aria-hidden="true">↗</span></a>
+          <a class="hero-link" href="#typography">Conhecer os fundamentos <span aria-hidden="true">↓</span></a>
+          <button class="button button-motion-demo" type="button" data-force-motion aria-pressed="false">Ativar movimento</button>
+        </div>
+      </div>
+      <div class="hero-meta" aria-hidden="true"><span>16 unidades</span><span>RJ · MG · MA</span></div>
+    </section>
+
+    <!-- Bloco: Sistema tipográfico completo com especificações técnicas -->
+    <section class="section-pad ds-animated-section" id="typography" aria-labelledby="typography-heading">
+      <div class="portal-main">
+        <header class="section-heading ds-reveal">
+          <p class="eyebrow eyebrow-blue"><span></span> Hierarquia e ritmo</p>
+          <h2 id="typography-heading">Sistema tipográfico</h2>
+          <p>A Manrope sustenta títulos e interface; JetBrains Mono documenta tokens e código sem competir com a leitura principal.</p>
+        </header>
+        <div class="loading-note ds-reveal">Origem: Google Fonts · preconnect em fonts.googleapis.com e fonts.gstatic.com · font-display: swap · pesos 400, 500, 600, 700 e 800.</div>
+        <div class="type-grid" style="margin-top: 1rem;">
+          <article class="type-card ds-reveal"><div class="type-h1">H1 · 1</div><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>800</strong></span><span>font-size<strong>clamp(2.75rem, 6vw, 4.5rem)</strong></span><span>line-height<strong>1.08</strong></span><span>letter-spacing<strong>-0.04em</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><div class="type-h2">H2 · Título de seção</div><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>800</strong></span><span>font-size<strong>clamp(2.125rem, 3.7vw, 2.75rem)</strong></span><span>line-height<strong>1.12</strong></span><span>letter-spacing<strong>-0.035em</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><h3 class="type-h3">H3 · Título de componente</h3><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>700</strong></span><span>font-size<strong>1.1875rem</strong></span><span>line-height<strong>1.25</strong></span><span>letter-spacing<strong>-0.01em</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><h4 class="type-h4">H4 · Contexto curto</h4><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>700</strong></span><span>font-size<strong>1rem</strong></span><span>line-height<strong>1.45</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><div class="type-h5">H5 · Categoria</div><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>700</strong></span><span>font-size<strong>0.875rem</strong></span><span>line-height<strong>1.45</strong></span><span>letter-spacing<strong>0.06em</strong></span><span>text-transform<strong>uppercase</strong></span></div></article>
+          <article class="type-card ds-reveal"><div class="type-h6">H6 · Marcador técnico</div><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>800</strong></span><span>font-size<strong>0.75rem</strong></span><span>line-height<strong>1.5</strong></span><span>letter-spacing<strong>0.08em</strong></span><span>text-transform<strong>uppercase</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="body-lg">Body LG · texto editorial de introdução.</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>400</strong></span><span>font-size<strong>1.125rem</strong></span><span>line-height<strong>1.75</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="body">Body · texto corrido principal.</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>400</strong></span><span>font-size<strong>clamp(1rem, .25vw + .95rem, 1.0625rem)</strong></span><span>line-height<strong>1.75</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="body-sm">Body SM · descrição compacta.</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>400</strong></span><span>font-size<strong>0.875rem</strong></span><span>line-height<strong>1.70</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="caption">Caption · metadado institucional</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>700</strong></span><span>font-size<strong>0.6875rem</strong></span><span>line-height<strong>1.50</strong></span><span>letter-spacing<strong>0.07em</strong></span><span>text-transform<strong>uppercase</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="label">Label · campo e ação</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>800</strong></span><span>font-size<strong>0.75rem</strong></span><span>line-height<strong>1.35</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+          <article class="type-card ds-reveal"><p class="helper-text">Helper · orientação auxiliar e validação.</p><div class="type-spec"><span>font-family<strong>Manrope</strong></span><span>font-weight<strong>500</strong></span><span>font-size<strong>0.75rem</strong></span><span>line-height<strong>1.50</strong></span><span>letter-spacing<strong>0</strong></span><span>text-transform<strong>none</strong></span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco: Paleta, opacidades, gradientes e intenção de contraste -->
+    <section class="section-pad ds-animated-section" id="colors" aria-labelledby="colors-heading" style="background: var(--white);">
+      <div class="portal-main">
+        <header class="section-heading ds-reveal"><p class="eyebrow eyebrow-blue"><span></span> Paleta contextual</p><h2 id="colors-heading">Cores com significado</h2><p>Clique em uma amostra para copiar o valor. Textos institucionais sobre azul profundo e verde terapêutico preservam contraste elevado.</p></header>
+        <div class="color-grid ds-reveal">
+          <button class="color-swatch" type="button" data-copy="#15344b" aria-label="Copiar azul profundo #15344b"><span class="color-chip deep">#15344b</span><span class="color-meta"><strong>Azul profundo · primary</strong><span>RGB 21, 52, 75</span><span>HSL 206,56%,19%</span></span><span class="contrast-badge">Branco AAA · 12,3:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#1d4d70" aria-label="Copiar azul institucional #1d4d70"><span class="color-chip blue">#1d4d70</span><span class="color-meta"><strong>Azul institucional · action</strong><span>RGB 29,77,112</span><span>HSL 205,59%,28%</span></span><span class="contrast-badge">Branco AAA · 8,7:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#1f635d" aria-label="Copiar verde terapêutico #1f635d"><span class="color-chip teal">#1f635d</span><span class="color-meta"><strong>Verde terapêutico · accent</strong><span>RGB 31,99,93</span><span>HSL 174,52%,25%</span></span><span class="contrast-badge">Branco AAA · 7,4:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#f5f8fb" aria-label="Copiar fundo paper #f5f8fb"><span class="color-chip paper">#f5f8fb</span><span class="color-meta"><strong>Papel · neutral background</strong><span>RGB 245,248,251</span><span>HSL 210,33%,97%</span></span><span class="contrast-badge">Ink AA · 13,8:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#b83b3b" aria-label="Copiar vermelho de feedback #b83b3b"><span class="color-chip red">#b83b3b</span><span class="color-meta"><strong>Erro · feedback</strong><span>RGB 184,59,59</span><span>HSL 0,51%,48%</span></span><span class="contrast-badge">Branco AA · 5,7:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#c86d3b" aria-label="Copiar terracota #c86d3b"><span class="color-chip terracotta">#c86d3b</span><span class="color-meta"><strong>Alerta · terracota</strong><span>RGB 200,109,59</span><span>HSL 20,52%,51%</span></span><span class="contrast-badge">Branco · 4,1:1</span></button>
+          <button class="color-swatch" type="button" data-copy="#dce4e9" aria-label="Copiar linha #dce4e9"><span class="color-chip paper">#dce4e9</span><span class="color-meta"><strong>Borda · neutral line</strong><span>RGB 220,228,233</span><span>HSL 206,19%,89%</span></span><span class="contrast-badge">Uso em borda AA</span></button>
+          <button class="color-swatch" type="button" data-copy="#526674" aria-label="Copiar texto secundário #526674"><span class="color-chip deep">#526674</span><span class="color-meta"><strong>Texto secundário · muted</strong><span>RGB 82,102,116</span><span>HSL 202,17%,39%</span></span><span class="contrast-badge">Papel AAA · 6,1:1</span></button>
+        </div>
+        <div class="alpha-row ds-reveal" aria-label="Escala de opacidade translúcida">
+          <div class="alpha-block" style="background: rgba(31,99,93,.10)">10%</div><div class="alpha-block" style="background: rgba(31,99,93,.20)">20%</div><div class="alpha-block" style="background: rgba(31,99,93,.50);color:var(--white)">50%</div><div class="alpha-block" style="background: rgba(31,99,93,.80);color:var(--white)">80%</div><div class="alpha-block" style="background: rgba(31,99,93,1);color:var(--white)">100%</div>
+        </div>
+        <div class="gradient-grid ds-reveal"><div class="gradient-demo gradient-institutional">Institucional</div><div class="gradient-demo gradient-surface">Superfície suave</div><div class="gradient-demo gradient-glow">Glow decorativo</div></div>
+      </div>
+    </section>
+
+    <!-- Bloco: Catálogo funcional de componentes reutilizáveis -->
+    <section class="section-pad ds-animated-section" id="components" aria-labelledby="components-heading" style="background: var(--paper);">
+      <div class="portal-main">
+        <header class="section-heading ds-reveal"><p class="eyebrow eyebrow-blue"><span></span> Catálogo funcional</p><h2 id="components-heading">UI components</h2><p>Os exemplos preservam `.button`, `.button-teal`, `.btn-primary`, `.path-card`, `.menu-toggle`, `.navbar-demo` e gatilhos `data-*` do projeto.</p></header>
+        <div class="component-grid">
+          <article class="component-panel ds-reveal"><h3>Buttons</h3><div class="state-row"><button class="button button-teal btn btn-primary" type="button">Primário ↗</button><button class="button button-outline" type="button">Secundário</button><button class="button button-blue" type="button">Destaque</button><button class="button button-ghost" type="button">Ghost</button><button class="button button-teal" type="button" disabled>Disabled</button></div></article>
+          <article class="component-panel ds-reveal"><h3>Inputs e validação</h3><form class="ds-form-grid" id="demo-form" novalidate><div class="field"><label for="demo-name">Nome completo</label><input id="demo-name" name="name" type="text" value="Dorimar" aria-describedby="demo-name-helper"><small class="field-success" id="demo-name-helper">Campo válido</small></div><div class="field"><label for="demo-email">E-mail</label><input id="demo-email" name="email" type="email" placeholder="nome@exemplo.org" aria-invalid="false" aria-describedby="demo-email-error"><small class="field-error" id="demo-email-error"></small></div></form><label class="check-row"><input type="checkbox" checked> Autorizo o uso conforme a LGPD</label></article>
+          <article class="component-panel wide ds-reveal"><h3>Cards institucionais</h3><div class="card-grid"><article class="path-card path-card-blue"><span class="card-number">01</span><h4>Acolhimento terapêutico</h4><p>Exclusivo para adultos que enfrentam dependência de álcool e outras drogas.</p></article><article class="path-card path-card-pale"><span class="card-number">02</span><h4>Métricas de presença</h4><p>Indicadores institucionais claros, públicos e contextualizados.</p></article><article class="path-card path-card-teal"><span class="card-number">03</span><h4>Navegação territorial</h4><p>Unidades distribuídas no Rio de Janeiro, em Minas Gerais e no Maranhão.</p></article></div></article>
+          <article class="component-panel ds-reveal"><h3>Navbar e estado ativo</h3><div class="navbar-demo glass-panel"><strong>Mar<span style="color:var(--teal)">•</span></strong><nav class="navbar-demo-links" aria-label="Navegação de exemplo"><a href="#" aria-current="page">Início</a><a href="#">Unidades</a><a href="#">Contato</a></nav></div></article>
+          <article class="component-panel ds-reveal"><h3>Modal, badges e tooltip</h3><div class="state-row"><button class="button button-teal" type="button" data-open-dialog aria-haspopup="dialog">Abrir <span aria-hidden="true">dialog</span></button><span class="badge">Institucional</span><span class="badge badge-status">Em conformidade</span><span class="badge badge-alert">Atenção</span><span class="badge badge-count" aria-label="12 notificações">12</span><span class="tooltip-wrap"><button class="button button-outline" type="button" aria-describedby="tooltip-example">Pergunta</button><span class="tooltip-box" id="tooltip-example" role="tooltip">Dica acessível por hover e teclado.</span></span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco: Sistema de ícones SVG com semântica de acessibilidade -->
+    <section class="section-pad ds-animated-section" id="icons" aria-labelledby="icons-heading" style="background: var(--white);">
+      <div class="portal-main">
+        <header class="section-heading ds-reveal"><p class="eyebrow eyebrow-blue"><span></span> Linguagem visual</p><h2 id="icons-heading">Sistema de ícones</h2><p>SVG inline, stroke-width 1.75, alinhamento óptico de 24px e marcação `aria-hidden="true"` para ícones decorativos.</p></header>
+        <div class="icon-grid ds-reveal">
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 7v5c0 5-3.1 8.1-8 10-4.9-1.9-8-5-8-10V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg><span>Escudo · 24px</span></article>
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg><span>Mais · 1.75</span></article>
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span>Busca · centro</span></article>
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3z"/><path d="m3 7 9 6 9-6"/></svg><span>Contato · 24px</span></article>
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v5l3 2"/></svg><span>Horário · mono</span></article>
+          <article class="icon-card"><svg class="icon-base" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg><span>Instituição · 24px</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloco: Motor de movimento, curvar de aceleração e demonstração contínua -->
+    <section class="section-pad ds-animated-section" id="motion" aria-labelledby="motion-heading" style="background: var(--blue-deep);color:var(--white);">
+      <div class="portal-main">
+        <header class="section-heading ds-reveal"><p class="eyebrow"><span></span> Coreografia e performance</p><h2 id="motion-heading" style="color:var(--white)">Sistema de animação</h2><p style="color:rgba(255,255,255,.72)">Movimento baseado em transform, opacity e filter, com IntersectionObserver e fallback integral para `prefers-reduced-motion`.</p></header>
+        <div class="motion-grid ds-reveal">
+          <article class="motion-token"><strong>Ease out expo</strong><code>cubic-bezier(.16,1,.3,1)</code><code>520ms</code><div class="motion-orbit"></div></article>
+          <article class="motion-token"><strong>Elastic</strong><code>cubic-bezier(.34,1.56,.64,1)</code><code>300ms</code><div class="motion-orbit"></div></article>
+          <article class="motion-token"><strong>Ambiente</strong><code>18s · ease-in-out</code><code>alternate</code><div class="motion-orbit"></div></article>
+          <article class="motion-token"><strong>Revelação</strong><code>IntersectionObserver</code><code>stagger .12s</code><div class="motion-orbit"></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bloco: Rodapé e demonstração do diálogo nativo compartilhado -->
+  <footer class="portal-footer">
+    <div class="footer-grid"><span>Associação Maranathá · CNPJ 05.284.121/0001-26</span><span>Desenvolvido por Dorimar Cardoso Tirre</span></div>
+  </footer>
+  <dialog class="freemind-dialog" id="freemind-announcement" aria-labelledby="dialog-title">
+    <div class="freemind-dialog-content">
+      <button class="freemind-dialog-close" type="button" data-close-dialog aria-label="Fechar diálogo">×</button>
+      <h3 id="dialog-title">Um componente, todos os estados.</h3>
+      <p>Este diálogo usa `<dialog>` nativo, backdrop, foco inicial e transição suave. A implementação pode reaproveitar a classe `.freemind-dialog` e os gatilhos `data-open-dialog` e `data-close-dialog`.</p>
+      <button class="button button-teal" type="button" data-close-dialog>Entendi</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Módulo de navegação: controla drawer móvel, estado compacto e acessos ao menu.
+    (() => {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const siteNav = document.querySelector(".site-nav");
+      const siteHeader = document.querySelector(".site-header");
+
+      function closeMenu() {
+        if (!menuToggle || !siteNav) return;
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+        siteNav.classList.remove("is-open");
+        document.body.classList.remove("menu-open");
+      }
+
+      if (menuToggle && siteNav) {
+        menuToggle.addEventListener("click", () => {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          menuToggle.setAttribute("aria-label", isOpen ? "Abrir menu" : "Fechar menu");
+          siteNav.classList.toggle("is-open", !isOpen);
+          document.body.classList.toggle("menu-open", !isOpen);
+        });
+        siteNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+
+      if (siteHeader) {
+        const updateHeader = () => siteHeader.classList.toggle("is-compact", window.scrollY > 48);
+        window.addEventListener("scroll", updateHeader, { passive: true });
+        updateHeader();
+      }
+    })();
+
+    // Módulo de revelação: anima blocos em cascata no carregamento e durante a rolagem.
+    (() => {
+      const reveals = Array.from(document.querySelectorAll(".ds-reveal"));
+      if (!reveals.length) return;
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach((item) => item.classList.add("is-visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const siblings = Array.from(entry.target.parentElement?.children || []).filter((item) => item.classList.contains("ds-reveal"));
+          const index = Math.max(0, siblings.indexOf(entry.target));
+          entry.target.style.transitionDelay = `${Math.min(index * 70, 420)}ms`;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      reveals.forEach((item) => observer.observe(item));
+    })();
+
+    // Módulo de demonstração de movimento: permite sobrepor a preferência reduzida durante os testes.
+    (() => {
+      const motionButton = document.querySelector("[data-force-motion]");
+      if (!motionButton) return;
+      motionButton.addEventListener("click", () => {
+        const enabled = document.documentElement.classList.toggle("force-motion");
+        motionButton.setAttribute("aria-pressed", String(enabled));
+        motionButton.textContent = enabled ? "Desativar movimento" : "Ativar movimento";
+      });
+    })();
+
+    // Módulo de luz e cartão: atualiza as coordenadas relativas à interação do ponteiro.
+    (() => {
+      const root = document.documentElement;
+      const hero = document.querySelector(".hero");
+      const flashlightCards = document.querySelectorAll(".path-card");
+      document.addEventListener("pointermove", (event) => {
+        root.style.setProperty("--mouse-x", `${event.clientX}px`);
+        root.style.setProperty("--mouse-y", `${event.clientY}px`);
+        if (hero) {
+          const rect = hero.getBoundingClientRect();
+          hero.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+          hero.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+        }
+      });
+      flashlightCards.forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+        });
+      });
+    })();
+
+    // Módulo de cores: copia tokens com API segura e confirma a ação no próprio swatch.
+    (() => {
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const value = button.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(value);
+            const original = button.querySelector(".color-chip");
+            if (original) {
+              const previous = original.textContent;
+              original.textContent = "Copiado";
+              window.setTimeout(() => { original.textContent = previous; }, 1200);
+            }
+          } catch (error) {
+            console.warn("Não foi possível copiar o token de cor.", error);
+          }
+        });
+      });
+    })();
+
+    // Módulo de validação: mantém mensagens positivas e de erro acessíveis no formulário de exemplo.
+    (() => {
+      const form = document.querySelector("#demo-form");
+      const email = document.querySelector("#demo-email");
+      const emailError = document.querySelector("#demo-email-error");
+      if (!form || !email || !emailError) return;
+      email.addEventListener("input", () => {
+        const valid = email.value.includes("@") && email.value.includes(".");
+        email.setAttribute("aria-invalid", String(!valid && email.value.length > 0));
+        emailError.textContent = email.value && !valid ? "Informe um endereço de e-mail válido." : "";
+      });
+      form.addEventListener("submit", (event) => event.preventDefault());
+    })();
+
+    // Módulo de diálogo: abre e fecha a demonstração com <dialog> e preserva o contexto.
+    (() => {
+      const dialog = document.querySelector("#freemind-announcement");
+      if (!dialog) return;
+      document.querySelectorAll("[data-open-dialog]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (typeof dialog.showModal === "function") dialog.showModal();
+        });
+      });
+      document.querySelectorAll("[data-close-dialog]").forEach((button) => {
+        button.addEventListener("click", () => dialog.close());
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+
+    // Módulo de alto contraste: preserva o estado visual fora das classes reais do portal.
+    (() => {
+      const contrastButton = document.querySelector("[data-high-contrast]");
+      if (!contrastButton) return;
+      contrastButton.addEventListener("click", () => {
+        const active = document.documentElement.classList.toggle("high-contrast");
+        contrastButton.setAttribute("aria-pressed", String(active));
+      });
+    })();
+  </script>
+</body>
+</html>
