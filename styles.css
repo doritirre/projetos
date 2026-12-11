@@ -83,8 +83,72 @@ html.high-contrast body a,
 html.high-contrast body button,
 html.high-contrast body [role="button"] { color: #ffff00 !important; }
 html.high-contrast body :focus-visible { outline: 0.1875rem solid #00ffff !important; outline-offset: 0.1875rem !important; }
+html.high-contrast .font-size-controls [data-reduced-motion][aria-pressed="true"] { border-style: double !important; border-width: 0.1875rem !important; }
 html.high-contrast [vw], html.high-contrast [vw] * { background-color: revert !important; color: revert !important; border-color: revert !important; }
 [vw-access-button] { min-width: 3.125rem; min-height: 3.125rem; }
+
+/* --------------------------------------------------------------------------
+   Demonstração de movimento - apresenta a mudança de estado sem afetar outros conteúdos
+   -------------------------------------------------------------------------- */
+.accessibility-portal [data-force-motion] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.accessibility-portal [data-force-motion]:focus-visible {
+  outline: 0.1875rem solid var(--terracotta);
+  outline-offset: 0.1875rem;
+}
+
+.accessibility-portal .motion-demo-track {
+  width: 5rem;
+  min-height: 2rem;
+  margin-top: 0.75rem;
+  padding: 0.375rem;
+  display: flex;
+  align-items: center;
+  border: 0.0625rem solid var(--teal-deep);
+  border-radius: 999px;
+  background: var(--white);
+}
+
+.accessibility-portal .motion-demo-marker {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  border: 0.125rem solid var(--teal-deep);
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.accessibility-portal .motion-demo-marker.is-playing {
+  animation: demoSlidePulse 1.4s ease-in-out 2;
+}
+
+.accessibility-portal .motion-demo-track.is-reduced .motion-demo-marker {
+  border-radius: var(--radius-sm);
+  background: var(--teal-deep);
+  box-shadow: 0 0 0 0.1875rem var(--teal-soft);
+}
+
+@keyframes demoSlidePulse {
+  0%, 100% { transform: translateX(0) scale(1); }
+  42%, 58% { transform: translateX(3rem) scale(1.3); }
+}
+
+html.reduced-motion .accessibility-portal .motion-demo-marker,
+html.reduced-motion .accessibility-portal .motion-demo-marker.is-playing {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-portal .motion-demo-marker,
+  .accessibility-portal .motion-demo-marker.is-playing {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
 /* --------------------------------------------------------------------------
    Cabeçalho institucional - duas camadas fixas com navegação adaptável
@@ -1499,18 +1563,6 @@ html.high-contrast .accessibility-resource-icon { border: 0.0625rem solid #FFFFF
 }
 
 /* --------------------------------------------------------------------------
-   Movimento reduzido - respeita a preferência configurada no dispositivo
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .hero-slide img { animation: none !important; }
-  .blog-section-copy, .blog-section-copy:hover, .blog-featured, .blog-featured:hover, .blog-weekly-note, .blog-weekly-note:hover, .blog-topic-card, .blog-topic-card:nth-child(odd), .blog-topic-card:nth-child(even), .blog-topic-card:hover, .blog-editorial-note, .blog-editorial-note:hover { transform: none !important; }
-  .blog-topic-card:nth-child(even) { margin-top: 0; }
-  .accessibility-resource-list li, .accessibility-resource-list li:hover,
-  .accessibility-feedback-link, .accessibility-feedback-link:hover { transform: none !important; }
-}
-
-/* --------------------------------------------------------------------------
    Impressão - formato de página para cópia e salvamento institucional
    -------------------------------------------------------------------------- */
 @page { size: A4; margin: 15mm; }
@@ -1568,6 +1620,7 @@ body { font-size: 1.0625rem; }
 .font-size-controls button { min-width: 2.75rem; height: 2.75rem; padding: 0 0.3125rem; border: 0.0625rem solid rgba(255,255,255,.28); border-radius: 0.3125rem; background: transparent; color: rgba(255,255,255,.9); font-size: 0.625rem; font-weight: 800; cursor: pointer; transition: background .2s, color .2s; }
 .font-size-controls button:hover, .font-size-controls button:focus-visible { background: rgba(255,255,255,.14); color: white; }
 .font-size-controls button:focus-visible { outline: 0.125rem solid #bde8cc; outline-offset: 0.125rem; }
+.font-size-controls [data-reduced-motion].is-active { border-color: var(--teal-soft); background: rgba(255,255,255,.18); color: white; box-shadow: inset 0 -0.125rem var(--teal-soft); }
 .topbar-emergency { white-space: nowrap; }
 .topbar-emergency span { color: rgba(255,255,255,.65); }
 .topbar-emergency a { color: white; font-weight: 800; }
@@ -1656,6 +1709,7 @@ body { font-size: 1.0625rem; }
   .drawer-only .topbar-freemind { font-size: 0.75rem; }
   .drawer-font-controls { margin-top: 0.75rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.375rem; }
   .drawer-font-controls button { min-width: 2.75rem; height: 2.75rem; border-color: #cbd9e1; background: white; color: var(--blue-deep); font-size: 0.75rem; }
+  .drawer-font-controls [data-reduced-motion].is-active { border-color: var(--teal-deep); background: var(--teal-soft); color: var(--teal-deep); box-shadow: inset 0 -0.125rem var(--teal-deep); }
   .drawer-font-controls .accessibility-page-link { background: white; }
   .drawer-font-controls button:focus-visible { outline-color: var(--teal); }
   .header-actions { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5625rem; }
@@ -1684,21 +1738,6 @@ body { font-size: 1.0625rem; }
   .header-actions { grid-template-columns: 1fr; }
 }
 
-/* --------------------------------------------------------------------------
-   Movimento reduzido - desativa animações e transições quando solicitado pelo sistema
-   -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  html, .unit-detail-modal { scroll-behavior: auto !important; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
-  .topbar-freemind > span,
-  .hero-slide img { animation: none !important; }
-}
-
 .unit-modal-video-player iframe { width: 100%; min-height: 18rem; border: 0; border-radius: 0.5rem; }
 .unit-modal-transcript { margin-top: 0.75rem; padding: 0.75rem; border: 0.0625rem solid var(--line); border-radius: 0.5rem; background: #f7fafb; }
 .unit-modal-transcript summary { min-height: 2.75rem; display: list-item; cursor: pointer; color: var(--blue-deep); font-weight: 800; }
@@ -1708,3 +1747,79 @@ body { font-size: 1.0625rem; }
 html.high-contrast .unit-modal-transcript,
 html.high-contrast .unit-modal-transcript * { background: #000000 !important; border-color: #ffffff !important; color: #ffffff !important; }
 html.high-contrast .unit-modal-transcript summary:focus-visible { outline: 0.1875rem solid #00ffff !important; }
+
+/* --------------------------------------------------------------------------
+   Movimento reduzido - atende à preferência do sistema e ao controle manual
+   -------------------------------------------------------------------------- */
+html.reduced-motion,
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+html.reduced-motion .unit-detail-modal { scroll-behavior: auto !important; }
+html.reduced-motion .hero-slide,
+html.reduced-motion .hero-slide img,
+html.reduced-motion .hero-content,
+html.reduced-motion .hero-content.is-changing,
+html.reduced-motion .topbar-freemind > span { animation: none !important; }
+html.reduced-motion .hero-slide { transition: none !important; }
+html.reduced-motion .blog-section-copy,
+html.reduced-motion .blog-section-copy:hover,
+html.reduced-motion .blog-featured,
+html.reduced-motion .blog-featured:hover,
+html.reduced-motion .blog-weekly-note,
+html.reduced-motion .blog-weekly-note:hover,
+html.reduced-motion .blog-topic-card,
+html.reduced-motion .blog-topic-card:nth-child(odd),
+html.reduced-motion .blog-topic-card:nth-child(even),
+html.reduced-motion .blog-topic-card:hover,
+html.reduced-motion .blog-editorial-note,
+html.reduced-motion .blog-editorial-note:hover,
+html.reduced-motion .accessibility-resource-list li,
+html.reduced-motion .accessibility-resource-list li:hover,
+html.reduced-motion .accessibility-feedback-link,
+html.reduced-motion .accessibility-feedback-link:hover { transform: none !important; }
+html.reduced-motion .blog-topic-card:nth-child(even) { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-preference-overridden),
+  html:not(.motion-preference-overridden) *,
+  html:not(.motion-preference-overridden) *::before,
+  html:not(.motion-preference-overridden) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html:not(.motion-preference-overridden) .unit-detail-modal { scroll-behavior: auto !important; }
+  html:not(.motion-preference-overridden) .hero-slide,
+  html:not(.motion-preference-overridden) .hero-slide img,
+  html:not(.motion-preference-overridden) .hero-content,
+  html:not(.motion-preference-overridden) .hero-content.is-changing,
+  html:not(.motion-preference-overridden) .topbar-freemind > span { animation: none !important; }
+  html:not(.motion-preference-overridden) .hero-slide { transition: none !important; }
+  html:not(.motion-preference-overridden) .blog-section-copy,
+  html:not(.motion-preference-overridden) .blog-section-copy:hover,
+  html:not(.motion-preference-overridden) .blog-featured,
+  html:not(.motion-preference-overridden) .blog-featured:hover,
+  html:not(.motion-preference-overridden) .blog-weekly-note,
+  html:not(.motion-preference-overridden) .blog-weekly-note:hover,
+  html:not(.motion-preference-overridden) .blog-topic-card,
+  html:not(.motion-preference-overridden) .blog-topic-card:nth-child(odd),
+  html:not(.motion-preference-overridden) .blog-topic-card:nth-child(even),
+  html:not(.motion-preference-overridden) .blog-topic-card:hover,
+  html:not(.motion-preference-overridden) .blog-editorial-note,
+  html:not(.motion-preference-overridden) .blog-editorial-note:hover,
+  html:not(.motion-preference-overridden) .accessibility-resource-list li,
+  html:not(.motion-preference-overridden) .accessibility-resource-list li:hover,
+  html:not(.motion-preference-overridden) .accessibility-feedback-link,
+  html:not(.motion-preference-overridden) .accessibility-feedback-link:hover { transform: none !important; }
+  html:not(.motion-preference-overridden) .blog-topic-card:nth-child(even) { margin-top: 0; }
+}

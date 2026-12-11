@@ -356,6 +356,59 @@ if (siteFooter && floatingActions && 'IntersectionObserver' in window) {
   footerVisibilityObserver.observe(siteFooter);
 }
 
+// Movimento reduzido: sincroniza os controles, a preferência do sistema e a escolha persistida.
+const reducedMotionControls = document.querySelectorAll('[data-reduced-motion]');
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotionStorageKey = '@maranatha:reducedMotion';
+let reducedMotionEnabled = reducedMotionPreference.matches;
+let hasStoredReducedMotionPreference = false;
+
+try {
+  const storedReducedMotion = window.localStorage.getItem(reducedMotionStorageKey);
+  if (storedReducedMotion === 'true' || storedReducedMotion === 'false') {
+    reducedMotionEnabled = storedReducedMotion === 'true';
+    hasStoredReducedMotionPreference = true;
+  }
+} catch (error) {
+  // Sem armazenamento, a preferência permanece ativa durante esta visita.
+}
+
+function applyReducedMotion(enabled) {
+  reducedMotionEnabled = enabled;
+  const root = document.documentElement;
+  root.classList.toggle('reduced-motion', enabled);
+  root.classList.toggle('motion-preference-overridden', hasStoredReducedMotionPreference);
+  reducedMotionControls.forEach((control) => {
+    control.setAttribute('aria-pressed', String(enabled));
+    control.setAttribute('aria-label', enabled ? 'Desativar redução de movimento' : 'Reduzir movimento');
+    control.setAttribute('title', enabled ? 'Desativar redução de movimento' : 'Reduzir movimento');
+    control.classList.toggle('is-active', enabled);
+  });
+  document.dispatchEvent(new CustomEvent('reducedmotionchange', { detail: { enabled } }));
+}
+
+reducedMotionControls.forEach((control) => {
+  control.addEventListener('click', () => {
+    hasStoredReducedMotionPreference = true;
+    applyReducedMotion(!reducedMotionEnabled);
+    try {
+      window.localStorage.setItem(reducedMotionStorageKey, String(reducedMotionEnabled));
+    } catch (error) {
+      // A escolha continua aplicada nesta página sem armazenamento.
+    }
+  });
+});
+
+const syncSystemReducedMotion = (event) => {
+  if (!hasStoredReducedMotionPreference) applyReducedMotion(event.matches);
+};
+if (typeof reducedMotionPreference.addEventListener === 'function') {
+  reducedMotionPreference.addEventListener('change', syncSystemReducedMotion);
+} else if (typeof reducedMotionPreference.addListener === 'function') {
+  reducedMotionPreference.addListener(syncSystemReducedMotion);
+}
+applyReducedMotion(reducedMotionEnabled);
+
 // Módulo da newsletter: valida e informa de forma acessível que o formulário é demonstrativo.
 document.querySelectorAll('[data-newsletter-form]').forEach((newsletterForm) => {
   newsletterForm.noValidate = true;
@@ -572,8 +625,8 @@ if (heroCarousel) {
     }
   ];
   let activeIndex = 0;
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let isPaused = reducedMotionQuery.matches;
+  let isPaused = document.documentElement.classList.contains('reduced-motion');
+  let isPausedByUser = false;
   let autoplayId;
   let touchStartX;
   let touchStartY;
@@ -600,8 +653,10 @@ if (heroCarousel) {
     if (description) description.textContent = slideMessages[activeIndex].description;
     if (heroContent) {
       heroContent.classList.remove('is-changing');
-      void heroContent.offsetWidth;
-      heroContent.classList.add('is-changing');
+      if (!document.documentElement.classList.contains('reduced-motion')) {
+        void heroContent.offsetWidth;
+        heroContent.classList.add('is-changing');
+      }
     }
   }
 
@@ -614,7 +669,8 @@ if (heroCarousel) {
   // Carrossel: retoma a rotação apenas quando há slides e a página está visível.
   function startAutoplay() {
     stopAutoplay();
-    if (slides.length && !isPaused && document.visibilityState === 'visible') {
+    if (slides.length && !isPaused && !document.documentElement.classList.contains('reduced-motion')
+      && document.visibilityState === 'visible') {
       autoplayId = window.setInterval(() => updateSlide(activeIndex + 1), 3500);
     }
   }
@@ -623,7 +679,11 @@ if (heroCarousel) {
   function updatePauseButton() {
     if (!pauseButton) return;
     pauseButton.setAttribute('aria-pressed', String(isPaused));
-    pauseButton.setAttribute('aria-label', isPaused ? 'Retomar troca automática' : 'Pausar troca automática');
+    const motionReduced = document.documentElement.classList.contains('reduced-motion');
+    pauseButton.disabled = motionReduced;
+    pauseButton.setAttribute('aria-label', motionReduced
+      ? 'Troca automática suspensa pela redução de movimento'
+      : (isPaused ? 'Retomar troca automática' : 'Pausar troca automática'));
     const pauseIcon = pauseButton.querySelector('span');
     if (pauseIcon) pauseIcon.textContent = isPaused ? '▶' : 'Ⅱ';
   }
@@ -656,7 +716,8 @@ if (heroCarousel) {
 
   if (pauseButton) {
     pauseButton.addEventListener('click', () => {
-      isPaused = !isPaused;
+      isPausedByUser = !isPausedByUser;
+      isPaused = isPausedByUser;
       updatePauseButton();
       startAutoplay();
     });
@@ -690,13 +751,12 @@ if (heroCarousel) {
     startAutoplay();
   }, { passive: true });
   document.addEventListener('visibilitychange', startAutoplay);
-  const handleReducedMotionChange = (event) => {
-    isPaused = event.matches;
+  document.addEventListener('reducedmotionchange', (event) => {
+    isPaused = event.detail.enabled || isPausedByUser;
     stopAutoplay();
     updatePauseButton();
-    if (!event.matches) startAutoplay();
-  };
-  reducedMotionQuery.addEventListener?.('change', handleReducedMotionChange);
+    if (!event.detail.enabled) startAutoplay();
+  });
   updatePauseButton();
   startAutoplay();
 }

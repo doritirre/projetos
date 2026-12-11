@@ -1,15 +1,19 @@
-// Módulo de movimento: controla revelações, luz reativa e demonstração manual.
+// Módulo de movimento e acessibilidade: sincroniza preferências, revelações e luz reativa.
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motionControls = Array.from(document.querySelectorAll("[data-force-motion]"));
   const motionStatus = document.querySelector("[data-motion-status]");
+  const motionDemoIndicator = document.querySelector("[data-motion-demo-indicator]");
   const reveals = Array.from(document.querySelectorAll(".reveal"));
   const hero = document.querySelector(".accessibility-hero");
   const statusFont = document.querySelector("[data-status-font]");
   const statusContrast = document.querySelector("[data-status-contrast]");
   const statusMotion = document.querySelector("[data-status-motion]");
   const signal = document.querySelector(".hero-signal");
+  const keyboardKeys = Array.from(document.querySelectorAll(".access-signal-svg g[fill='#dcebf4'] rect"));
+  let lastDemoReduced = null;
+  let lastFontLevel = null;
 
   root.classList.add("motion-ready");
 
@@ -19,40 +23,70 @@
   }
 
   function shouldReduceMotion() {
-    return reducedMotion.matches && !root.classList.contains("force-motion");
+    return root.classList.contains("reduced-motion")
+      || (reducedMotion.matches
+        && !root.classList.contains("motion-preference-overridden")
+        && !root.classList.contains("force-motion"));
   }
 
-  function syncMotionControls() {
-    const forced = root.classList.contains("force-motion");
-    motionControls.forEach((control) => {
-      control.setAttribute("aria-pressed", String(forced));
-      control.setAttribute(
-        "aria-label",
-        forced ? "Desativar demonstração de movimento" : "Ativar demonstração de movimento"
-      );
-      if (control.tagName === "BUTTON" && control.querySelector("span")) {
-        control.querySelector("span").textContent = forced ? "Demo ativa" : "Demo de movimento";
-      } else if (control.tagName === "BUTTON" && !control.querySelector("span")) {
-        control.textContent = forced ? "Movimento ativo" : "Movimento";
-      }
+  // Demonstração local: respeita tanto o controle do portal quanto a preferência do sistema.
+  function shouldReduceDemoMotion() {
+    return root.classList.contains("reduced-motion") || reducedMotion.matches;
+  }
+
+  function formatFontLabel(fontLevel) {
+    if (fontLevel === "large") return "Grande";
+    if (fontLevel === "medium") return "Média";
+    return "Normal";
+  }
+
+  // Sincroniza o estado visual das animações da primeira dobra e do teclado com as preferências.
+  function syncHeroTextMotion() {
+    if (!hero) return;
+    const reduced = shouldReduceMotion();
+    hero.classList.toggle("is-motion-reduced", reduced);
+    keyboardKeys.forEach((keyEl) => {
+      keyEl.classList.toggle("is-typing-paused", reduced);
     });
-    if (motionStatus) {
-      if (forced) {
-        motionStatus.textContent = "Demonstração ativa. O movimento pode ser desativado a qualquer momento.";
-      } else if (reducedMotion.matches) {
-        motionStatus.textContent = "Preferência de movimento reduzido respeitada.";
+  }
+
+  // Preferências: mantém o indicador estático ao reduzir movimento e sincroniza os estados da Hero.
+  function syncMotionControls() {
+    const reducedForDemo = shouldReduceDemoMotion();
+    const motionTrack = motionDemoIndicator ? motionDemoIndicator.closest(".motion-demo-track") : null;
+    if (motionDemoIndicator && motionTrack) {
+      if (reducedForDemo) {
+        motionDemoIndicator.classList.remove("is-playing");
+        motionTrack.classList.add("is-reduced");
       } else {
-        motionStatus.textContent = "Movimento natural ativo; nenhuma informação depende da animação.";
+        motionTrack.classList.remove("is-reduced");
       }
-      if (statusMotion) statusMotion.textContent = forced ? "Ativo" : (reducedMotion.matches ? "Reduzido" : "Natural");
-      if (statusContrast) statusContrast.textContent = root.classList.contains("high-contrast") ? "Alto" : "Padrão";
-      if (statusFont) {
-        const fontLevel = root.dataset.fontSize || "normal";
-        statusFont.textContent = fontLevel === "large" ? "Grande" : (fontLevel === "medium" ? "Média" : "Normal");
+    }
+    if (motionStatus && lastDemoReduced !== reducedForDemo) {
+      motionStatus.textContent = reducedForDemo
+        ? "Redução de movimento ativa; a demonstração será estática e instantânea. Nenhuma informação depende da animação."
+        : "Movimento natural ativo; nenhuma informação depende da animação.";
+    }
+    lastDemoReduced = reducedForDemo;
+
+    if (statusMotion) {
+      statusMotion.textContent = shouldReduceMotion() ? "Reduzido" : "Natural";
+    }
+    syncHeroTextMotion();
+
+    if (statusContrast) {
+      statusContrast.textContent = root.classList.contains("high-contrast") ? "Alto" : "Padrão";
+    }
+    if (statusFont) {
+      const fontLevel = root.dataset.fontSize || "normal";
+      if (fontLevel !== lastFontLevel) {
+        statusFont.textContent = formatFontLabel(fontLevel);
+        lastFontLevel = fontLevel;
       }
     }
   }
 
+  // Entrada em cena: revela os blocos quando alcançam a área central de leitura.
   let observer = null;
   if ("IntersectionObserver" in window) {
     observer = new IntersectionObserver((entries, currentObserver) => {
@@ -61,49 +95,77 @@
         const siblings = Array.from(entry.target.parentElement ? entry.target.parentElement.children : [])
           .filter((item) => item.matches(".reveal"));
         const position = Math.max(0, siblings.indexOf(entry.target));
-        entry.target.style.transitionDelay = `${Math.min(position * 80, 560)}ms`;
+        // Cadência dos grupos: combina o passo de 180 ms com a abertura coreografada da Hero.
+        const staggerDelay = Math.min(position * 180, 900);
+        const heroDelay = entry.target.matches(".accessibility-hero-copy")
+          ? 140
+          : (entry.target.matches(".hero-signal") ? 360 : 0);
+        entry.target.style.transitionDelay = `${Math.max(staggerDelay, heroDelay)}ms`;
         revealElement(entry.target);
         currentObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.16, rootMargin: "0px 0px -12% 0px" });
   }
 
-  if (shouldReduceMotion() || !observer) {
-    reveals.forEach(revealElement);
-  } else {
-    reveals.forEach((element) => observer.observe(element));
-  }
-
-  // Movimento sensorial: cada controle alterna demonstração sem alterar o conteúdo.
-  motionControls.forEach((control) => {
-    control.addEventListener("click", () => {
-      const forced = root.classList.toggle("force-motion");
-      if (forced) {
-        reveals.forEach((element) => {
-          element.classList.remove("active");
-          element.style.removeProperty("transition-delay");
-          if (observer) observer.observe(element);
-        });
-      } else if (shouldReduceMotion()) {
-        reveals.forEach(revealElement);
+  function syncRevealObservers() {
+    if (shouldReduceMotion() || !observer) {
+      if (observer) observer.disconnect();
+      reveals.forEach(revealElement);
+      return;
+    }
+    reveals.forEach((element) => {
+      if (!element.classList.contains("active")) {
+        observer.observe(element);
       }
-      syncMotionControls();
+    });
+  }
 
-      // Estado vivo: mantém o painel do hero alinhado aos controles persistentes da barra.
-      if ("MutationObserver" in window) {
-        const preferenceObserver = new MutationObserver(() => syncMotionControls());
-        preferenceObserver.observe(root, {
-          attributes: true,
-          attributeFilter: ["class", "data-font-size"]
-        });
+  // Estado de acessibilidade: acompanha mudanças de preferências e mantém as revelações seguras.
+  if ("MutationObserver" in window) {
+    const preferenceObserver = new MutationObserver(() => {
+      syncMotionControls();
+      syncRevealObservers();
+    });
+    preferenceObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "data-font-size"]
+    });
+  }
+
+  syncRevealObservers();
+
+  // Demonstração: repete o deslocamento natural ou mostra um estado estático sem movimento.
+  if (motionDemoIndicator) {
+    motionDemoIndicator.addEventListener("animationend", (event) => {
+      if (event.animationName === "demoSlidePulse") {
+        motionDemoIndicator.classList.remove("is-playing");
+      }
+    });
+  }
+
+  motionControls.forEach((control) => {
+    if (!control) return;
+    control.addEventListener("click", () => {
+      const reducedForDemo = shouldReduceDemoMotion();
+      const motionTrack = motionDemoIndicator ? motionDemoIndicator.closest(".motion-demo-track") : null;
+      if (motionDemoIndicator && motionTrack) {
+        motionDemoIndicator.classList.remove("is-playing");
+        motionTrack.classList.toggle("is-reduced", reducedForDemo);
+        if (!reducedForDemo) {
+          void motionDemoIndicator.offsetWidth;
+          motionDemoIndicator.classList.add("is-playing");
+        }
+      }
+      if (motionStatus) {
+        motionStatus.textContent = reducedForDemo
+          ? "Demonstração instantânea: movimento reduzido ativo. Nenhuma informação depende da animação."
+          : "Demonstração natural executada: o indicador se desloca e pulsa. Nenhuma informação depende da animação.";
       }
     });
   });
 
   const updateSystemMotion = () => {
-    if (shouldReduceMotion()) {
-      reveals.forEach(revealElement);
-    }
+    syncRevealObservers();
     syncMotionControls();
   };
 

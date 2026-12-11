@@ -273,10 +273,13 @@ ao atingir o tamanho desktop. O menu móvel deve permanecer fechado ao redimensi
 
 ### Movimento reduzido
 
-A regra `@media (prefers-reduced-motion: reduce)` desativa ou reduz animações,
-transições, movimento de ilustrações e rolagem suave. `script.js` verifica
-`matchMedia('(prefers-reduced-motion: reduce)')` no carrossel e inicia a reprodução
-automática pausada quando essa preferência está ativa.
+A regra `@media (prefers-reduced-motion: reduce)` e a classe `html.reduced-motion`
+desativam animações, transições e rolagem suave, além de manter visíveis os conteúdos
+que dependem de revelação. Os controles `[data-reduced-motion]` do cabeçalho sincronizam
+o estado acessível e persistem a escolha em `@maranatha:reducedMotion`, que prevalece
+sobre a preferência do sistema. Sem preferência salva, o estado inicial acompanha
+`matchMedia('(prefers-reduced-motion: reduce)')`. O carrossel pausa a reprodução
+automática enquanto a redução está ativa.
 
 ## Dados institucionais oficiais consolidados
 
