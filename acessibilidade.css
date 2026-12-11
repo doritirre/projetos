@@ -1419,6 +1419,39 @@ html.motion-ready .accessibility-portal .reveal:not(.active) {
   display: none !important;
 }
 
+/* Garante que o bloco inferior do rodapé e "Desenvolvido por Dorimar Tirre" fiquem sempre visíveis */
+.accessibility-portal .ds-footer-bottom.reveal,
+.accessibility-portal .ds-footer-bottom.reveal:not(.active),
+html.motion-ready .accessibility-portal .ds-footer-bottom:not(.active),
+html.reduced-motion .accessibility-portal .ds-footer-bottom {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+.accessibility-portal .ds-footer-bottom .developer-credit {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #dcebf2 !important;
+  font-size: 0.64rem !important;
+}
+
+.accessibility-portal .ds-footer-bottom .developer-credit a {
+  display: inline-flex !important;
+  align-items: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  font-size: 0.64rem !important;
+  font-weight: 800 !important;
+  color: #8be2cb !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(139, 226, 203, 0.55) !important;
+  text-underline-offset: 0.2rem !important;
+}
+
 /* --------------------------------------------------------------------------
    Controle de movimento reduzido - sistema detectado, preferência manual e demo
    -------------------------------------------------------------------------- */
